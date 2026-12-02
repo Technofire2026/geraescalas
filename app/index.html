@@ -654,14 +654,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.102</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.103</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.102 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.103 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -930,10 +930,29 @@ const brDate=d=>pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
 const mkey=(y,m)=>y+"-"+m;
 function _pascoa(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da);}
 function feriadosNacionais(y){var P=_pascoa(y);var fix=[[0,1,"Confraternização"],[3,21,"Tiradentes"],[4,1,"Dia do Trabalho"],[8,7,"Independência"],[9,12,"N. Sra. Aparecida"],[10,2,"Finados"],[10,15,"Proclamação da República"],[10,20,"Consciência Negra"],[11,25,"Natal"]].map(function(x){return {data:ymd(new Date(y,x[0],x[1])),nome:x[2]};});
-  fix.push({data:ymd(addDays(P,-47)),nome:"Carnaval"});fix.push({data:ymd(addDays(P,-2)),nome:"Sexta-feira Santa"});fix.push({data:ymd(addDays(P,60)),nome:"Corpus Christi"});
+  fix.forEach(function(f){f.tipo="nacional";});fix.push({data:ymd(addDays(P,-2)),nome:"Sexta-feira da Paixão",tipo:"nacional"});
   return fix;}
-function isFeriado(dt){var s=ymd(dt);return (state.config.feriados||[]).some(function(f){return (f.data||f)===s;});}
-function feriadoNome(dt){var s=ymd(dt);var f=(state.config.feriados||[]).find(function(x){return (x.data||x)===s;});return f?(f.nome||"Feriado"):"";}
+/* Pontos facultativos federais (não são feriado: o dia é normal, salvo se a empresa decidir folgar) */
+function facultativosFederais(y){var P=_pascoa(y);return [
+  {data:ymd(addDays(P,-48)),nome:"Carnaval (segunda)",tipo:"facultativo"},{data:ymd(addDays(P,-47)),nome:"Carnaval (terça)",tipo:"facultativo"},
+  {data:ymd(addDays(P,-46)),nome:"Quarta-feira de Cinzas",tipo:"facultativo"},{data:ymd(addDays(P,60)),nome:"Corpus Christi",tipo:"facultativo"},
+  {data:y+"-10-28",nome:"Dia do Servidor Público",tipo:"facultativo"},{data:y+"-12-24",nome:"Véspera de Natal",tipo:"facultativo"},{data:y+"-12-31",nome:"Véspera de Ano-Novo",tipo:"facultativo"}];}
+/* Feriados estaduais e municipais cadastrados (amplie aqui: UF -> {nome, fer:[mês(0-11),dia,nome], cidades:{...}}) */
+var REGIOES_FER={
+  AL:{nome:"Alagoas",fer:[[5,24,"São João"],[5,29,"São Pedro"],[8,16,"Emancipação Política de Alagoas"],[10,30,"Dia Estadual do Evangélico"]],
+      cidades:{"Maceió":{fer:[[7,27,"Nossa Senhora dos Prazeres"],[11,8,"Nossa Senhora da Conceição"]],moveis:[[60,"Corpus Christi"]],fac:[[-3,"Quinta-feira Santa"]]}}}
+};
+function feriadosRegiao(y,uf,cidade){var out=[];var R=REGIOES_FER[uf];if(!R)return out;var P=_pascoa(y);var dd=function(m,d){return y+"-"+pad(m+1)+"-"+pad(d);};
+  (R.fer||[]).forEach(function(x){out.push({data:dd(x[0],x[1]),nome:x[2],tipo:"estadual"});});
+  var C=cidade&&R.cidades&&R.cidades[cidade];
+  if(C){(C.fer||[]).forEach(function(x){out.push({data:dd(x[0],x[1]),nome:x[2],tipo:"municipal"});});
+    (C.moveis||[]).forEach(function(x){out.push({data:ymd(addDays(P,x[0])),nome:x[1],tipo:"municipal"});});
+    (C.fac||[]).forEach(function(x){out.push({data:ymd(addDays(P,x[0])),nome:x[1],tipo:"facultativo"});});}
+  return out;}
+function _ferEh(f){return !(f&&f.tipo==="facultativo"&&!f.fecha);} /* ponto facultativo só vira folga se a empresa decidir fechar */
+function isFeriado(dt){var s=ymd(dt);return (state.config.feriados||[]).some(function(f){return (f.data||f)===s&&_ferEh(f);});}
+function pontoFacultativo(dt){var s=ymd(dt);var f=(state.config.feriados||[]).find(function(x){return x&&x.data===s&&x.tipo==="facultativo"&&!x.fecha;});return f?(f.nome||"Ponto facultativo"):"";}
+function feriadoNome(dt){var s=ymd(dt);var f=(state.config.feriados||[]).find(function(x){return (x.data||x)===s&&_ferEh(x);});return f?(f.nome||"Feriado"):"";}
 function _feriadoFechado(dt){var s=ymd(dt);var f=(state.config.feriados||[]).find(function(x){return (x.data||x)===s;});return !!(f&&f.fecha);}
 const nextMonth=(y,m)=>m===11?{y:y+1,m:0}:{y:y,m:m+1};
 const prevMonth=(y,m)=>m===0?{y:y-1,m:11}:{y:y,m:m-1};
@@ -1460,7 +1479,7 @@ function renderTurmas(){
   var box=document.getElementById("turmas_list");if(!box)return;
   var ts=state.config.turmas||[];var owner=isAdmin();
   box.innerHTML=ts.map(function(t){var n=(state.militares||[]).filter(function(m){return m.turmaId===t.id;}).length;
-    return '<div class="oprow"><b>'+esc(t.nome)+'</b> <span class="tiny">('+n+' pessoa'+(n===1?'':'s')+')</span>'+(owner?(' <button class="mini" onclick="renameTurma(\''+t.id+'\')">✏️</button> <button class="mini" onclick="removeTurma(\''+t.id+'\')">🗑</button>'):'')+'</div>';
+    return '<div class="oprow" style="flex-wrap:wrap"><b>'+esc(t.nome)+'</b> <span class="tiny">('+n+' pessoa'+(n===1?'':'s')+')</span>'+(owner?(' <button class="mini" onclick="renameTurma(\''+t.id+'\')">✏️</button> <button class="mini" onclick="removeTurma(\''+t.id+'\')">🗑</button> <button class="mini" title="Definir as folgas fixas do time (ciclo de 2 semanas)" onclick="turmaFixaAbrir(\''+t.id+'\')">📅 Folga fixa</button>'):'')+_turmaFixaResumo(t)+(window._tfAberto===t.id?_turmaFixaEditor(t):'')+'</div>';
   }).join("")||'<span class="tiny">nenhum time</span>';
   var add=document.getElementById("turma_add");if(add)add.style.display=isAdmin()?"flex":"none";
   renderAddTime();
@@ -1969,11 +1988,18 @@ function gerarFolga(mils,year,month,cfg,seed,phase){
     var disp=function(u,d){return u.mem.filter(function(s){return !unav(s.ref,d);}).length;};
     var combos=function(arr,k){var out=[];(function rec(st0,i){if(st0.length===k){out.push(st0.slice());return;}for(var j=i;j<arr.length;j++){st0.push(arr[j]);rec(st0,j+1);st0.pop();}})([],0);return out;};
     U.forEach(function(u){u.off={};});
+    // times com FOLGA FIXA (ciclo de 14 dias a partir de uma data): folgas definidas pelo cliente, o app só aplica
+    var _tf={};(state.config.turmas||[]).forEach(function(t){if(t.fixa&&t.fixa.ref&&t.fixa.dias&&t.fixa.dias.length)_tf[t.id]=t.fixa;});
+    U.forEach(function(u){var tid=u.k.indexOf("t:")===0?u.k.slice(2):null;var fx=tid&&_tf[tid];if(!fx)return;u.fixo=true;
+      var r0=parseYmd(fx.ref);for(var d=1;d<=N;d++){var df=Math.round((new Date(year,month,d)-r0)/86400000);var o=((df%14)+14)%14;if(fx.dias.indexOf(o)>=0||fech(d))u.off[d]=1;}
+      for(var d2=1;d2<=N;d2++){if(u.off[d2]&&!fech(d2))cnt[d2]+=disp(u,d2);}
+      var c=u.trail;for(var d3=1;d3<=N;d3++){if(u.off[d3]||todosAus(u,d3))c=0;else c++;}u.trail=c;});
     Object.keys(semanas).map(Number).sort(function(a,b){return a-b;}).forEach(function(w,wi){
       var D=semanas[w],L=D.length,temDom=D.filter(function(d){return new Date(year,month,d).getDay()===0;})[0];
       var precisa=Math.max(0,Math.max(L-work,Math.round(L*flen/(work+flen))));
       var ordem=U.slice().sort(function(a,b){var ua=(temDom&&a.semDom>=1)?0:1,ub=(temDom&&b.semDom>=1)?0:1;return ua-ub||b.trail-a.trail||b.mem.length-a.mem.length||((U.indexOf(a)+wi)%U.length)-((U.indexOf(b)+wi)%U.length);});
       ordem.forEach(function(u){
+        if(u.fixo)return; // folga fixa definida pelo cliente
         var forc=D.filter(function(d){return todosAus(u,d)||fech(d);});
         var falta=Math.max(0,precisa-forc.length);
         var restDom=0;for(var q=temDom||N+1;q<=N;q++){if(new Date(year,month,q).getDay()===0&&!todosAus(u,q))restDom++;}
@@ -2007,7 +2033,7 @@ function gerarFolga(mils,year,month,cfg,seed,phase){
         var ds=D.slice().sort(function(a,b){return cnt[b]-cnt[a];});var feito=false;
         for(var i=0;i<ds.length&&!feito;i++){for(var j=ds.length-1;j>i&&!feito;j--){var a1=ds[i],b1=ds[j];
           if(new Date(year,month,a1).getDay()===0||!permit(b1))continue;
-          for(var k=0;k<U.length&&!feito;k++){var u=U[k];if(!u.off[a1]||u.off[b1]||todosAus(u,b1))continue;
+          for(var k=0;k<U.length&&!feito;k++){var u=U[k];if(u.fixo||!u.off[a1]||u.off[b1]||todosAus(u,b1))continue;
             var na=disp(u,a1),nb=disp(u,b1);if(cnt[b1]+nb>=cnt[a1])continue; // só se melhorar
             delete u.off[a1];u.off[b1]=1;
             if(runOkU(u)){cnt[a1]-=na;cnt[b1]+=nb;feito=true;}else{delete u.off[b1];u.off[a1]=1;}}}}
@@ -2017,7 +2043,8 @@ function gerarFolga(mils,year,month,cfg,seed,phase){
     folga=F;
     var isOff=function(r,d){return F[d].some(function(x){return x.id===r.id;});};
     st.forEach(function(s){var c=cons0(s.ref);for(var d=1;d<=N;d++){if(unav(s.ref,d)||isOff(s.ref,d))c=0;else c++;}s.cons=c;});
-    estourou=false;st.forEach(function(s){var c=0;for(var d=1;d<=N;d++){if(unav(s.ref,d)||isOff(s.ref,d))c=0;else{c++;if(c>_RL)estourou=true;}}});
+    estourou=false;st.forEach(function(s){var _u=U.filter(function(u){return u.mem.indexOf(s)>=0;})[0];var lim=(_u&&_u.fixo)?6:_RL;var c=0;for(var d=1;d<=N;d++){if(unav(s.ref,d)||isOff(s.ref,d))c=0;else{c++;if(c>lim)estourou=true;}}});
+    window.__fixoRuns=U.filter(function(u){return u.fixo;}).map(function(u){var c=0,mx=0,ini=0,bi=0;for(var d=1;d<=N;d++){if(u.off[d]||todosAus(u,d)){c=0;}else{c++;if(c===1)ini=d;if(c>mx){mx=c;bi=ini;}}}return {k:u.k.slice(2),mx:mx,de:bi,ate:bi+mx-1};});
     st.forEach(function(s){s.total=0;s.doms=0;for(var d=1;d<=N;d++){if(isOff(s.ref,d)){s.total++;if(new Date(year,month,d).getDay()===0)s.doms++;}}});
     excedeuMax=false;for(var dx=1;dx<=N;dx++){if(!fech(dx)&&F[dx].length>maxDia)excedeuMax=true;}
   })();}
@@ -2273,7 +2300,7 @@ function gerarFolga(mils,year,month,cfg,seed,phase){
     var off=function(r,d){return (folga[d]||[]).some(function(x){return x.id===r.id;});};
     var run=function(r){var c=0,mx=0;for(var d=1;d<=N;d++){if(unav(r,d)||off(r,d))c=0;else{c++;if(c>mx)mx=c;}}return mx;};
     var tot=function(r){var t=0;for(var d=1;d<=N;d++){if(off(r,d))t++;}return t;};
-    st.forEach(function(s){var r=s.ref;var _lim=_eSem?_RL:work;if(run(r)<=_lim)return;var antes=tot(r),guard=0;
+    st.forEach(function(s){var r=s.ref;var _lim=_eSem?_RL:work;if(_porTime&&r.turmaId&&(state.config.turmas||[]).some(function(t){return t.id===r.turmaId&&t.fixa&&t.fixa.ref&&t.fixa.dias&&t.fixa.dias.length;}))_lim=6; /* folga fixa do cliente: respeita o ciclo; só intervém se passar de 6 dias (OJ 410 do TST) */if(run(r)<=_lim)return;var antes=tot(r),guard=0;
       while(run(r)>_lim&&guard++<12){
         var c=0,fim=0;for(var d=1;d<=N;d++){if(unav(r,d)||off(r,d))c=0;else{c++;if(c>_lim){fim=d;break;}}}
         if(!fim)break;var ok=false;
@@ -2289,7 +2316,8 @@ function gerarFolga(mils,year,month,cfg,seed,phase){
           if(run(r)<=_lim)tirou=true;else folga[x].push(r);}
         if(!tirou)break;}
     });
-    estourou=st.some(function(s){return run(s.ref)>(_eSem?_RL:work);});st.forEach(function(s){s.total=tot(s.ref);});
+    var _fixoDe=function(r){return _porTime&&r.turmaId&&(state.config.turmas||[]).some(function(t){return t.id===r.turmaId&&t.fixa&&t.fixa.ref&&t.fixa.dias&&t.fixa.dias.length;});};
+    estourou=st.some(function(s){return run(s.ref)>(_fixoDe(s.ref)?6:(_eSem?_RL:work));});st.forEach(function(s){s.total=tot(s.ref);});
   })();
   if(gDom){(function(){var su=[];for(var d=1;d<=N;d++){if(new Date(year,month,d).getDay()===0)su.push(d);}
     var at=st.filter(function(s){return su.some(function(d){return !unav(s.ref,d);});});
@@ -3648,7 +3676,7 @@ function _gradeFolgaTabela(fs){
   var AB=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];var mils=(state.militares||[]).slice().sort(function(a,b){return (a.folguista?1:0)-(b.folguista?1:0);});
   var _fs=fs||12,_em=Math.round(_fs*1.05),_sm=Math.max(8,Math.round(_fs*0.62));
   var gh='<div class="tblwrap"><table class="esc gradef" style="font-size:'+_fs+'px"><thead><tr><th style="text-align:left;position:sticky;left:0;background:#312e81">Pessoa</th>';
-  for(var gd=1;gd<=res.N;gd++){var _dth=new Date(year,month,gd);var _wd=_dth.getDay();var _ferh=isFeriado(_dth);var _hbg=_ferh?';background:#b45309':((_wd===0||_wd===6)?';background:#4338ca':'');gh+='<th title="'+(_ferh?esc(feriadoNome(_dth)):'')+'" style="padding:4px 5px'+_hbg+'">'+(_ferh?'\u2605':'')+pad(gd)+'<br><span style="font-weight:400;font-size:'+_sm+'px">'+AB[_wd][0]+'</span></th>';}
+  for(var gd=1;gd<=res.N;gd++){var _dth=new Date(year,month,gd);var _wd=_dth.getDay();var _ferh=isFeriado(_dth);var _pfh=_ferh?"":pontoFacultativo(_dth);var _hbg=_ferh?';background:#b45309':(_pfh?';background:#a16207;box-shadow:inset 0 -3px 0 #fde68a':((_wd===0||_wd===6)?';background:#4338ca':''));gh+='<th title="'+(_ferh?esc(feriadoNome(_dth)):(_pfh?esc('Ponto facultativo: '+_pfh):''))+'" style="padding:4px 5px'+_hbg+'">'+(_ferh?'\u2605':(_pfh?'\u25C7':''))+pad(gd)+'<br><span style="font-weight:400;font-size:'+_sm+'px">'+AB[_wd][0]+'</span></th>';}
   gh+='</tr></thead><tbody>';
   mils.forEach(function(m){
     gh+='<tr><td style="text-align:left;font-weight:600;position:sticky;left:0;background:#fff;white-space:nowrap">'+esc(m.nome)+(m.folguista?' <span style="color:#7c3aed;font-weight:800;font-size:0.8em" title="Folguista — cobre as folgas da equipe">🔁</span>':'')+(m.sexo==="F"?' <span title="Mulher — folga dominical a cada 15 dias (CLT art. 386)" style="color:#db2777;font-size:0.82em">♀</span>':'')+(m.posto?'<div style="font-size:0.78em;color:#64748b;font-weight:500;line-height:1.1">'+esc(m.posto)+'</div>':'')+'</td>';
@@ -3675,7 +3703,7 @@ function _gradeFolgaTabela(fs){
   });
   gh+='</tbody></table></div>';return gh;
 }
-function _gradeFolgaLegenda(){return '<div class="tiny" style="margin-top:6px;color:var(--mut)"><b style="color:#16a34a">S</b> serviço · <b style="color:#2563eb">F</b> folga · '+(_temExpediente()?'<b style="color:#b45309">C</b> cobrindo folga · ':'')+'<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado · 🏖️ férias · 🩹 atestado · <b style="color:#ea580c">+Xh</b> hora extra'+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra</span>':'')+'</div>';}
+function _gradeFolgaLegenda(){return '<div class="tiny" style="margin-top:6px;color:var(--mut)"><b style="color:#16a34a">S</b> serviço · <b style="color:#2563eb">F</b> folga · '+(_temExpediente()?'<b style="color:#b45309">C</b> cobrindo folga · ':'')+'<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado · <span style="background:#a16207;color:#fff;border-radius:3px;padding:0 4px">\u25C7</span> ponto facultativo · 🏖️ férias · 🩹 atestado · <b style="color:#ea580c">+Xh</b> hora extra'+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra</span>':'')+'</div>';}
 function setEscView(v){state._escView=v;renderSchedule();}
 function _medById(){var b={};(state.militares||[]).forEach(function(m){b[m.id]=m;});return b;}
 function _sobreArr(res,d){var v=res&&res.sobreaviso&&res.sobreaviso[d];return v==null?[]:(Array.isArray(v)?v:[v]);}
@@ -3788,7 +3816,7 @@ function _gradeServicoTabela(fs){
   function colTag(ci){return _gradeTag(cols,ci);}
   var _fs=fs||12,_em=Math.round(_fs*1.05),_sm=Math.max(8,Math.round(_fs*0.62));
   var gh='<div class="tblwrap"><table class="esc gradef" style="font-size:'+_fs+'px"><thead><tr><th style="text-align:left;position:sticky;left:0;background:#312e81">'+(isCiclo?"Time":"Pessoa")+'</th>';
-  for(var gd=1;gd<=res.N;gd++){var _dth=new Date(year,month,gd);var _wd=_dth.getDay();var _ferh=isFeriado(_dth);var _hbg=_ferh?';background:#b45309':((_wd===0||_wd===6)?';background:#4338ca':'');gh+='<th title="'+(_ferh?esc(feriadoNome(_dth)):'')+'" style="padding:4px 5px'+_hbg+'">'+(_ferh?'\u2605':'')+pad(gd)+'<br><span style="font-weight:400;font-size:'+_sm+'px">'+AB[_wd][0]+'</span></th>';}
+  for(var gd=1;gd<=res.N;gd++){var _dth=new Date(year,month,gd);var _wd=_dth.getDay();var _ferh=isFeriado(_dth);var _pfh=_ferh?"":pontoFacultativo(_dth);var _hbg=_ferh?';background:#b45309':(_pfh?';background:#a16207;box-shadow:inset 0 -3px 0 #fde68a':((_wd===0||_wd===6)?';background:#4338ca':''));gh+='<th title="'+(_ferh?esc(feriadoNome(_dth)):(_pfh?esc('Ponto facultativo: '+_pfh):''))+'" style="padding:4px 5px'+_hbg+'">'+(_ferh?'\u2605':(_pfh?'\u25C7':''))+pad(gd)+'<br><span style="font-weight:400;font-size:'+_sm+'px">'+AB[_wd][0]+'</span></th>';}
   gh+='</tr></thead><tbody>';
   rows.forEach(function(m){
     gh+='<tr><td style="text-align:left;font-weight:600;position:sticky;left:0;background:#fff;white-space:nowrap">'+esc((m.posto?m.posto+" ":"")+m.nome)+'</td>';
@@ -3814,7 +3842,7 @@ function _gradeServicoLegenda(res){
   var cols=_colsOf(res),parts=[];
   if(cols.length===1)parts.push('<b style="color:#16a34a">S</b> em serviço');
   else cols.forEach(function(c,i){parts.push(_tagServ(_gradeTag(cols,i),c.lab)+' '+esc(c.lab));});
-  parts.push('<b style="color:#2563eb">·</b> folga');parts.push('<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado');parts.push('🏖️ férias');parts.push('🩹 atestado');parts.push('<b style="color:#ea580c">+Xh</b> hora extra');
+  parts.push('<b style="color:#2563eb">·</b> folga');parts.push('<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado');parts.push('<span style="background:#a16207;color:#fff;border-radius:3px;padding:0 4px">\u25C7</span> ponto facultativo');parts.push('🏖️ férias');parts.push('🩹 atestado');parts.push('<b style="color:#ea580c">+Xh</b> hora extra');
   return '<div class="tiny" style="margin-top:6px;color:var(--mut)">'+parts.join(" · ")+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra'+(res.tipo==="ciclo"?' (escolha a pessoa)':'')+'</span>':'')+'</div>';
 }
 function abrirGradeFull(){
@@ -3977,7 +4005,7 @@ function renderFolga(){
       av+='<div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px">ℹ Em algum <b>domingo</b> o app liberou <b>mais pessoas que o “folgam por dia”</b> para <b>garantir o descanso de domingo</b> de todos (exigência legal). Isso só acontece no domingo; nos demais dias o teto é respeitado.</div>';
     }
   }
-  try{var _cpt=state.config.folgaCfg||{};if(_cpt.porTurma){var _tsx=(state.config.turmas||[]);var _comT=(state.militares||[]).filter(function(m){return m.turmaId;}).length;av+='<div style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px;line-height:1.45">👥 <b>Rodízio por time:</b> '+(_comT?('quem é do mesmo time folga e trabalha nos mesmos dias ('+_tsx.map(function(t){var n=(state.militares||[]).filter(function(m){return m.turmaId===t.id;}).length;return esc(t.nome)+': '+n;}).join(' · ')+'). Pessoas sem time seguem a escala individual.'):'nenhuma pessoa está num time ainda. Crie os times e coloque as pessoas em <b>Configurações → Times</b>.')+'</div>';}}catch(e){}
+  try{var _cpt=state.config.folgaCfg||{};if(_cpt.porTurma){var _tsx=(state.config.turmas||[]);var _comT=(state.militares||[]).filter(function(m){return m.turmaId;}).length;av+='<div style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px;line-height:1.45">👥 <b>Rodízio por time:</b> '+(_comT?('quem é do mesmo time folga e trabalha nos mesmos dias ('+_tsx.map(function(t){var n=(state.militares||[]).filter(function(m){return m.turmaId===t.id;}).length;return esc(t.nome)+': '+n;}).join(' · ')+'). Pessoas sem time seguem a escala individual.'):'nenhuma pessoa está num time ainda. Crie os times e coloque as pessoas em <b>Configurações → Times</b>.')+_fixoAvisoHTML(res)+'</div>';}}catch(e){}
   try{var _c43=res.cfg||{};if(+_c43.trab===4&&+_c43.folga===3){var _h43=durHNet(_c43.hIni||"08:00",_c43.hFim||"18:00",_ivMin(_c43));av+='<div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px;line-height:1.45">📅 <b>Escala 4x3:</b> cada pessoa trabalha 4 dias e folga 3 em cada semana (domingo a sábado), nunca mais de 5 dias seguidos, com domingo de folga pelo menos a cada 3 semanas. Jornada de <b>'+String(Math.round(_h43*10)/10).replace(".",",")+'h por dia</b> · cerca de <b>'+String(Math.round(_h43*4*10)/10).replace(".",",")+'h por semana</b>.'+(_h43>8.01?' <b>Jornada acima de 8h por dia</b> exige acordo de compensação ou convenção coletiva (CLT art. 59 e EC 141/2026).':'')+'</div>';}}catch(e){}
   if(res.estourou)av+='<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px">⚠ <b>As regras escolhidas não comportam a '+res.cfg.trab+'x'+res.cfg.folga+'</b> — para respeitar o <b>“folgam por dia” ('+res.cfg.maxDia+')</b>, alguém ficaria mais de '+res.cfg.trab+' dias seguidos de trabalho. Para evitar: aumente o <b>“folgam por dia”</b>, <b>libere mais dias</b> da semana para folga, aumente o <b>teto de folgas/semana</b>, <b>ou pague hora extra</b>.</div>';
   var _ll=limiteLegal(state.schedule.year,state.schedule.month);var _clt=(res.stats||[]).filter(function(s){return (s.horas||0)>_ll.mes||(s.maxSemH||0)>_ll.sem;});var _ivJ=_ivMin(res.cfg);var _hDiaJ=Math.max(0,durH((res.cfg&&res.cfg.hIni)||"18:00",(res.cfg&&res.cfg.hFim)||"23:00")-_ivJ/60);var _trabJ=(res.cfg&&res.cfg.trab)||5;var _jornSemJ=Math.round(_hDiaJ*_trabJ*10)/10;var _jornProblema=(_clt.length>0)&&(_jornSemJ>_ll.sem+0.1);var _fmtH=function(x){var h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h++;m=0;}return m?(h+"h"+(m<10?"0":"")+m):(h+"h");};
@@ -4256,13 +4284,44 @@ function addFeriadosNacionais(){var ym=_fatYearMonth();var nac=feriadosNacionais
 function addFeriado(){var inp=document.getElementById("fat_newfer");if(!inp||!inp.value)return;var nome=((document.getElementById("fat_newfernome")||{}).value||"Feriado").trim();var cur=state.config.feriados||[];if(!cur.some(function(f){return (f.data||f)===inp.value;}))cur.push({data:inp.value,nome:nome});state.config.feriados=cur;saveConfig();_fatRecalc();_fatBuild();}
 function removeFeriado(data){state.config.feriados=(state.config.feriados||[]).filter(function(f){return (f.data||f)!==data;});saveConfig();_fatRecalc();_fatBuild();}
 /* ----- Editor GERAL de feriados (todos os tipos de escala) ----- */
-function openFeriados(){if(!isAdmin())return;var old=document.getElementById("ferModal");if(old)old.remove();var mo=document.createElement("div");mo.id="ferModal";mo.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px";mo.innerHTML='<div style="background:#fff;border-radius:14px;max-width:460px;width:100%;max-height:85vh;overflow:auto;padding:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0;font-size:16px">\uD83D\uDDD3 Feriados</h3><button class="btn ghost" onclick="(function(){var m=document.getElementById(\'ferModal\');if(m)m.remove();})()">Fechar</button></div><p class="tiny" style="color:var(--mut);margin:0 0 10px">Os feriados aparecem marcados nas escalas com \u2605. Os nacionais s\u00e3o preenchidos automaticamente; voc\u00ea pode adicionar ou remover.</p><div id="ferBody"></div></div>';mo.addEventListener("click",function(e){if(e.target===mo)mo.remove();});document.body.appendChild(mo);_ferBuild();}
-function _ferBuild(){var el=document.getElementById("ferBody");if(!el)return;var y=(state.schedule&&state.schedule.year)||(new Date().getFullYear());var cur=(state.config.feriados||[]).slice().sort(function(a,b){return (a.data||a)<(b.data||b)?-1:1;});var rows=cur.map(function(f){var d=f.data||f;var dt=parseYmd(d);var fecha=!!(f&&f.fecha);return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px 12px;border-bottom:1px solid var(--line);padding:7px 0;flex-wrap:wrap"><span style="flex:1 1 150px"><b>'+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'/'+dt.getFullYear()+'</b> \u2014 '+esc(f.nome||"Feriado")+'</span><label class="tiny" style="display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;color:'+(fecha?'#b91c1c':'#15803d')+'"><input type="checkbox" '+(fecha?'':'checked')+' onchange="ferToggleFunciona(\''+d+'\')"> '+(fecha?'fechado':'empresa funciona')+'</label><button class="btn ghost" style="padding:2px 8px;font-size:12px" onclick="ferRemove(\''+d+'\')">remover</button></div>';}).join("")||'<p class="tiny" style="color:var(--mut)">Nenhum feriado cadastrado.</p>';el.innerHTML='<div style="margin-bottom:10px"><button class="btn primary" style="padding:6px 11px;font-size:13px" onclick="ferAddNacionais('+y+')">+ Feriados nacionais de '+y+'</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><label class="fld" style="flex:1 1 130px;margin:0"><span class="tiny">Data</span><input type="date" id="fer_new"></label><label class="fld" style="flex:2 1 150px;margin:0"><span class="tiny">Nome</span><input type="text" id="fer_newnome" placeholder="Ex.: Feriado municipal"></label><button class="btn ghost" style="padding:8px 12px" onclick="ferAddCustom()">Adicionar</button></div><p class="tiny" style="color:var(--mut);margin:0 0 8px">Desmarque <b>empresa funciona</b> para a empresa <b>fechar</b> no feriado (todos de folga). Vale na escala de <b>folga rotativa</b>.</p>'+'<div style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px"><div class="tiny" style="font-weight:700;margin-bottom:5px">Quando alguém <b>trabalha</b> num feriado (empresa funciona):</div><label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:4px"><input type="checkbox" id="fer_comp" '+((state.config.ferComp)?'checked':'')+' onchange="ferSetOpc()"> dar <b>folga compensat\u00f3ria</b> em outro dia (escala de folga)</label><label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="fer_dobro" '+((state.config.ferDobro)?'checked':'')+' onchange="ferSetOpc()"> marcar <b>pagamento em dobro</b> no resumo (p/ o RH)</label></div>'+'<div>'+rows+'</div>';}
+function openFeriados(){if(!isAdmin())return;var old=document.getElementById("ferModal");if(old)old.remove();var mo=document.createElement("div");mo.id="ferModal";mo.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px";mo.innerHTML='<div style="background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0;font-size:16px">\uD83D\uDDD3 Feriados</h3><button class="btn ghost" onclick="(function(){var m=document.getElementById(\'ferModal\');if(m)m.remove();})()">Fechar</button></div><p class="tiny" style="color:var(--mut);margin:0 0 10px">Feriados aparecem nas escalas com \u2605 e pontos facultativos com \u25C7. Escolha o estado e o munic\u00edpio para incluir os feriados locais.</p><div id="ferBody"></div></div>';mo.addEventListener("click",function(e){if(e.target===mo)mo.remove();});document.body.appendChild(mo);_ferBuild();}
+var _FER_TIPO={nacional:["Nacional","#1d4ed8","#dbeafe"],estadual:["Estadual","#047857","#d1fae5"],municipal:["Municipal","#7c3aed","#ede9fe"],facultativo:["Ponto facultativo","#92400e","#fef3c7"]};
+function _ferBadge(t){var x=_FER_TIPO[t]||["Feriado","#334155","#e2e8f0"];return '<span style="font-size:11px;font-weight:700;color:'+x[1]+';background:'+x[2]+';border-radius:99px;padding:1px 8px;white-space:nowrap">'+x[0]+'</span>';}
+function _ferBuild(){var el=document.getElementById("ferBody");if(!el)return;var y=(state.schedule&&state.schedule.year)||(new Date().getFullYear());
+  var uf=state.config.ferUF||"",cid=state.config.ferCidade||"";
+  var ufOpts='<option value="">— só nacionais —</option>'+Object.keys(REGIOES_FER).map(function(k){return '<option value="'+k+'"'+(k===uf?' selected':'')+'>'+esc(REGIOES_FER[k].nome)+'</option>';}).join("");
+  var cids=(uf&&REGIOES_FER[uf]&&REGIOES_FER[uf].cidades)?Object.keys(REGIOES_FER[uf].cidades):[];
+  var cidOpts='<option value="">— nenhuma —</option>'+cids.map(function(c){return '<option value="'+esc(c)+'"'+(c===cid?' selected':'')+'>'+esc(c)+'</option>';}).join("");
+  var sel='font:inherit;padding:5px 7px;border:1px solid var(--line2);border-radius:7px;width:100%';
+  var cur=(state.config.feriados||[]).slice().sort(function(a,b){return (a.data||a)<(b.data||b)?-1:1;});
+  var rows=cur.map(function(f){var d=f.data||f;var dt=parseYmd(d);var fecha=!!(f&&f.fecha);var tp=(f&&f.tipo)||"";var fac=tp==="facultativo";
+    var tipoSel='<select onchange="ferSetTipo(\''+d+'\',this.value)" title="Tipo" style="font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line2);border-radius:6px">'+[["","Feriado"],["nacional","Nacional"],["estadual","Estadual"],["municipal","Municipal"],["facultativo","Ponto facultativo"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===tp?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>';
+    var chk=fac?('<label class="tiny" style="display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;color:'+(fecha?'#b91c1c':'#92400e')+'"><input type="checkbox" '+(fecha?'checked':'')+' onchange="ferToggleFunciona(\''+d+'\')"> '+(fecha?'empresa vai folgar':'dia normal de trabalho')+'</label>')
+      :('<label class="tiny" style="display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;color:'+(fecha?'#b91c1c':'#15803d')+'"><input type="checkbox" '+(fecha?'':'checked')+' onchange="ferToggleFunciona(\''+d+'\')"> '+(fecha?'fechado':'empresa funciona')+'</label>');
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px 10px;border-bottom:1px solid var(--line);padding:7px 0;flex-wrap:wrap"><span style="flex:1 1 170px;min-width:0"><b>'+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'/'+dt.getFullYear()+'</b> — '+esc(f.nome||"Feriado")+' '+_ferBadge(tp)+'</span>'+tipoSel+chk+'<button class="btn ghost" style="padding:2px 8px;font-size:12px" onclick="ferRemove(\''+d+'\')">remover</button></div>';}).join("")||'<p class="tiny" style="color:var(--mut)">Nenhum feriado cadastrado.</p>';
+  var nF=cur.filter(function(f){return !(f&&f.tipo==="facultativo");}).length,nP=cur.length-nF;
+  el.innerHTML='<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#f8fafc">'
+   +'<div class="tiny" style="font-weight:700;margin-bottom:6px">Onde fica a empresa</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label class="tiny">Estado<select id="fer_uf" onchange="ferSetRegiao()" style="'+sel+'">'+ufOpts+'</select></label><label class="tiny">Município<select id="fer_cid" onchange="ferSetRegiao()" style="'+sel+'"'+(cids.length?'':' disabled')+'>'+cidOpts+'</select></label></div>'
+   +'<button class="btn primary" style="padding:7px 12px;font-size:13px;width:100%" onclick="ferAddAno('+y+')">+ Feriados e pontos facultativos de '+y+(uf?' ('+esc(REGIOES_FER[uf].nome)+(cid?' / '+esc(cid):'')+')':' (nacionais)')+'</button>'
+   +'<div class="tiny" style="color:var(--mut);margin-top:6px;line-height:1.4">Nacionais, estaduais e municipais entram como <b>feriado</b>. Carnaval, Quarta de Cinzas, Corpus Christi (quando não é feriado local), Dia do Servidor e vésperas de Natal e Ano-Novo entram como <b>ponto facultativo</b>: dia normal de trabalho, a menos que você marque que a empresa vai folgar. Estado ou cidade que não está na lista: adicione as datas abaixo.</div></div>'
+   +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><label class="fld" style="flex:1 1 130px;margin:0"><span class="tiny">Data</span><input type="date" id="fer_new"></label><label class="fld" style="flex:2 1 150px;margin:0"><span class="tiny">Nome</span><input type="text" id="fer_newnome" placeholder="Ex.: Padroeira da cidade"></label><label class="fld" style="flex:1 1 120px;margin:0"><span class="tiny">Tipo</span><select id="fer_newtipo" style="'+sel+'"><option value="municipal">Municipal</option><option value="estadual">Estadual</option><option value="nacional">Nacional</option><option value="facultativo">Ponto facultativo</option></select></label><button class="btn ghost" style="padding:8px 12px" onclick="ferAddCustom()">Adicionar</button></div>'
+   +'<div style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px"><div class="tiny" style="font-weight:700;margin-bottom:5px">Quando alguém <b>trabalha</b> num feriado (empresa funciona):</div><label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:4px"><input type="checkbox" id="fer_comp" '+((state.config.ferComp)?'checked':'')+' onchange="ferSetOpc()"> dar <b>folga compensatória</b> em outro dia (escala de folga)</label><label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="fer_dobro" '+((state.config.ferDobro)?'checked':'')+' onchange="ferSetOpc()"> marcar <b>pagamento em dobro</b> no resumo (p/ o RH)</label></div>'
+   +'<div class="tiny" style="font-weight:700;margin:4px 0">'+nF+' feriado(s) · '+nP+' ponto(s) facultativo(s)</div><div>'+rows+'</div>';}
+function ferSetRegiao(){var u=document.getElementById("fer_uf"),c=document.getElementById("fer_cid");var nu=u?u.value:"";if(nu!==(state.config.ferUF||""))state.config.ferCidade="";else state.config.ferCidade=c?c.value:"";state.config.ferUF=nu;
+  if(nu&&!state.config.ferCidade){var cs=Object.keys((REGIOES_FER[nu]||{}).cidades||{});if(cs.length===1)state.config.ferCidade=cs[0];}saveConfig();_ferBuild();}
+function ferAddAno(y){var lista=feriadosNacionais(y).concat(feriadosRegiao(y,state.config.ferUF||"",state.config.ferCidade||""));
+  var reg=feriadosRegiao(y,state.config.ferUF||"",state.config.ferCidade||"");var ehFerLocal={};reg.forEach(function(f){if(f.tipo!=="facultativo")ehFerLocal[f.data]=1;});
+  facultativosFederais(y).forEach(function(f){if(!ehFerLocal[f.data])lista.push(f);});
+  var cur=state.config.feriados||[];var byD={};cur.forEach(function(f,i){if(typeof f==="string"){cur[i]={data:f,nome:"Feriado"};f=cur[i];}byD[f.data]=f;});
+  var add=0,upd=0;lista.forEach(function(f){var ex=byD[f.data];if(!ex){cur.push(f);byD[f.data]=f;add++;}else if(!ex.tipo||(ex.tipo==="facultativo"&&f.tipo!=="facultativo")){ex.tipo=f.tipo;if(!ex.nome||ex.nome==="Feriado")ex.nome=f.nome;upd++;}});
+  state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
+function ferSetTipo(d,t){var cur=state.config.feriados||[];cur.forEach(function(f,i){if((f.data||f)===d){if(typeof f==="string"){cur[i]={data:f,nome:"Feriado"};f=cur[i];}f.tipo=t||undefined;}});state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
 function ferSetOpc(){var c=document.getElementById("fer_comp"),d=document.getElementById("fer_dobro");state.config.ferComp=!!(c&&c.checked);state.config.ferDobro=!!(d&&d.checked);saveConfig();_ferBuild();_ferRefresh();}
 function ferToggleFunciona(d){var cur=state.config.feriados||[];for(var i=0;i<cur.length;i++){var it=cur[i];var dd=(typeof it==="string")?it:it.data;if(dd===d){if(typeof it==="string"){cur[i]={data:it,nome:"Feriado",fecha:true};}else{it.fecha=!it.fecha;}break;}}state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
 function _ferRefresh(){try{if(state.schedule&&typeof _gerarCore==="function"){_gerarCore();}else if(state.schedule){renderSchedule();}}catch(e){try{renderSchedule();}catch(_e){}}try{if(state._tab==="mapa")renderMapa();}catch(e){}}
 function ferAddNacionais(y){var nac=feriadosNacionais(y);var cur=state.config.feriados||[];var have={};cur.forEach(function(f){have[(f.data||f)]=true;});nac.forEach(function(f){if(!have[f.data])cur.push(f);});state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
-function ferAddCustom(){var inp=document.getElementById("fer_new");if(!inp||!inp.value)return;var nome=((document.getElementById("fer_newnome")||{}).value||"Feriado").trim()||"Feriado";var cur=state.config.feriados||[];if(!cur.some(function(f){return (f.data||f)===inp.value;}))cur.push({data:inp.value,nome:nome});state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
+function ferAddCustom(){var inp=document.getElementById("fer_new");if(!inp||!inp.value)return;var nome=((document.getElementById("fer_newnome")||{}).value||"Feriado").trim()||"Feriado";var cur=state.config.feriados||[];var tp=((document.getElementById("fer_newtipo")||{}).value||"");if(!cur.some(function(f){return (f.data||f)===inp.value;}))cur.push({data:inp.value,nome:nome,tipo:tp||undefined});state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
 function ferRemove(d){state.config.feriados=(state.config.feriados||[]).filter(function(f){return (f.data||f)!==d;});saveConfig();_ferBuild();_ferRefresh();}
 function _fatRows(){var res=state.schedule&&state.schedule.result;if(!res||res.tipo!=="medico")return null;var ym=_fatYearMonth();computeStatsMedico(res,state.militares,ym.y,ym.m);var c=state.config;var rows=res.stats.map(function(s){var v=s.qtdDia*(+c.medValorDia||0)+s.qtdNoite*(+c.medValorNoite||0)+s.qtd24*(+c.medValor24||0)+s.qtdFeriado*(+c.medValorFeriado||0)+s.sobreDias*(+c.medValorSobre||0)+s.diaristaDias*(+c.medValorDiarista||0);return {s:s,valor:v};});return {res:res,rows:rows};}
 function _money(v){return "R$ "+(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -6442,6 +6501,38 @@ function _temExpediente(){try{var sc=state.schedule;if(!sc)return false;var rs=s
   ["setFolgaCfg","refreshFolgaBadge","renderFolgaDias"].forEach(function(n){var f=window[n];if(typeof f==="function"){window[n]=function(){var r=f.apply(this,arguments);marca();return r;};}});
   marca();
 })();
+</script>
+
+<script>
+// ===== FOLGA FIXA POR TIME (ciclo de 2 semanas) =====
+var _DSEM=["dom","seg","ter","qua","qui","sex","sáb"];
+function _turmaFixaResumo(t){var fx=t.fixa;if(!fx||!fx.ref||!fx.dias||!fx.dias.length)return '';var r0=parseYmd(fx.ref);
+  var a=fx.dias.filter(function(o){return o<7;}).map(function(o){return _DSEM[addDays(r0,o).getDay()];}),b=fx.dias.filter(function(o){return o>=7;}).map(function(o){return _DSEM[addDays(r0,o).getDay()];});
+  return '<div class="tiny" style="flex-basis:100%;color:#047857;margin-top:2px">📅 Folga fixa a partir de '+pad(r0.getDate())+'/'+pad(r0.getMonth()+1)+'/'+r0.getFullYear()+': 1ª semana <b>'+(a.join(" + ")||"—")+'</b> · 2ª semana <b>'+(b.join(" + ")||"—")+'</b>, e assim por diante.</div>';}
+function _turmaFixaEditor(t){var fx=t.fixa||{};var ref=fx.ref||"";var r0=ref?parseYmd(ref):null;var dias=fx.dias||[];
+  var h='<div style="flex-basis:100%;border:1px dashed #a7f3d0;background:#f0fdf4;border-radius:9px;padding:9px 10px;margin-top:6px">'
+   +'<div class="tiny" style="margin-bottom:6px;line-height:1.4">Escolha o <b>primeiro dia do ciclo</b> e marque os dias de folga das <b>duas primeiras semanas</b>. O app repete esse ciclo de 14 dias nos meses seguintes. Ative <b>Rodízio por time</b> na escala de folga.</div>'
+   +'<label class="tiny" style="display:flex;align-items:center;gap:6px;margin-bottom:8px">Início do ciclo <input type="date" value="'+esc(ref)+'" onchange="turmaFixaRef(\''+t.id+'\',this.value)" style="font:inherit;padding:3px 6px;border:1px solid var(--line2);border-radius:6px"></label>';
+  if(r0){h+='<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">';
+    for(var o=0;o<14;o++){var dt=addDays(r0,o),on=dias.indexOf(o)>=0;
+      h+='<button type="button" onclick="turmaFixaDia(\''+t.id+'\','+o+')" style="font:inherit;font-size:11.5px;line-height:1.2;padding:5px 2px;border-radius:7px;cursor:pointer;border:1px solid '+(on?'#2563eb':'var(--line2)')+';background:'+(on?'#2563eb':'#fff')+';color:'+(on?'#fff':'#0f172a')+'">'+_DSEM[dt.getDay()]+'<br><b>'+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'</b>'+(on?'<br>folga':'')+'</button>';}
+    h+='</div><div class="tiny" style="margin-top:6px;color:var(--mut)">'+dias.length+' folga(s) em 14 dias.</div>';}
+  h+='<div style="display:flex;gap:6px;margin-top:8px"><button class="btn ghost" style="padding:4px 10px;font-size:12px" onclick="turmaFixaLimpar(\''+t.id+'\')">Sem folga fixa</button><button class="btn primary" style="padding:4px 10px;font-size:12px" onclick="turmaFixaAbrir(\'\')">Pronto</button></div></div>';
+  return h;}
+function _turmaById(id){return (state.config.turmas||[]).find(function(x){return x.id===id;});}
+function turmaFixaAbrir(id){window._tfAberto=(window._tfAberto===id)?'':id;renderTurmas();}
+function turmaFixaRef(id,v){var t=_turmaById(id);if(!t)return;t.fixa=t.fixa||{dias:[]};t.fixa.ref=v||"";saveConfig();renderTurmas();}
+function turmaFixaDia(id,o){var t=_turmaById(id);if(!t||!t.fixa)return;var a=t.fixa.dias||[];var i=a.indexOf(o);if(i>=0)a.splice(i,1);else a.push(o);a.sort(function(x,y){return x-y;});t.fixa.dias=a;saveConfig();renderTurmas();}
+function turmaFixaLimpar(id){var t=_turmaById(id);if(!t)return;delete t.fixa;window._tfAberto='';saveConfig();renderTurmas();}
+</script>
+
+<script>
+function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";var Y=sc.year,M=sc.month;var out=[];
+  (state.config.turmas||[]).forEach(function(t){if(!(t.fixa&&t.fixa.ref&&t.fixa.dias&&t.fixa.dias.length))return;var m=(state.militares||[]).filter(function(x){return x.turmaId===t.id;})[0];if(!m)return;
+    var c=0,mx=0,ini=0,bi=0;for(var d=1;d<=res.N;d++){var dt=new Date(Y,M,d);var off=(res.folga[d]||[]).some(function(x){return x.id===m.id;})||isUnavailable(m,dt);if(off)c=0;else{c++;if(c===1)ini=d;if(c>mx){mx=c;bi=ini;}}}
+    out.push('<b>'+esc(t.nome)+'</b> (folga fixa): até <b'+(mx>5?' style="color:#b45309"':'')+'>'+mx+' dias seguidos</b>'+(mx>5?' ('+pad(bi)+' a '+pad(bi+mx-1)+'/'+pad(M+1)+')':''));});
+  if(!out.length)return "";
+  return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(out.some(function(x){return x.indexOf("#b45309")>=0;})?' A lei permite até 6 dias seguidos (o descanso precisa vir no 7º dia); o app mantém o ciclo definido para o time.':'')+'</div>';}catch(e){return "";}}
 </script>
 </body>
 </html>
