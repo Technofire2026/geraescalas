@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gera Escalas — Manual de uso</title>
-<meta name="description" content="Manual de uso do Gera Escalas: cadastro de efetivo, tipos de escala, férias e afastamentos, grade mensal, setores, acessos, assinatura e dúvidas frequentes.">
+<meta name="description" content="Manual de uso do Gera Escalas: filiais e setores, cadastro da equipe, tipos de escala, times e folga fixa, feriados, conformidade com a lei, assinatura de ciência, histórico, backups e dúvidas frequentes.">
 <style>
   :root{--indigo:#4f46e5;--indigo-d:#4338ca;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f5f6fb;--teal:#0d9488}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -42,6 +42,15 @@
   .s{color:#16a34a}.f{color:#2563eb}
   footer{border-top:1px solid var(--line);background:var(--soft)}
   .fwrap{max-width:1040px;margin:0 auto;padding:22px 20px;color:var(--mut);font-size:13px;text-align:center}
+  .new{display:inline-block;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;vertical-align:2px;margin-left:4px}
+  .tiny{font-size:13px}
+  figure.tela{margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.06);break-inside:avoid}
+  figure.tela img{display:block;width:100%;height:auto;border-radius:8px}
+  figure.tela figcaption{font-size:12.5px;color:var(--mut);text-align:center;padding:6px 4px 2px}
+  figure.cel{max-width:380px;margin-left:auto;margin-right:auto}
+  .duo{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:center}.duo figure.cel{flex:1 1 240px;margin:12px 0 16px}
+  .warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+  table.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}table.t th{background:#eef2ff;color:#1e1b4b}
   @media print{header .backbtn,nav.toc{display:none}.layout{grid-template-columns:1fr}}
 </style>
 </head>
@@ -60,27 +69,29 @@
     <div class="ttl">Índice</div>
     <ol>
       <li><a href="#inicio">Início rápido</a></li>
-      <li><a href="#efetivo">1. Cadastrar o efetivo</a></li>
-      <li><a href="#tipos">2. Tipos de escala</a></li>
-      <li><a href="#gerar">3. Gerar a escala</a></li>
-      <li><a href="#ajustar">4. Ajustar escala pronta</a></li>
-      <li><a href="#grade">5. Grade mensal</a></li>
-      <li><a href="#setores">6. Setores e Mapa do dia</a></li>
-      <li><a href="#estat">7. Estatísticas</a></li>
-      <li><a href="#config">8. Configurações</a></li>
-      <li><a href="#acessos">9. Acessos</a></li>
-      <li><a href="#imprimir">10. Imprimir e exportar</a></li>
-      <li><a href="#backup">11. Backup</a></li>
-      <li><a href="#nuvem">12. Nuvem</a></li>
-      <li><a href="#assinatura">13. Assinatura</a></li>
-      <li><a href="#celular">14. Usar no celular (instalar como app)</a></li>
-      <li><a href="#funcionarios">15. Funcionários e permutas</a></li>
-      <li><a href="#avisos">16. Avisos e notificações</a></li>
-      <li><a href="#horaextra">17. Hora extra</a></li>
-      <li><a href="#relatorios">18. Relatórios</a></li>
-      <li><a href="#ponto">19. Controle de ponto (biometria)</a></li>
-      <li><a href="#rep">20. AFD, assinatura e termo</a></li>
-      <li><a href="#medico">21. Escala de plantão médico (hospital)</a></li>
+      <li><a href="#filiais">1. Filiais, setores e Mapa do dia</a></li>
+      <li><a href="#equipe">2. Cadastrar a equipe</a></li>
+      <li><a href="#tipos">3. Tipos de escala</a></li>
+      <li><a href="#times">4. Times e folga fixa</a></li>
+      <li><a href="#feriados">5. Feriados e pontos facultativos</a></li>
+      <li><a href="#gerar">6. Gerar a escala</a></li>
+      <li><a href="#ajustar">7. Ajustar escala pronta</a></li>
+      <li><a href="#grade">8. Grade mensal</a></li>
+      <li><a href="#lei">9. Estatística e conformidade com a lei</a></li>
+      <li><a href="#config">10. Configurações</a></li>
+      <li><a href="#acessos">11. Acessos (operadores)</a></li>
+      <li><a href="#funcionarios">12. Funcionários, permutas e ciência</a></li>
+      <li><a href="#avisos">13. Avisos e notificações</a></li>
+      <li><a href="#horaextra">14. Hora extra</a></li>
+      <li><a href="#relatorios">15. Relatórios</a></li>
+      <li><a href="#historico">16. Histórico de alterações</a></li>
+      <li><a href="#backup">17. Backup e cópias na nuvem</a></li>
+      <li><a href="#imprimir">18. Imprimir e exportar</a></li>
+      <li><a href="#celular">19. Usar no celular</a></li>
+      <li><a href="#assinatura">20. Assinatura do plano</a></li>
+      <li><a href="#ponto">21. Controle de ponto</a></li>
+      <li><a href="#rep">22. AFD, assinatura digital e termo</a></li>
+      <li><a href="#medico">23. Plantão médico (hospital)</a></li>
       <li><a href="#faq">Dúvidas frequentes</a></li>
     </ol>
   </nav>
@@ -88,343 +99,416 @@
   <main>
     <section id="inicio">
       <h2>Início rápido</h2>
-      <p class="lead">O Gera Escalas monta escalas de serviço de forma justa e automática, com continuidade entre os meses. Em 4 passos:</p>
+      <p class="lead">O Gera Escalas monta escalas de trabalho de forma justa, automática e dentro da lei, com continuidade entre os meses. A tela principal segue 5 passos numerados:</p>
       <ul>
-        <li><b>1.</b> Cadastre o <b>efetivo</b> (as pessoas) na aba <b>Efetivo</b>.</li>
-        <li><b>2.</b> Escolha o <b>tipo de escala</b> e o <b>mês/ano</b>.</li>
-        <li><b>3.</b> Clique em <b>Gerar escala</b>.</li>
-        <li><b>4.</b> Confira, ajuste se precisar, e <b>imprima/exporte</b>.</li>
+        <li><b>1. Filial e setor:</b> escolha onde a escala vale (a filial e o setor).</li>
+        <li><b>2. Configuração da escala:</b> escolha o <b>tipo de escala</b> e ajuste as regras em <b>✏️ Editar regras</b>. O quadro <b>⚙ Configuração atual</b> resume tudo o que está valendo.</li>
+        <li><b>3. Funcionários:</b> cadastre a equipe (um a um ou por CSV).</li>
+        <li><b>4. Período:</b> escolha o mês e o ano.</li>
+        <li><b>5. Gerar escala:</b> confira a opção de continuidade e clique em <b>↻ Gerar escala</b>.</li>
       </ul>
-      <div class="tip">💡 Funciona no celular e no computador, com o mesmo login. Seus dados ficam salvos na nuvem.</div>
+      <div class="tip">💡 Funciona no celular e no computador, com o mesmo login. Os dados ficam na nuvem, com cópia automática todo dia.</div>
+      <figure class="tela"><img src="manual-telas/01_tela_principal.jpg" alt="A tela principal: os 5 passos e o resumo da configuração atual." loading="lazy"><figcaption>A tela principal: os 5 passos e o resumo da configuração atual.</figcaption></figure>
     </section>
 
-    <section id="efetivo">
-      <h2>1. Cadastrar o efetivo</h2>
+    <section id="filiais">
+      <h2>1. Filiais, setores e Mapa do dia</h2>
+      <p><b>Filial</b> é uma unidade da empresa (loja, base, unidade). Cada filial tem nome, CNPJ e endereço próprios, que saem no cabeçalho da escala e nos PDFs. Dentro da filial ficam os <b>setores</b> (ex.: Operacional, UTI, Portaria), e cada setor tem a sua equipe e a sua escala.</p>
       <ul>
-        <li><b>➕ Adicionar pessoa:</b> só o <b>nome</b> é obrigatório. Em “+ mais dados” você informa CPF, telefone, e-mail e endereço (opcionais).</li>
-        <li><b>⬆ Importar por CSV:</b> cadastre várias pessoas de uma vez. Baixe o modelo, preencha no Excel (salve como “CSV UTF-8”) e importe. Colunas: nome, cargo/função, cpf, telefone, email, endereço, férias.</li>
-        <li><b>Criar o login da equipe na importação:</b> ao importar, o <b>proprietário</b> pode marcar a opção <b>“Criar login de funcionário”</b>. Quem tiver <b>e-mail</b> no CSV ganha acesso automaticamente e recebe um convite por e-mail para <b>definir a própria senha</b>. O funcionário entra vinculado ao <b>setor selecionado</b> no momento da importação. É a forma mais rápida de dar acesso a equipes grandes, sem cadastrar um por um.</li>
-        <li><b>Férias e atestado:</b> marque as <b>datas</b> na própria pessoa (botões de período e “+ atestado”). O número de dias de férias é ajustável por pessoa, e o <b>padrão</b> é definido em <b>Configurações → Férias (padrão)</b> — use <b>30</b> (CLT) ou <b>35</b> (militar, com os 5 dias de recesso administrativo). O app considera isso ao gerar a escala, inclusive o dia do retorno.</li>
-        <li><b>Setas (ordem):</b> definem a <b>ordem inicial</b> da rotação — você escolhe quem começa.</li>
-        <li><b>Editar / remover:</b> cada pessoa tem botões de edição e exclusão na lista.</li>
+        <li>Crie filiais e setores em <b>⚙ Configurações</b> ou pelos botões <b>+ Nova filial</b> e <b>+ Novo setor</b> do passo 1.</li>
+        <li>Cada filial pode ter um <b>gerente</b>, que só vê e altera a filial dele (veja <a href="#acessos">Acessos</a>).</li>
+        <li>O <b>Mapa do dia</b> mostra, para uma data, quem está de serviço em cada setor.</li>
+      </ul>
+      <p>Vários setores e filiais fazem parte do plano <b>Profissional</b>.</p>
+    </section>
+
+    <section id="equipe">
+      <h2>2. Cadastrar a equipe</h2>
+      <ul>
+        <li><b>➕ Cadastrar funcionário:</b> só o <b>nome</b> é obrigatório. Em “mais dados” você informa cargo, sexo, CPF, telefone, e-mail e endereço.</li>
+        <li><b>Sexo:</b> marque nas mulheres. É o que permite ao app garantir a <b>folga dominical a cada 15 dias</b> (CLT art. 386).</li>
+        <li><b>⬆ Importar CSV:</b> cadastre várias pessoas de uma vez. Baixe o modelo, preencha no Excel (salve como “CSV UTF-8”) e importe. Colunas: nome, cargo, cpf, telefone, email, endereço, férias.</li>
+        <li><b>Criar o login na importação:</b> o proprietário pode marcar <b>“Criar login de funcionário”</b>. Quem tiver <b>e-mail</b> no CSV recebe um convite para definir a própria senha e entra vinculado ao setor selecionado.</li>
+        <li><b>Férias e atestado:</b> marque as datas na própria pessoa (botões <b>+ período</b> e <b>+ atestado</b>). O padrão de dias de férias fica em <b>⚙ Configurações → Férias (padrão)</b> (30 dias é o padrão da CLT). O app considera isso ao gerar, inclusive o dia do retorno.</li>
+        <li><b>Setas (ordem):</b> definem a ordem inicial da rotação e quem assina a escala no modo automático.</li>
       </ul>
     </section>
 
     <section id="tipos">
-      <h2>2. Tipos de escala</h2>
-      <h3>Giro — 2 giros/dia</h3>
-      <p>Dois turnos por dia (1º e 2º giro) que se encadeiam: quem entra hoje faz o 1º giro e no dia seguinte o 2º. Comum em supervisão, centrais de operação e forças de segurança.</p>
-      <h3>3 Giros</h3>
-      <p>Três turnos por dia, cobrindo 24h em 3 períodos. Para operações com cobertura contínua.</p>
-      <h3>Plantão 24h</h3>
-      <p>Um plantão de 24 horas por dia, revezando as pessoas. Comum em bombeiros, saúde e segurança.</p>
-      <h3>Turno (dia ou noite)</h3>
-      <p>Um turno fixo por dia, para quem funciona só em um período.</p>
-      <h3>Ciclo por times</h3>
-      <p>Equipes fixas que se revezam por dia. No <b>regime 24h</b>: 3 times = 24×48, 4 times = 24×72. No <b>regime 12h</b>: times de dia e de noite. Você cria os times e distribui as pessoas.</p>
-      <h3>Ciclo individual <span class="pill">novo</span></h3>
-      <p>Igual ao ciclo por times, mas revezando <b>cada pessoa</b> (sem precisar montar times). Escolha o <b>plantão</b> (24h ou 12h dia/noite) e o <b>descanso</b> — há atalhos prontos: <b>24×48, 24×72, 12×36, 12×48</b>. As pessoas entram em rodízio na ordem do efetivo; quem está de férias/atestado é pulado. Para o ciclo fechar certinho, o nº de pessoas deve bater com o ciclo (ex.: 24×48 → 3 pessoas; 24×72 → 4; 12×36 → 4).</p>
-      <h3>Plantão médico <span class="pill">hospital</span></h3>
-      <p>Para <b>hospitais e clínicas</b>, onde <b>vários médicos</b> trabalham no mesmo turno, com papéis diferentes (plantonista, diarista, sobreaviso, residente), feriados e valor por plantão. Tem uma seção só dele: <a href="#medico">Escala de plantão médico</a>.</p>
-      <h3>Folga rotativa (5x2, 6x1) <span class="pill">nova lei</span></h3>
-      <p>Todos trabalham e o app define <b>quem folga</b> a cada dia. Opções:</p>
+      <h2>3. Tipos de escala</h2>
+      <p>Todas as regras ficam em <b>✏️ Editar regras</b>, e cada tipo mostra só os campos dele, inclusive os <b>horários</b> <span class="new">novo</span> (giros, plantão 24h, turno do dia e da noite). Os horários salvam sozinhos ao mudar e aparecem no resumo da configuração.</p>
+
+      <h3>Folga rotativa (5x2, 6x1, 4x3) <span class="pill">nova lei</span></h3>
+      <p>Todos trabalham e o app define <b>quem folga</b> a cada dia. O quadro de regras tem quatro blocos:</p>
       <ul>
-        <li><b>Trabalha × Folga</b> (ex.: 6×1 ou 5×2) — há os atalhos <b>6x1</b> e <b>✅ 5x2 (nova lei)</b>. Um <b>selo</b> ao lado mostra o modelo atual (ex.: 5×2).</li>
-        <li><b>Folgas em bloco ou não seguidas</b> (quando a folga é maior que 1): <b>em bloco</b> = os dias de folga saem juntos (ex.: sábado e domingo); <b>não seguidas</b> = a pessoa não folga em dias seguidos — folga hoje, só volta a folgar depois de pelo menos um dia de trabalho (respeitando as demais regras).</li>
-        <li><b>Folgam por dia</b> (antes “Máx/dia”): é o <b>teto</b> de pessoas que podem folgar no mesmo dia — não é uma meta. A <b>quantidade de folgas</b> de cada pessoa segue o ritmo da escala: num 5×2, cerca de <b>9 folgas no mês</b> (2 a cada 7 dias), de forma equilibrada entre todos.</li>
-        <li><b>Domingos por pessoa</b>: quantos domingos de folga cada pessoa tem no mês (a lei exige ao menos 1). O app <b>nunca ultrapassa</b> esse número nem o teto por dia.</li>
-        <li><b>Folgas/semana (teto)</b> por pessoa (0 = sem limite).</li>
-        <li><b>Folga no domingo</b> garantida (descanso semanal).</li>
-        <li><b>Dias de folga</b>: em quais dias da semana pode haver folga. Útil para <b>bar/restaurante</b> que não quer folga na <b>sexta e no sábado</b> (dias de pico) — a folga <b>nunca</b> cai nos dias bloqueados.</li>
-        <li><b>Horário</b> do expediente (início e fim), usado no cálculo das horas.</li>
-        <li><b>Intervalo de almoço</b> 🍽️ (opcional): informe a <b>hora do almoço</b> e os <b>minutos</b> de intervalo. Ele aparece no horário da escala e, conforme a lei, <b>não conta</b> nas horas trabalhadas da semana/mês.</li>
-        <li><b>♀ Folga dominical quinzenal p/ mulheres</b> (CLT art. 386): quando ligada, garante à mulher folga em um <b>domingo a cada 15 dias</b> (domingos alternados) — nunca dois domingos seguidos. Marque o <b>sexo</b> de cada pessoa no cadastro. É <b>opcional</b>: desligue se a sua <b>convenção coletiva</b> dispensar a regra.</li>
+        <li><b>Ritmo:</b> Trabalha × Folga, e folgas <b>em bloco</b> (juntas) ou <b>não seguidas</b>.</li>
+        <li><b>Cobertura:</b> <b>folgam por dia</b> (o teto de pessoas de folga no mesmo dia) e <b>folgas/semana</b> por pessoa (0 = sem limite).</li>
+        <li><b>Descanso:</b> folga no domingo, quantos domingos por pessoa, <b>♀ folga dominical quinzenal para mulheres</b> e em quais <b>dias da semana</b> pode haver folga (útil para bloquear sexta e sábado em bar e restaurante).</li>
+        <li><b>Horário &amp; atalhos:</b> início e fim do expediente, <b>🍽️ refeição</b> (hora e duração, que não contam na jornada) e os atalhos <b>6x1</b>, <b>5x2 (nova lei)</b> e <b>4x3 (40h)</b>.</li>
       </ul>
-      <p>O botão <b>5x2 (nova lei)</b> já aplica a escala da <b>EC 141/2026</b> (fim da 6x1). Comum em comércio, bares, restaurantes e serviços. Quando a escala fica <b>100% dentro da lei</b>, o app mostra um <b>selo de conformidade</b> e uma <b>comemoração</b> — confira os detalhes na aba <b>Estatística</b>.</p>
+      <p>Logo abaixo ficam três opções importantes:</p>
+      <ul>
+        <li><b>🔁 Usar folguistas:</b> pessoal de reserva que cobre as folgas da equipe.</li>
+        <li><b>👥 Rodízio por time:</b> quem é do mesmo time folga e trabalha junto (veja <a href="#times">Times e folga fixa</a>).</li>
+        <li><b>📜 Acordo ou convenção coletiva de compensação</b> <span class="new">novo</span>: diz ao app qual regra de dias seguidos vale para a empresa.</li>
+      </ul>
+      <table class="t">
+        <tr><th></th><th>Sem acordo coletivo (regra geral)</th><th>Com acordo ou convenção de compensação</th></tr>
+        <tr><td><b>Dias seguidos</b></td><td>No máximo <b>5</b></td><td>No máximo <b>6</b>, com folga obrigatória no 7º</td></tr>
+        <tr><td><b>Folgas</b></td><td>2 em cada semana</td><td>Média de 2 por semana no mês</td></tr>
+        <tr><td><b>Limite de 42h</b></td><td>Em cada semana</td><td>Pela média semanal do mês</td></tr>
+      </table>
+      <p class="tiny">Base: EC 141/2026 e Portaria MTE 2.041/2026. Marque o acordo só se a empresa tiver o documento.</p>
+      <figure class="tela"><img src="manual-telas/02_editar_regras.jpg" alt="Editar regras da folga rotativa: ritmo, cobertura, descanso, horário e as opções de folguistas, rodízio por time e acordo coletivo." loading="lazy"><figcaption>Editar regras da folga rotativa: ritmo, cobertura, descanso, horário e as opções de folguistas, rodízio por time e acordo coletivo.</figcaption></figure>
+
       <h3>Vários turnos no mesmo setor</h3>
-      <p>Em <b>Editar regras → Turnos</b>, ligue <b>“Vários turnos neste setor”</b> e crie os turnos (ex.: <b>07h</b>, <b>19h</b>), cada um com seu <b>horário</b> e <b>intervalo de almoço</b>. No cadastro de cada pessoa, escolha o turno dela. O app gera <b>uma grade e uma estatística por turno</b>. A opção <b>“Escalonar folgas entre os turnos”</b> faz cada turno folgar em <b>dias diferentes</b>, espalhando a demanda e reduzindo a quantidade de folguistas necessários.</p>
-      <h3>Folguistas (reserva que cobre as folgas)</h3>
-      <p>Ligue <b>“Usar folguistas”</b> nas regras da folga. A escala é gerada com os <b>efetivos</b> e, nos dias de folga, você insere os <b>folguistas</b> (pessoal de reserva). Clique em <b>“Preencher folguistas automaticamente”</b> para o app distribuir a cobertura, ou clique numa <b>folga (F)</b> na grade e escolha o folguista manualmente. O app informa <b>quantos folguistas</b> são necessários para fechar a cobertura dentro da lei. A cobertura aparece na grade com a letra <b>C</b> (cor própria).</p>
-      <h3>Folguistas coringa (cobrem qualquer turno)</h3>
-      <p>Um <b>coringa</b> é um folguista que cobre folgas de <b>qualquer turno</b>, no horário do turno coberto; nos dias sem folga para cobrir, fica de <b>reserva</b> (de serviço). Marque a pessoa como <b>coringa</b> no cadastro. O app distribui os coringas de forma inteligente — eles <b>descansam nos dias de menor movimento</b> e trabalham nos dias cheios — e mostra a <b>escala dos coringas</b> com estatística e enquadramento na CLT.</p>
-      <h3>Imprimir e enviar a escala de cobertura</h3>
-      <p>No quadro de cobertura, o botão <b>“🖨️ Imprimir cobertura”</b> gera uma folha com <b>duas partes</b>: <b>por dia</b> (quem cobre quem, com data e horário) para fixar num quadro, e <b>por folguista</b> (a escala individual de cada um). Na escala individual há um botão <b>“📱 Enviar pelo WhatsApp”</b> que manda a escala pronta para o celular da pessoa (cadastre o telefone dela).</p>
-      <h3>Permuta de cobertura</h3>
-      <p>Clique numa folga já coberta na grade, aba <b>🔁 Folguista</b>, e use <b>“Permutar cobertura”</b> para <b>trocar quem cobre</b> duas folgas do mesmo dia. Os folguistas envolvidos recebem o aviso no celular.</p>
-      <h3>Avisos e sugestões</h3>
-      <p>Se a configuração <b>não couber</b> no efetivo (ex.: não dá para todos terem domingo sem alguém trabalhar demais), o app <b>avisa antes de gerar</b> e sugere a <b>mudança mínima</b>: aumentar o “folgam por dia”, reduzir os domingos por pessoa, liberar mais dias para folga, incluir pessoas ou pagar hora extra. Há <b>botões de ajuste rápido</b> que corrigem com um toque.</p>
-      <h3>Amostra com funcionário coringa</h3>
-      <p>Quando você quer manter uma regra apertada (ex.: sexta e sábado sem folga), o botão <b>“Gerar amostra com coringa”</b> monta uma escala em que <b>todos</b> recebem folga e domingo corretos, sem ninguém trabalhando além do limite. Os turnos que faltam viram <b>serviço de coringa</b>: você cobre cada um com <b>hora extra</b> de alguém do quadro, clicando em <b>“Atribuir hora extra”</b>. O app usa o <b>mínimo</b> de coringas necessário.</p>
+      <p>Em <b>Editar regras</b>, ligue <b>“Vários turnos neste setor”</b> e crie os turnos (ex.: A, B, C), cada um com horário e refeição. No cadastro de cada pessoa, escolha o turno. O app gera <b>uma grade e uma estatística por turno</b>.</p>
+
+      <h3>Folguistas e coringas</h3>
+      <ul>
+        <li><b>Folguista do turno:</b> cobre as folgas do turno dele. Nos dias sem folga para cobrir, ele pode ficar <b>de folga</b> ou <b>trabalhar no expediente</b> (aparece como <span class="key s">S</span>), sempre dentro das 42h semanais.</li>
+        <li><b>Coringa:</b> cobre folgas de <b>qualquer turno</b>, no horário do turno coberto, respeitando o limite de horas e o descanso de 11h entre jornadas.</li>
+        <li>Clique em <b>“Preencher folguistas automaticamente”</b> ou numa folga (<span class="key f">F</span>) da grade para escolher quem cobre. A cobertura aparece com a letra <b>C</b>.</li>
+        <li>O app informa <b>quantos folguistas</b> faltam para cobrir todas as folgas dentro da lei.</li>
+      </ul>
+
+      <h3>Outros tipos</h3>
+      <ul>
+        <li><b>Giro (2 giros/dia):</b> dois turnos por dia que se encadeiam (quem faz o 1º hoje faz o 2º amanhã).</li>
+        <li><b>3 Giros:</b> três turnos por dia, cobrindo 24h.</li>
+        <li><b>Plantão 24h:</b> um plantão de 24 horas por dia, revezando as pessoas.</li>
+        <li><b>Turno (dia ou noite):</b> um turno fixo por dia.</li>
+        <li><b>Ciclo por times:</b> equipes fixas que se revezam (24×48, 24×72, 12×36…).</li>
+        <li><b>Ciclo individual:</b> igual ao ciclo, revezando cada pessoa (atalhos 24×48, 24×72, 12×36 e 12×48).</li>
+        <li><b>Plantão médico:</b> vários médicos por turno, com papéis e faturamento (veja <a href="#medico">Plantão médico</a>).</li>
+      </ul>
+      <p>Em Giro, 3 Giros, Plantão 24h e Turno, a opção <b>Rodízio de fim de semana</b> evita que a mesma pessoa pegue fins de semana seguidos.</p>
+    </section>
+
+    <section id="times">
+      <h2>4. Times e folga fixa</h2>
+      <p>Use times quando grupos de pessoas devem <b>folgar e trabalhar juntos</b>. Ligue <b>👥 Rodízio por time</b> em Editar regras e organize os times em <b>⚙ Configurações → Times</b>.</p>
+      <h3>Criar times e colocar as pessoas <span class="new">novo</span></h3>
+      <ul>
+        <li>Digite o nome e clique em <b>Adicionar time</b>.</li>
+        <li>Em <b>Atribuir pessoas aos times</b>, cada time é uma coluna com as pessoas em etiquetas, mais a coluna <b>Sem time</b>.</li>
+        <li><b>Busca:</b> digite parte do nome para achar a pessoa em qualquer time.</li>
+        <li><b>Mover em lote:</b> clique nas pessoas (ou em <b>marcar todos</b>), escolha o time de destino e clique em <b>Mover</b>.</li>
+        <li><b>Arrastar:</b> no computador, arraste a pessoa (ou as selecionadas) para a coluna de outro time.</li>
+      </ul>
+      <figure class="tela"><img src="manual-telas/09_atribuir_times.jpg" alt="Atribuir pessoas aos times: uma coluna por time, com busca, seleção em lote e arrastar." loading="lazy"><figcaption>Atribuir pessoas aos times: uma coluna por time, com busca, seleção em lote e arrastar.</figcaption></figure>
+      <h3>Folga fixa do time</h3>
+      <p>Quando o cliente já tem um padrão de folgas (ex.: um time alterna sábado/domingo e domingo/segunda), clique em <b>📅 Folga fixa</b> na linha do time:</p>
+      <ul>
+        <li>Escolha o <b>início do ciclo</b>. Aparecem 14 dias (duas semanas).</li>
+        <li>Clique nos dias de folga até ficarem azuis e clique em <b>Pronto</b>.</li>
+        <li>O app repete esse ciclo de 14 dias em todos os meses seguintes. <b>Sem folga fixa</b> desfaz.</li>
+      </ul>
+      <figure class="tela"><img src="manual-telas/08_times_folga_fixa.jpg" alt="Folga fixa do Time Alfa: os dias em azul são as folgas das duas primeiras semanas do ciclo." loading="lazy"><figcaption>Folga fixa do Time Alfa: os dias em azul são as folgas das duas primeiras semanas do ciclo.</figcaption></figure>
+      <div class="warn">Se o ciclo passar de 5 dias seguidos de trabalho, ele só vale com <b>acordo coletivo de compensação</b>. Sem o acordo marcado, o app mantém o ciclo, avisa em vermelho e não dá o selo de conformidade.</div>
+      <p>Na grade mensal, cada time aparece em um bloco separado, com o nome, o nº de pessoas e a folga fixa.</p>
+    </section>
+
+    <section id="feriados">
+      <h2>5. Feriados e pontos facultativos <span class="new">novo</span></h2>
+      <p>No passo 2, clique em <b>🗓 Feriados</b>:</p>
+      <ul>
+        <li><b>Ano:</b> escolha no topo. A lista mostra só os feriados daquele ano e avisa quais outros anos já estão carregados.</li>
+        <li><b>Estado e município:</b> os <b>26 estados e o DF</b> estão disponíveis, cada um com a <b>capital</b>. Escolha e clique em <b>+ Feriados e pontos facultativos de [ano]</b>.</li>
+        <li><b>Tipos:</b> cada data mostra se é nacional, estadual, municipal ou ponto facultativo. Datas que mudam todo ano (Carnaval, Corpus Christi etc.) são calculadas sozinhas.</li>
+        <li><b>Ponto facultativo não é feriado:</b> é dia normal de trabalho, a não ser que você marque <b>empresa vai folgar</b>.</li>
+        <li><b>Feriado em que a empresa funciona:</b> deixe marcado <b>empresa funciona</b>. Quem trabalha nesse dia precisa receber em dobro ou ganhar outra folga. Ligue <b>folga compensatória</b> ou <b>pagamento em dobro</b> no mesmo painel.</li>
+        <li><b>Outras cidades:</b> adicione as datas à mão (data, nome e tipo).</li>
+        <li><b>Ano novo automático:</b> ao gerar o primeiro mês de um ano que ainda não tem feriados, o app carrega os do estado e da cidade escolhidos.</li>
+      </ul>
+      <p>Na escala, feriado aparece com <b>★</b> e ponto facultativo com <b>◇</b>.</p>
+      <figure class="tela cel"><img src="manual-telas/07_feriados.jpg" alt="Feriados: ano, estado e município, com o tipo de cada data." loading="lazy"><figcaption>Feriados: ano, estado e município, com o tipo de cada data.</figcaption></figure>
     </section>
 
     <section id="gerar">
-      <h2>3. Gerar a escala</h2>
+      <h2>6. Gerar a escala</h2>
       <ul>
-        <li>Escolha <b>mês e ano</b> e clique em <b>Gerar escala</b>.</li>
-        <li><b>Continuidade entre meses:</b> com a opção <b>🔗 Aproveitar o fim da escala do mês anterior</b> ligada, o app começa o mês novo de onde o anterior parou (evitando que alguém repita fins de semana seguidos, por exemplo).</li>
-        <li><b>Distribuição justa:</b> o app equilibra serviço, fins de semana e folgas automaticamente.</li>
-        <li><b>Rodízio de fim de semana:</b> para Giro, 3 Giros, Plantão 24h e Turno, a opção <b>Rodízio de fim de semana</b> (ligada por padrão) evita que a mesma pessoa pegue <b>fins de semana seguidos</b> — entra sempre quem está há mais tempo sem um. Em equipes pequenas, onde todos precisam trabalhar no fim de semana, ele distribui o mais igual possível. É o mesmo tipo de regra ajustável da folga rotativa.</li>
+        <li>No passo 4, escolha <b>mês e ano</b>. No passo 5, clique em <b>↻ Gerar escala</b>.</li>
+        <li><b>Continuidade:</b> a opção <b>🔗 Aproveitar o fim da escala do mês anterior</b> fica no passo 5. Ligada, o mês novo começa de onde o anterior parou (dias seguidos, fins de semana, ciclo dos times). Desligue só no primeiro mês da escala. O link <b>limpar histórico de continuidade</b> zera essa memória.</li>
+        <li><b>Antes de gerar:</b> se a configuração não couber na equipe (ex.: domingo para todos sem ninguém trabalhar demais), o app avisa e sugere a menor mudança, com botões de ajuste rápido.</li>
+        <li><b>Depois de gerar:</b> os avisos em cima da grade explicam qualquer ponto de atenção, como dias seguidos, carga acima do limite ou folgas que faltam cobrir.</li>
       </ul>
-      <div class="tip">Quanto mais gente na escala, mais os fins de semana giram. Em <b>3 Giros</b>, cada dia precisa de 3 pessoas (até 6 por fim de semana), então com efetivo pequeno é natural que quase todos trabalhem todo fim de semana — aumente o efetivo para folgar mais fins de semana.</div>
+      <figure class="tela"><img src="manual-telas/03_passo5_gerar.jpg" alt="Passo 5: a opção de continuidade fica junto do botão Gerar escala." loading="lazy"><figcaption>Passo 5: a opção de continuidade fica junto do botão Gerar escala.</figcaption></figure>
     </section>
 
     <section id="ajustar">
-      <h2>4. Ajustar uma escala já pronta</h2>
+      <h2>7. Ajustar uma escala já pronta</h2>
       <ul>
-        <li><b>Permuta / Substituição:</b> o botão <b>🔁 Permuta / Substituição</b> permite substituir alguém num dia ou permutar (trocar) entre dois dias. Funciona em todos os tipos, inclusive no plantão médico.</li>
-        <li><b>🩺 Aplicar afastamento</b> (giro, 24h e turno): quando a escala já está pronta e alguém pega atestado <b>depois</b>, recalcula só a partir daquele dia — o sucessor assume e os dias já cumpridos ficam intactos.</li>
-        <li><b>Folga rotativa:</b> aqui não precisa do botão — marque o afastamento e <b>gere a escala de novo</b>; o app tira a pessoa dos dias afastados e redistribui.</li>
+        <li><b>🔁 Permuta / Mover folga:</b> substitui alguém num dia, troca dois dias entre pessoas ou move uma folga para outro dia. O app confere o limite de folgas da semana e sugere outro dia quando precisa.</li>
+        <li><b>Clique na grade:</b> clique em qualquer dia da pessoa para lançar <b>hora extra</b> ou fazer a permuta ali mesmo.</li>
+        <li><b>🩺 Aplicar afastamento</b> (giro, 24h e turno): quando alguém pega atestado depois da escala pronta, o app recalcula só a partir daquele dia.</li>
+        <li><b>Folga rotativa:</b> marque o afastamento e gere de novo. O app tira a pessoa dos dias afastados e redistribui.</li>
       </ul>
+      <figure class="tela cel"><img src="manual-telas/15_permuta.jpg" alt="Permuta / Mover folga: troca de folgas entre duas pessoas ou mudança da folga de uma pessoa." loading="lazy"><figcaption>Permuta / Mover folga: troca de folgas entre duas pessoas ou mudança da folga de uma pessoa.</figcaption></figure>
+      <p>Toda alteração fica no <a href="#historico">histórico</a> e, se o aviso automático estiver ligado, a equipe afetada é avisada (veja <a href="#avisos">Avisos</a>).</p>
     </section>
 
     <section id="grade">
-      <h2>5. Grade mensal (folga rotativa)</h2>
-      <p>Na folga, alterne entre <b>Por dia</b> e <b>Grade mensal</b>. Na grade:
-        <span class="key s">S</span> = em serviço ·
+      <h2>8. Grade mensal</h2>
+      <p>Na folga rotativa, alterne entre <b>Por dia</b> e <b>Grade mensal</b>. Na grade:
+        <span class="key s">S</span> = serviço ·
         <span class="key f">F</span> = folga ·
+        <b>C</b> = cobrindo folga ·
         🏖️ = férias ·
-        🩹 = atestado.</p>
+        🩹 = atestado ·
+        ★ = feriado ·
+        ◇ = ponto facultativo ·
+        <b style="color:#ea580c">+Xh</b> = hora extra.</p>
+      <p>Com <b>rodízio por time</b>, a grade fica <b>separada por time</b>, como nos turnos. Os times vêm primeiro, depois “Sem time” e “Folguistas”. O botão <b>🔍 Visualizar</b> abre a grade em tela cheia.</p>
+      <figure class="tela"><img src="manual-telas/04_grade_por_time.jpg" alt="Grade mensal separada por time, com os avisos da folga fixa e o selo de conformidade." loading="lazy"><figcaption>Grade mensal separada por time, com os avisos da folga fixa e o selo de conformidade.</figcaption></figure>
     </section>
 
-    <section id="setores">
-      <h2>6. Setores e Mapa do dia</h2>
-      <p>Se sua operação tem áreas diferentes (ex.: UTI, Portaria, Pronto-Socorro), crie <b>setores</b> em Configurações. Cada setor tem <b>seu próprio efetivo e escala</b>. O <b>Mapa do dia</b> mostra, para uma data, quem está de serviço em cada setor.</p>
-    </section>
-
-    <section id="estat">
-      <h2>7. Estatísticas</h2>
-      <p>A aba de <b>Estatística</b> mostra, por pessoa, quantos serviços, fins de semana e horas. Na folga, há um alerta de <b>limite legal</b> de jornada (42h/semana a partir de 16/12/2026, e 40h a partir de 16/12/2027, conforme a EC 141/2026) para você não passar do permitido.</p>
+    <section id="lei">
+      <h2>9. Estatística e conformidade com a lei</h2>
+      <p>A aba <b>📊 Estatística</b> mostra, por pessoa, dias trabalhados, folgas, horas no mês, maior semana, situação na CLT e domingo de folga. O limite legal é de <b>42h por semana</b> a partir de 16/12/2026 e de <b>40h</b> a partir de 16/12/2027 (EC 141/2026).</p>
+      <p>Quando tudo está dentro da regra, a escala recebe o <b>selo “Escala em conformidade com a nova lei”</b>.</p>
+      <figure class="tela"><img src="manual-telas/05_estatistica.jpg" alt="Estatística: dias, folgas, horas, maior semana, situação na CLT e domingo de folga de cada pessoa." loading="lazy"><figcaption>Estatística: dias, folgas, horas, maior semana, situação na CLT e domingo de folga de cada pessoa.</figcaption></figure>
+      <h3>Conformidade por pessoa <span class="new">novo</span></h3>
+      <p>Em <b>📄 Relatórios → ✅ Conformidade por pessoa</b> (ou no botão da aba Estatística), o app confere cada funcionário. Para cada um, a linha traz:</p>
+      <ul>
+        <li>maior sequência de dias seguidos, contando o fim do mês anterior;</li>
+        <li>repousos semanais (sem contar feriados) e o mínimo exigido;</li>
+        <li>domingos de folga e, para as mulheres, se trabalhou dois domingos seguidos;</li>
+        <li>feriados trabalhados;</li>
+        <li>maior semana ou média semanal (com acordo) e horas no mês.</li>
+      </ul>
+      <p>Cada pessoa fica <b>✔ Conforme</b>, <b>⚠ Atenção</b> ou <b>✖ Fora</b>, com o motivo escrito. O relatório sai em PDF e CSV, com as regras conferidas no cabeçalho.</p>
+      <figure class="tela"><img src="manual-telas/06_conformidade.jpg" alt="Relatório de conformidade por pessoa, com o resumo e as regras conferidas." loading="lazy"><figcaption>Relatório de conformidade por pessoa, com o resumo e as regras conferidas.</figcaption></figure>
+      <div class="tip">Se aparecer “pessoas sem sexo informado”, complete o cadastro. A regra dos domingos das mulheres só é conferida para quem está marcado como feminino.</div>
     </section>
 
     <section id="config">
-      <h2>8. Responsável, logo e configurações</h2>
-      <p>Em <b>Configurações</b> você define o <b>responsável pela escala</b> (nome que assina), pode colocar a <b>logo</b> da sua organização e ajustar horários e preferências.</p>
+      <h2>10. Configurações</h2>
+      <p>Em <b>⚙ Configurações</b> ficam: filiais e setores, times, compartilhar o app, férias (padrão), <b>assinaturas da escala</b> (responsável, cargo e quem assina), <b>cabeçalho e logo</b> do PDF, referência do mês anterior, auditoria, operadores, trocar senha, backup e recomeçar escalas.</p>
+      <p>Os horários de cada tipo de escala ficam em <b>✏️ Editar regras</b>, não nas Configurações.</p>
     </section>
 
     <section id="acessos">
-      <h2>9. Acessos (operadores)</h2>
+      <h2>11. Acessos (operadores)</h2>
+      <table class="t">
+        <tr><th>Acesso</th><th>O que pode</th></tr>
+        <tr><td><b>Proprietário</b></td><td>Tudo: assinatura, filiais, operadores, backups da empresa toda.</td></tr>
+        <tr><td><b>Administrador</b></td><td>Monta e altera escalas de todas as filiais. Não mexe em assinatura nem em operadores.</td></tr>
+        <tr><td><b>Gerente de filial</b> <span class="new">novo</span></td><td>Monta e altera escalas <b>só da filial dele</b>. Tem as Configurações do dia a dia (times, horários, assinaturas, cabeçalho, histórico, trocar senha). Não vê assinatura, filiais nem operadores.</td></tr>
+        <tr><td><b>Funcionário</b></td><td>Vê a própria escala e a do setor, pede permuta, recebe avisos e <b>assina a ciência</b> da escala.</td></tr>
+        <tr><td><b>Visualização</b></td><td>Só consulta, sem alterar nada.</td></tr>
+      </table>
+      <h3>Cadastrar um operador</h3>
       <ul>
-        <li><b>Proprietário:</b> dono da conta — administra tudo e os acessos.</li>
-        <li><b>Administrador:</b> cria e edita efetivo e escalas.</li>
-        <li><b>Visualização:</b> só vê a escala, não altera.</li>
+        <li>Em <b>⚙ Configurações → Operadores</b>, preencha nome, cargo (opcional), e-mail e senha inicial, e escolha o acesso. Uma linha abaixo explica o que aquele acesso pode fazer.</li>
+        <li><b>Gerente:</b> escolha a filial. <b>Funcionário:</b> informe a <b>pessoa na escala</b> (o nome exatamente como aparece na escala) e o setor.</li>
+        <li><b>E-mail que já tem conta</b> no Gera Escalas (ex.: quem fez um teste grátis): deixe a senha em branco. O app <b>vincula</b> a conta à sua empresa e a pessoa entra com a senha que já usa.</li>
       </ul>
-      <p>Em <b>Configurações → Operadores</b> você convida pessoas e define o papel de cada uma. Há também a <b>senha-mestra de recuperação</b> e a opção <b>Trocar minha senha</b>.</p>
-    </section>
-
-    <section id="imprimir">
-      <h2>10. Imprimir e exportar</h2>
-      <p><b>🖨 Imprimir</b> gera uma versão limpa para papel/PDF. <b>⬇ CSV</b> exporta a escala para abrir no Excel. Confira a escala antes de publicar.</p>
-    </section>
-
-    <section id="backup">
-      <h2>11. Backup (exportar / importar)</h2>
-      <p>Em Configurações, <b>Exportar backup</b> salva um arquivo com seus dados; <b>Importar backup</b> restaura. Útil para guardar uma cópia ou levar para outro dispositivo.</p>
-    </section>
-
-    <section id="nuvem">
-      <h2>12. Nuvem e dispositivos</h2>
-      <p>Seus dados ficam salvos na <b>nuvem</b> (servidores no Brasil), separados por organização. Você acessa do <b>celular ou do computador</b>, com o mesmo login.</p>
-    </section>
-
-    <section id="assinatura">
-      <h2>13. Assinatura</h2>
-      <p>São <b>14 dias grátis</b>. Depois, em Configurações → Assinatura, assine no <b>cartão (mensal)</b> ou no <b>Pix (anual)</b>.</p>
-    </section>
-
-    <section id="celular">
-      <h2>14. Usar no celular (instalar como app)</h2>
-      <p>O Gera Escalas abre no navegador do celular, mas você pode <b>instalá-lo na tela inicial</b> e usá-lo como um aplicativo: ele abre em tela cheia, com ícone próprio, sem precisar digitar o endereço toda vez. Não ocupa espaço como um app de loja e fica sempre atualizado.</p>
-      <h3>No Android (Google Chrome)</h3>
-      <ul>
-        <li>Abra <b>geraescalas.com.br/app</b> no Chrome.</li>
-        <li>Toque no menu <b>⋮</b> (três pontinhos, no canto superior direito).</li>
-        <li>Toque em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>) e confirme.</li>
-        <li>O ícone do Gera Escalas aparece na tela do celular — é só tocar nele para abrir.</li>
-      </ul>
-      <h3>No iPhone / iPad (Safari)</h3>
-      <ul>
-        <li>Abra <b>geraescalas.com.br/app</b> no <b>Safari</b> (precisa ser o Safari).</li>
-        <li>Toque no botão <b>Compartilhar</b> (o quadrado com uma seta para cima, na barra inferior).</li>
-        <li>Role as opções e toque em <b>Adicionar à Tela de Início</b>.</li>
-        <li>Toque em <b>Adicionar</b> no canto superior. O ícone aparece na tela inicial.</li>
-      </ul>
-      <div class="tip">Depois de instalado, faça login uma vez e o app já abre direto na sua escala. Como os dados ficam na nuvem, você entra com o mesmo login no celular e no computador, e tudo fica sincronizado.</div>
+      <figure class="tela"><img src="manual-telas/10_operadores.jpg" alt="Operadores: lista de acessos e cadastro de um gerente de filial." loading="lazy"><figcaption>Operadores: lista de acessos e cadastro de um gerente de filial.</figcaption></figure>
+      <h3>Uma conta, várias empresas</h3>
+      <p>Se a mesma conta tem acesso a mais de uma empresa, o app pergunta em qual entrar. Depois aparece o botão <b>⇄ trocar empresa</b> no topo.</p>
+      <p>Há também a <b>senha-mestra de recuperação</b> (proprietário) e <b>Trocar minha senha</b> (todos).</p>
     </section>
 
     <section id="funcionarios">
-      <h2>15. Funcionários e permutas</h2>
-      <p>Além de administradores, você pode dar acesso a <b>funcionários</b>: cada um entra com o próprio login, vê a escala, pede permuta e recebe avisos.</p>
+      <h2>12. Funcionários, permutas e ciência da escala</h2>
+      <p>Cada funcionário com login entra no app, vê a escala, pede permuta, recebe avisos e assina a ciência da escala.</p>
 
       <h3>Criar o acesso do funcionário</h3>
-      <p>Há dois caminhos:</p>
-      <p><b>1) Vários de uma vez (recomendado para equipes grandes):</b> na aba <b>Efetivo</b>, use <b>⬆ Importar por CSV</b> com a coluna <b>email</b> preenchida e marque <b>“Criar login de funcionário”</b>. Cada pessoa com e-mail recebe um convite para <b>definir a própria senha</b> e já entra vinculada ao <b>setor selecionado</b>. Veja <a href="#efetivo">Cadastrar o efetivo</a>.</p>
-      <p><b>2) Um por um:</b> em <b>Configurações → Operadores</b>, preencha nome, e-mail e senha e escolha o acesso <b>Funcionário</b>. Em seguida informe:</p>
+      <p><b>Vários de uma vez:</b> importe a equipe por CSV com a coluna <b>email</b> e marque <b>“Criar login de funcionário”</b>. <b>Um por um:</b> em <b>⚙ Configurações → Operadores</b>, escolha o acesso <b>Funcionário</b> e informe a <b>pessoa na escala</b> e o setor.</p>
+
+      <h3>Assinar a ciência da escala <span class="new">novo</span></h3>
       <ul>
-        <li><b>Pessoa na escala:</b> o nome exato dele no efetivo (é o que liga o login à pessoa da escala).</li>
-        <li><b>Setor:</b> a qual setor ele pertence (define quais avisos ele recebe).</li>
+        <li>Ao abrir o app, o funcionário vê o aviso <b>“📝 Confira sua escala de [mês] e assine a ciência”</b> e toca em <b>Ver e assinar</b>.</li>
+        <li>Aparece um calendário com todos os dias dele (serviço, folga, férias, atestado e feriados) e um resumo.</li>
+        <li>Ele marca <b>“Li e estou ciente da minha escala”</b> e <b>confirma com a própria senha</b>.</li>
+        <li>O aviso fica verde, com data, hora e o <b>código</b> da escala assinada.</li>
+        <li><b>Se a escala dele mudar depois</b>, o app pede uma nova assinatura.</li>
       </ul>
-      <p>No caminho “um por um”, entregue o e-mail e a senha ao funcionário; ele pode trocar a senha depois.</p>
+      <div class="duo">
+      <figure class="tela cel"><img src="manual-telas/17_ciencia_aviso.jpg" alt="O aviso que o funcionário vê ao abrir o app." loading="lazy"><figcaption>O aviso que o funcionário vê ao abrir o app.</figcaption></figure>
+      <figure class="tela cel"><img src="manual-telas/18_ciencia_assinar.jpg" alt="A tela de assinatura, com a escala do mês, a declaração e a senha." loading="lazy"><figcaption>A tela de assinatura, com a escala do mês, a declaração e a senha.</figcaption></figure>
+      </div>
+      <p>O servidor registra nome, conta, data e hora, IP, aparelho e o código (SHA-256) da escala exata que a pessoa viu. Ninguém altera nem apaga esse registro. O gestor acompanha em <b>📄 Relatórios → 📝 Ciência da escala</b>: quem assinou, quem falta, quem assinou uma versão antiga e quem não tem acesso ao app. Lá está o botão <b>📣 Lembrar quem falta assinar</b>.</p>
+      <figure class="tela"><img src="manual-telas/16_ciencia_relatorio.jpg" alt="Relatório de ciência: quem assinou, quem falta, quem assinou uma versão anterior e quem não tem acesso." loading="lazy"><figcaption>Relatório de ciência: quem assinou, quem falta, quem assinou uma versão anterior e quem não tem acesso.</figcaption></figure>
+      <div class="tip">É uma <b>assinatura eletrônica simples</b> (Lei 14.063/2020 e MP 2.200-2/2001, art. 10, §2º), válida entre empresa e funcionário quando os dois aceitam esse meio. Recomendamos registrar isso por escrito, no contrato ou num aditivo. Não é orientação jurídica.</div>
 
       <h3>O funcionário pede a permuta</h3>
-      <p>No app do funcionário, no botão <b>🔁 Permutas</b>, o pedido é guiado:</p>
       <ul>
-        <li><b>Meu dia de serviço:</b> a lista já traz <b>apenas os dias em que ele está de serviço</b> no mês (com data e giro/turno) — é só escolher.</li>
-        <li><b>Quem vai assumir:</b> ele <b>digita as primeiras letras do nome</b> do colega e seleciona na lista que aparece.</li>
-        <li><b>Permuta (opcional):</b> marcando “Quero permuta”, surge o <b>dia de serviço do colega</b> — também só com os dias em que o colega está de serviço.</li>
-        <li>Em <b>folga rotativa</b>, o campo “Minha folga” lista só as folgas da pessoa, e “Trocar com” busca o colega por nome e mostra só as folgas dele.</li>
+        <li>No botão <b>🔁 Permutas</b>, a lista já traz <b>só os dias de serviço dele</b>.</li>
+        <li>Para escolher o colega, ele digita as primeiras letras do nome.</li>
+        <li>Marcando <b>“Quero permuta”</b>, aparecem os dias de serviço do colega.</li>
+        <li>Na folga rotativa, “Minha folga” e “Trocar com” mostram só as folgas de cada um.</li>
       </ul>
-      <p>Os dias já vêm filtrados automaticamente porque o app reconhece o funcionário pela <b>Pessoa na escala</b> vinculada ao login dele. Ele acompanha o status (pendente, aprovada ou negada) na mesma tela.</p>
-
-      <h3>O administrador aprova ou nega</h3>
-      <p>No seu acesso, em <b>🔁 Permutas</b>, aparecem os pedidos pendentes. Clique em <b>✓ Aprovar</b> ou <b>✕ Negar</b> (pode escrever um motivo).</p>
-      <div class="tip">Ao <b>aprovar</b>, o app já <b>aplica a troca na escala</b> automaticamente (como o botão Trocar/Substituir) e avisa <b>apenas os dois envolvidos</b>. A escala precisa estar aberta no mês do pedido; se estiver em outro mês, o app avisa.</div>
+      <h3>O gestor aprova ou nega</h3>
+      <p>Em <b>🔁 Permutas</b>, clique em <b>✓ Aprovar</b> ou <b>✕ Negar</b>. Ao aprovar, a troca já é aplicada na escala e os dois envolvidos são avisados.</p>
     </section>
 
     <section id="avisos">
-      <h2>16. Avisos e notificações</h2>
-      <p>O botão <b>🔔 Avisos</b> mostra as novidades da pessoa: solicitações, aprovações/recusas e alterações na escala. O número no sino é a quantidade de avisos não lidos.</p>
-
-      <h3>Na tela e com som</h3>
-      <p>Com o app aberto, ao chegar um aviso surge um <b>pop-up</b> no canto e toca um <b>bip</b>. Dá para ligar/desligar o som dentro de 🔔 Avisos.</p>
-
-      <h3>Notificação no celular (app fechado)</h3>
-      <p>Em <b>🔔 Avisos → 📲 Ativar notificações no celular</b>, cada pessoa autoriza receber avisos mesmo com o app fechado. No iPhone, é preciso antes <b>instalar o app na tela inicial</b> (pelo Safari) e ter iOS 16.4 ou superior.</p>
-
-      <h3>Quem recebe cada aviso</h3>
+      <h2>13. Avisos e notificações</h2>
+      <p>O <b>🔔</b> mostra os avisos da pessoa, com o número de não lidos. Com o app aberto, o aviso aparece na tela com um <b>bip</b> e vibração (o som pode ser desligado). Em <b>📲 Ativar notificações no celular</b>, os avisos chegam mesmo com o app fechado. No iPhone, antes, instale o app na tela inicial (iOS 16.4 ou superior).</p>
+      <h3>Aviso automático de mudança na escala <span class="new">novo</span></h3>
       <ul>
-        <li><b>Permuta aprovada/negada:</b> só os funcionários <b>envolvidos</b> na troca.</li>
-        <li><b>Alteração que afeta o setor</b> (ex.: atestado que mexe na escala): use o botão <b>📣 Avisar o setor</b> dentro de 🔔 Avisos — só os funcionários <b>daquele setor</b> são avisados.</li>
-        <li><b>Cobertura de folga e permuta de cobertura</b>: quando você atribui ou troca manualmente o folguista que cobre uma folga, <b>só o folguista envolvido</b> recebe o aviso (com som e notificação no celular), informando qual folga ele vai cobrir, o dia e o horário.</li>
+        <li>Quando a escala do mês é <b>publicada pela primeira vez</b>, cada pessoa recebe: “Sua escala de [mês] está no app: X dias de serviço. Folgas: …”.</li>
+        <li>Quando a escala é <b>alterada</b>, só quem teve dias mudados recebe, por exemplo: “dia 12: folga → serviço”.</li>
+        <li>O app espera 1 minuto para juntar as mudanças. No canto da tela aparece <b>“Avisar agora”</b> e <b>✕</b> (para não avisar aquela mudança).</li>
+        <li>Meses passados e atualizações automáticas não geram aviso.</li>
+        <li>Para desligar, desmarque a opção no <b>🔔</b>. O botão <b>📣 Avisar a equipe</b> continua para avisos manuais.</li>
       </ul>
+      <div class="duo">
+      <figure class="tela cel"><img src="manual-telas/13_avisos.jpg" alt="Painel de avisos, com a opção de aviso automático." loading="lazy"><figcaption>Painel de avisos, com a opção de aviso automático.</figcaption></figure>
+      <figure class="tela cel"><img src="manual-telas/14_aviso_pendente.jpg" alt="Aviso no canto da tela: avisar agora ou não avisar esta mudança." loading="lazy"><figcaption>Aviso no canto da tela: avisar agora ou não avisar esta mudança.</figcaption></figure>
+      </div>
+      <h3>Outros avisos automáticos</h3>
+      <p>Permuta aprovada ou negada (só os envolvidos), cobertura de folga e permuta de cobertura (só o folguista), hora extra lançada e lembrete de assinatura da ciência.</p>
     </section>
 
     <section id="horaextra">
-      <h2>17. Hora extra</h2>
-      <p>Na <b>grade do mês</b>, clique em um dia do funcionário para lançar <b>hora extra</b>. Você pode registrar por <b>turno inteiro</b> ou <b>digitar as horas</b>, e escrever um motivo. O lançamento aparece na grade e entra automaticamente nos relatórios.</p>
+      <h2>14. Hora extra</h2>
+      <p>Na grade, clique no dia da pessoa para lançar <b>hora extra</b>, por turno inteiro ou digitando as horas, com um motivo. O lançamento aparece na grade (<b style="color:#ea580c">+Xh</b>), avisa a pessoa e entra nos relatórios.</p>
     </section>
 
     <section id="relatorios">
-      <h2>18. Relatórios</h2>
-      <p>No botão <b>Relatórios</b> você gera visões <b>semanal, mensal, anual</b> e <b>individual por funcionário</b>, com horários, horas extras e totais. Todos podem ser exportados em <b>CSV</b> (para planilha) e <b>PDF</b> (para imprimir), úteis para a contabilidade e os cálculos trabalhistas.</p>
-      <div class="tip">O relatório individual reúne os dados de um funcionário em um só lugar — prático para entregar ao contador.</div>
+      <h2>15. Relatórios</h2>
+      <p>Em <b>📄 Relatórios</b>:</p>
+      <ul>
+        <li><b>✅ Conformidade por pessoa:</b> a conferência da lei para cada funcionário (veja <a href="#lei">Conformidade</a>).</li>
+        <li><b>📝 Ciência da escala:</b> quem assinou e quem falta (veja <a href="#funcionarios">Ciência</a>).</li>
+        <li><b>Mensal, semanal e anual:</b> serviços, folgas, atestados, férias e horas extras.</li>
+        <li><b>Individual (contábil):</b> todos os dados de um funcionário, para o contador.</li>
+        <li><b>Espelho de ponto:</b> entradas, saídas, atrasos e faltas.</li>
+      </ul>
+      <p>Todos saem em <b>CSV</b> e em <b>PDF</b>.</p>
+    </section>
+
+    <section id="historico">
+      <h2>16. Histórico de alterações <span class="new">novo</span></h2>
+      <p>Cada ação fica gravada <b>no servidor</b>: geração de escala, permutas, folgas movidas, hora extra, cadastros, férias, feriados, regras de folga, folga fixa dos times, operadores, restaurações e assinaturas de ciência.</p>
+      <ul>
+        <li>O servidor registra <b>quem fez e quando</b>. O registro <b>não pode ser editado nem apagado</b> por ninguém.</li>
+        <li>Em <b>⚙ Configurações → Auditoria</b> há busca, filtro de período (7, 30 ou 90 dias, ou tudo) e exportação em CSV.</li>
+        <li>Proprietário e administradores veem a empresa toda. O <b>gerente vê só a filial dele</b>.</li>
+      </ul>
+      <figure class="tela"><img src="manual-telas/11_historico.jpg" alt="Histórico de alterações protegido, com busca, período e exportação." loading="lazy"><figcaption>Histórico de alterações protegido, com busca, período e exportação.</figcaption></figure>
+    </section>
+
+    <section id="backup">
+      <h2>17. Backup e cópias na nuvem</h2>
+      <h3>Cópias automáticas na nuvem <span class="new">novo</span></h3>
+      <ul>
+        <li>O servidor guarda uma cópia de todos os dados <b>toda madrugada</b>, por <b>30 dias</b>.</li>
+        <li>Em <b>⚙ Configurações → Backup → ☁️ Cópias automáticas na nuvem</b> aparece a lista de datas, com o botão <b>↺ Restaurar</b>. Proprietário e administrador também têm <b>💾 Fazer backup agora</b>.</li>
+        <li>Proprietário e administrador restauram a empresa toda ou uma filial. O gerente restaura só a filial dele.</li>
+        <li>Para confirmar a restauração, digite <b>RESTAURAR</b>. Antes de restaurar, o estado atual fica guardado como <b>“Antes da última restauração”</b>, então dá para desfazer.</li>
+      </ul>
+      <figure class="tela"><img src="manual-telas/12_backups.jpg" alt="Cópias automáticas na nuvem: uma por dia, com o botão Restaurar." loading="lazy"><figcaption>Cópias automáticas na nuvem: uma por dia, com o botão Restaurar.</figcaption></figure>
+      <h3>Backup em arquivo</h3>
+      <p><b>⬇ Exportar backup</b> baixa um arquivo com a equipe, as configurações e as escalas. <b>⬆ Importar backup</b> (não aparece para o gerente) substitui os dados deste navegador pelos do arquivo.</p>
+    </section>
+
+    <section id="imprimir">
+      <h2>18. Imprimir e exportar</h2>
+      <p><b>🖨 Imprimir</b> gera a escala para papel ou PDF, com o cabeçalho da filial, a logo, o selo de conformidade (quando houver) e as assinaturas. <b>⬇ CSV</b> exporta para o Excel. O quadro de cobertura tem <b>🖨️ Imprimir cobertura</b> e a escala individual tem <b>📱 Enviar pelo WhatsApp</b>.</p>
+    </section>
+
+    <section id="celular">
+      <h2>19. Usar no celular (instalar como app)</h2>
+      <p>Instale o Gera Escalas na tela inicial para abrir em tela cheia, com ícone próprio, e receber notificações.</p>
+      <h3>Android (Chrome)</h3>
+      <p>Abra <b>geraescalas.com.br/app</b>, toque em <b>⋮</b> e em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).</p>
+      <h3>iPhone / iPad (Safari)</h3>
+      <p>Abra <b>geraescalas.com.br/app</b> no <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta) e em <b>Adicionar à Tela de Início</b>.</p>
+      <div class="tip">Os dados ficam na nuvem: o mesmo login funciona no celular e no computador, tudo sincronizado.</div>
+    </section>
+
+    <section id="assinatura">
+      <h2>20. Assinatura do plano</h2>
+      <p>São <b>14 dias grátis</b>. Depois, em <b>⚙ Configurações → Assinatura</b>, escolha o plano <b>Essencial</b> (1 setor) ou <b>Profissional</b> (vários setores e filiais), no <b>cartão (mensal)</b> ou no <b>Pix (anual)</b>.</p>
     </section>
 
     <section id="ponto">
-      <h2>19. Controle de ponto (biometria facial)</h2>
-      <p>O Gera Escalas tem um <b>controle de ponto</b> por reconhecimento facial, pensado para um <b>tablet na entrada</b> da empresa.</p>
-      <h3>Cadastrar os rostos (feito pelo administrador)</h3>
-      <p>No botão <b>🕒 Ponto → 👤 Cadastrar rostos</b>, chame cada funcionário, escolha o nome na lista e capture o rosto pela câmera. O cadastro é feito uma vez por pessoa.</p>
-      <h3>Modo quiosque</h3>
-      <p>Em <b>🕒 Ponto → 📷 Modo quiosque</b>, o tablet fica na tela de reconhecimento: quando o funcionário aparece, o app identifica o rosto e registra <b>entrada</b> ou <b>saída</b> automaticamente, mostrando um <b>comprovante</b> na tela. Há um intervalo entre marcações para evitar duplicidade.</p>
-      <h3>Espelho de ponto</h3>
-      <p>Nos <b>Relatórios</b>, o <b>espelho de ponto</b> mostra, por dia, as entradas, saídas, atrasos e faltas de cada funcionário.</p>
-      <div class="tip">Os registros são gravados em sequência e protegidos por encadeamento (um registro “tranca” o anterior), para garantir que não sejam alterados.</div>
+      <h2>21. Controle de ponto (biometria facial)</h2>
+      <p>Disponível <b>sob consulta</b>. Pensado para um <b>tablet na entrada</b> da empresa.</p>
+      <ul>
+        <li><b>🕒 Ponto → 👤 Cadastrar rostos:</b> o administrador captura o rosto de cada funcionário, uma vez.</li>
+        <li><b>📷 Modo quiosque:</b> o tablet reconhece o rosto e registra entrada ou saída, mostrando um comprovante.</li>
+        <li><b>Espelho de ponto:</b> nos Relatórios, por dia e por pessoa.</li>
+      </ul>
+      <div class="tip">Os registros são gravados em sequência e encadeados (cada um “tranca” o anterior), para não serem alterados.</div>
     </section>
 
     <section id="rep">
-      <h2>20. AFD, assinatura digital e termo</h2>
-      <p>Para o ponto ter <b>validade legal</b> como registro eletrônico (REP-P, Portaria 671), são necessários três passos, todos no botão <b>🕒 Ponto</b>.</p>
-      <h3>Dados do empregador</h3>
-      <p>Em <b>🏢 Empregador</b>, preencha razão social, CNPJ e endereço da empresa — usados no arquivo e no termo.</p>
-      <h3>Gerar o AFD</h3>
-      <p>Em <b>📄 AFD</b>, escolha o período e gere o <b>Arquivo-Fonte de Dados</b> no layout oficial. O app faz uma <b>autoverificação</b> antes de você entregar ao contador. <b>Confirme sempre</b> o arquivo no validador oficial do Governo.</p>
-      <h3>Certificado digital</h3>
-      <p>Em <b>🔏 Certificado</b>, o administrador anexa o certificado <b>A1 (e-CNPJ)</b> e a senha. Eles ficam guardados de forma <b>cifrada</b> e servem apenas para assinar os arquivos de ponto; a senha não aparece de volta na tela. Use certificado <b>A1 (arquivo)</b> — o A3 (token/cartão) não funciona aqui.</p>
-      <h3>Assinar o AFD</h3>
-      <p>Depois de gerar o AFD, clique em <b>✍ Assinar</b> para criar a assinatura digital <b>.p7s</b>. Entregue sempre o <b>AFD e o .p7s juntos</b>.</p>
-      <h3>Termo de responsabilidade</h3>
-      <p>Ainda em <b>🔏 Certificado</b>, o botão <b>📄 Gerar termo (PDF)</b> cria o Termo de Responsabilidade já preenchido com os dados da empresa. Ele abre com <b>campos editáveis</b> para completar (nome do representante, CPF, testemunhas) e o botão <b>Salvar em PDF</b>.</p>
-      <div class="tip">O termo é um <b>modelo</b> e não substitui a revisão por um advogado, principalmente por envolver a guarda do certificado digital.</div>
+      <h2>22. AFD, assinatura digital e termo</h2>
+      <p>Para o ponto ter validade como registro eletrônico (REP-P, Portaria 671), use o botão <b>🕒 Ponto</b>:</p>
+      <ul>
+        <li><b>🏢 Empregador:</b> razão social, CNPJ e endereço.</li>
+        <li><b>📄 AFD:</b> gera o Arquivo-Fonte de Dados no layout oficial, com autoverificação. Confirme sempre no validador do Governo.</li>
+        <li><b>🔏 Certificado:</b> anexe o certificado <b>A1 (e-CNPJ)</b> e a senha, guardados de forma cifrada. O A3 (token) não funciona aqui.</li>
+        <li><b>✍ Assinar:</b> cria a assinatura <b>.p7s</b>. Entregue o AFD e o .p7s juntos.</li>
+        <li><b>📄 Gerar termo (PDF):</b> Termo de Responsabilidade preenchido, com campos editáveis.</li>
+      </ul>
+      <div class="tip">O termo é um modelo e não substitui a revisão de um advogado.</div>
     </section>
 
     <section id="medico">
-      <h2>21. Escala de plantão médico (hospital)</h2>
-      <p class="lead">Esse tipo foi feito para <b>hospitais, clínicas, UTIs e prontos-socorros</b>, onde <b>vários médicos</b> trabalham ao mesmo tempo, com funções diferentes. Diferente das outras escalas (uma pessoa por turno), aqui você diz <b>quantos médicos por turno</b> e o app monta tudo, de forma justa.</p>
-
-      <h3>Passo a passo (do começo ao fim)</h3>
+      <h2>23. Escala de plantão médico (hospital)</h2>
+      <p class="lead">Para <b>hospitais, clínicas, UTIs e prontos-socorros</b>, onde <b>vários médicos</b> trabalham ao mesmo tempo, com funções diferentes.</p>
+      <h3>Passo a passo</h3>
       <ul>
-        <li><b>1. Escolha o tipo:</b> em “Tipo de escala”, selecione <b>Plantão médico (vários por turno)</b>.</li>
-        <li><b>2. Cadastre os médicos</b> na aba <b>Efetivo</b> (como qualquer pessoa — só o nome é obrigatório).</li>
-        <li><b>3. Defina o plantão:</b> em “Editar regras”, escolha <b>12h</b> (dia e noite) ou <b>24h</b>, e diga <b>quantos médicos por turno</b> (ex.: 2 de dia, 2 de noite).</li>
-        <li><b>4. (Opcional) Dimensione pelos leitos:</b> digite o nº de <b>🛏 leitos</b> e clique em <b>calcular vagas</b> — o app usa a regra de <b>1 médico a cada 10 leitos</b> (referência da RDC da UTI) e preenche as vagas sozinho.</li>
-        <li><b>5. Defina o papel e a disponibilidade de cada médico</b> (explicado abaixo).</li>
-        <li><b>6. (Opcional) Marque feriados e valores</b> para ter o faturamento (explicado abaixo).</li>
-        <li><b>7. Escolha mês/ano e clique em Gerar escala.</b></li>
+        <li><b>1.</b> Em “Tipo de escala”, escolha <b>Plantão médico (vários por turno)</b>.</li>
+        <li><b>2.</b> Cadastre os médicos (só o nome é obrigatório).</li>
+        <li><b>3.</b> Em <b>Editar regras</b>, escolha <b>12h</b> (dia e noite) ou <b>24h</b> e quantos médicos por turno.</li>
+        <li><b>4. (Opcional)</b> Digite os <b>🛏 leitos</b> e clique em <b>calcular vagas</b> (1 médico a cada 10 leitos, referência da RDC 7/2010).</li>
+        <li><b>5.</b> Defina o <b>papel e a disponibilidade</b> de cada médico.</li>
+        <li><b>6. (Opcional)</b> Marque feriados e valores para o faturamento.</li>
+        <li><b>7.</b> Escolha o mês e gere.</li>
       </ul>
-
-      <h3>Os papéis (o que cada médico faz)</h3>
-      <p>No efetivo, cada médico tem um botão <b>“🗓 Papel e disponibilidade → editar”</b>. Ali você escolhe o <b>papel</b>:</p>
+      <h3>Papéis</h3>
       <ul>
-        <li><b>Plantonista</b> (padrão): entra no rodízio dos plantões (dia/noite ou 24h).</li>
-        <li><b>Diarista</b>: faz a <b>rotina de dia, nos dias úteis</b> (segunda a sexta). Não entra nos plantões e <b>folga nos fins de semana e feriados</b>.</li>
-        <li><b>Sobreaviso</b>: fica de <b>prontidão</b> (pode ser chamado), em rodízio próprio, <b>separado</b> dos plantões presenciais. Você pode ter <b>mais de um por dia</b>.</li>
-        <li><b>Residente</b>: entra nos plantões como o plantonista, mas identificado como residente.</li>
+        <li><b>Plantonista</b> (padrão): entra no rodízio dos plantões.</li>
+        <li><b>Diarista:</b> rotina de dia, em dias úteis. Folga nos fins de semana e feriados.</li>
+        <li><b>Sobreaviso:</b> prontidão, em rodízio próprio, separado dos plantões presenciais.</li>
+        <li><b>Residente:</b> entra nos plantões, identificado como residente.</li>
       </ul>
-
-      <h3>Revezar dia e noite</h3>
-      <p>Na configuração do plantão de 12h há a opção <b>“revezar dia/noite”</b> (ligada por padrão). Com ela, cada médico <b>alterna</b> entre dia e noite, em vez de ficar sempre num turno. Se o hospital tiver médicos <b>fixos</b> de dia e de noite, é só <b>desmarcar</b>.</p>
-
-      <h3>Disponibilidade de cada médico</h3>
-      <p>Muitos médicos têm outros empregos e só podem em certos dias ou turnos. No mesmo editor <b>“Papel e disponibilidade”</b> você marca:</p>
+      <h3>Disponibilidade e revezamento</h3>
+      <p>Em <b>🗓 Papel e disponibilidade</b>, marque os dias da semana e o turno (dia, noite ou os dois) em que o médico pode. A opção <b>revezar dia/noite</b> alterna os médicos entre os turnos. <b>👁 Disponibilidade da equipe</b> mostra, antes de gerar, onde faltam médicos (células vermelhas com ⚠️).</p>
+      <h3>Como ler a escala</h3>
       <ul>
-        <li><b>Dias da semana</b> em que ele pode (ex.: só segunda, quarta e sexta). Nenhum marcado = todos os dias.</li>
-        <li><b>Turno</b>: dia e noite, só dia, ou só noite.</li>
-      </ul>
-      <p>A escala <b>respeita</b> isso automaticamente: um médico “só noite” nunca cai no dia; um que só pode terça e quinta só entra nesses dias. Quem não tem restrição entra normalmente em qualquer dia.</p>
-
-      <h3>Ver os buracos antes de gerar</h3>
-      <p>O botão <b>“👁 Disponibilidade da equipe”</b> abre uma tabela de <b>dias da semana × turno</b> mostrando <b>quantos médicos podem</b> em cada combinação. Onde ficar <b>abaixo das vagas necessárias</b>, a célula fica <b>vermelha com ⚠️</b> — assim você enxerga a falta de gente <b>antes</b> de gerar e já ajusta.</p>
-
-      <h3>Como ler a escala pronta</h3>
-      <p>O plantão médico tem <b>Grade mensal</b> e <b>Por dia</b> (botões no topo), mais um <b>Resumo por médico</b> embaixo. Na grade, cada médico é uma linha e cada dia uma coluna:</p>
-      <ul>
-        <li><span class="key s">D</span> plantão de dia · <span class="key s">N</span> plantão de noite · <span class="key s">P</span> plantão de 24h</li>
-        <li><span class="key" style="color:#0ea5e9">R</span> diarista (rotina) · <span class="key" style="color:#d97706">A</span> sobreaviso</li>
+        <li><span class="key s">D</span> dia · <span class="key s">N</span> noite · <span class="key s">P</span> 24h · <span class="key" style="color:#0ea5e9">R</span> diarista · <span class="key" style="color:#d97706">A</span> sobreaviso</li>
         <li><span class="key f">·</span> folga · 🏖️ férias · 🩹 atestado · <b style="color:#ea580c">+Xh</b> hora extra · <b style="color:#b45309">★</b> feriado</li>
       </ul>
-      <p>Na <b>visão por dia</b>, cada turno mostra a <b>lista de médicos</b> daquele dia, com uma coluna de <b>sobreaviso</b> e uma nota com os <b>diaristas</b> da rotina. O <b>Resumo por médico</b> conta plantões, noites, fins de semana e horas de cada um.</p>
-
-      <h3>Falta de médico (vaga descoberta)</h3>
-      <p>Se não houver médicos suficientes para preencher todas as vagas de um turno, o app mostra um <b>aviso em vermelho</b> com quantas vagas ficaram descobertas. Aí é só <b>cadastrar mais médicos</b> ou <b>reduzir as vagas por turno</b>.</p>
-
-      <h3>Hora extra, permuta e substituição</h3>
-      <ul>
-        <li><b>Hora extra:</b> clique na célula do médico (no dia) para lançar. No plantão de times/ciclo você escolhe a pessoa.</li>
-        <li><b>Permuta / Substituição:</b> o botão <b>🔁 Permuta / Substituição</b> troca um médico por outro num dia, deixa a vaga aberta, ou permuta dois médicos entre dias/turnos. As mudanças aparecem na hora e recalculam o resumo.</li>
-      </ul>
-
-      <h3>Feriados, valores e faturamento</h3>
-      <p>No botão <b>“💰 Valores e faturamento”</b> você:</p>
-      <ul>
-        <li><b>Marca os feriados:</b> um a um (data + nome), ou clique em <b>“+ feriados nacionais”</b> para adicionar todos os nacionais do ano (inclui os móveis: Carnaval, Sexta-feira Santa e Corpus Christi). Feriados aparecem com <b>★</b> na escala, e o <b>diarista folga</b> neles.</li>
-        <li><b>Define o valor de cada plantão:</b> dia, noite, 24h, <b>feriado</b>, sobreaviso (por dia) e diarista (por dia).</li>
-        <li><b>Vê o faturamento por médico:</b> uma tabela com a quantidade de cada tipo de plantão e o <b>valor total</b> de cada médico, mais o <b>total do mês</b>. Dá para <b>exportar em CSV</b> — pronto para o médico PJ emitir a nota e para o gestor conferir.</li>
-      </ul>
-      <div class="tip">💡 Exemplo rápido: UTI de 20 leitos, plantão 12h. Digite 20 leitos → o app sugere 2 médicos por turno. Marque os médicos “só noite” que forem fixos da noite, ligue o revezamento para os demais, marque os feriados, ponha os valores e gere. Em segundos você tem a escala e o faturamento de todos.</div>
+      <p>Vagas sem médico aparecem num aviso em vermelho. O <b>Resumo por médico</b> conta plantões, noites, fins de semana e horas.</p>
+      <h3>Valores e faturamento</h3>
+      <p>Em <b>💰 Valores e faturamento</b>, defina o valor de cada tipo de plantão (dia, noite, 24h, feriado, sobreaviso e diarista) e veja o total por médico e do mês, com exportação em CSV.</p>
     </section>
 
     <section id="faq">
       <h2>Dúvidas frequentes</h2>
-      <h3>Funciona no celular?</h3>
-      <p>Sim, no celular e no computador, com o mesmo login. E dá para <b>instalar como app</b> na tela inicial — veja <a href="#celular">Usar no celular</a>.</p>
-      <h3>Esqueci minha senha.</h3>
-      <p>Na tela de login, clique em <b>“Esqueci minha senha”</b> — você recebe um link por e-mail para criar uma nova.</p>
-      <h3>Como dou acesso a outra pessoa?</h3>
-      <p>Configurações → Operadores → crie o acesso e escolha <b>Administrador</b>, <b>Visualização</b> ou <b>Funcionário</b> (este último pede permuta e recebe avisos — veja <a href="#funcionarios">Funcionários e permutas</a>).</p>
-      <h3>Cadastrei errado, como corrijo?</h3>
-      <p>Na lista do efetivo, use os botões de editar/excluir da pessoa.</p>
-      <h3>A escala continua de um mês para o outro?</h3>
-      <p>Sim — mantenha ligada a opção de <b>continuidade</b> antes de gerar.</p>
       <h3>O app segue a nova lei (fim da 6x1)?</h3>
-      <p>Sim — no tipo <b>Folga rotativa</b>, o botão <b>5x2 (nova lei)</b> já gera no formato da EC 141/2026, com folga no domingo, carga horária controlada e o <b>selo de conformidade</b>. Também traz a <b>folga dominical quinzenal das mulheres</b> (CLT art. 386), que você liga ou desliga conforme a sua convenção coletiva.</p>
+      <p>Sim. Na folga rotativa, o atalho <b>5x2 (nova lei)</b> gera no formato da EC 141/2026, com folga no domingo, limite de 42h e selo de conformidade. O relatório <b>✅ Conformidade por pessoa</b> confere cada funcionário.</p>
+      <h3>A empresa tem acordo coletivo. O que muda?</h3>
+      <p>Marque <b>📜 Acordo ou convenção coletiva de compensação</b> em Editar regras. O limite passa a 6 dias seguidos, com folga no 7º, e as 42h são conferidas pela média do mês. Sem o acordo, o limite é 5 dias seguidos e 42h em cada semana.</p>
       <h3>E a folga das mulheres aos domingos?</h3>
-      <p>A CLT (art. 386) garante à mulher que trabalha aos domingos uma folga dominical a cada <b>15 dias</b> (domingos alternados). Marque o <b>sexo</b> no cadastro e ligue a opção em <b>Editar regras → Descanso</b>. O app distribui os domingos alternados automaticamente e avisa na <b>Estatística</b> se faltar gente para cumprir. Observação: não é aconselhamento jurídico — confirme com seu contador e a sua convenção coletiva.</p>
-      <h3>Como coloco muita gente de uma vez?</h3>
-      <p>Use <b>⬆ Importar por CSV</b> no efetivo.</p>
+      <p>A CLT (art. 386) garante à mulher que trabalha aos domingos uma folga dominical a cada <b>15 dias</b>. Marque o <b>sexo</b> no cadastro e deixe ligada a opção em <b>Editar regras → Descanso</b> (desligue só se a convenção dispensar).</p>
+      <h3>Quem trabalha em feriado recebe o quê?</h3>
+      <p>Pela Lei 605/1949 e a Súmula 146 do TST, o dia é pago em dobro ou compensado com outra folga. Quem trabalhou aparece na coluna <b>Feriados 2×</b> da Estatística (com “pagamento em dobro” ligado em 🗓 Feriados) e no relatório <b>✅ Conformidade por pessoa</b>.</p>
+      <h3>A escala continua de um mês para o outro?</h3>
+      <p>Sim, com a opção de <b>continuidade</b> ligada no passo 5. Os times com folga fixa seguem o ciclo automaticamente.</p>
+      <h3>Alguém mudou a escala sem avisar. Como descubro?</h3>
+      <p>Em <b>⚙ Configurações → Auditoria</b>: cada ação mostra quem fez, quando e o que mudou.</p>
+      <h3>Apaguei algo por engano. Dá para voltar?</h3>
+      <p>Sim. Em <b>⚙ Configurações → Backup → ☁️ Cópias automáticas</b>, restaure a cópia de um dia anterior.</p>
+      <h3>O cadastro de operador deu “já tem conta”.</h3>
+      <p>Deixe a senha em branco e clique em <b>Adicionar operador</b>: o app vincula a conta existente à sua empresa.</p>
+      <h3>Os campos de senha apareceram preenchidos com outra conta.</h3>
+      <p>É o navegador sugerindo uma senha salva. Apague as senhas salvas de geraescalas.com.br no gerenciador de senhas do navegador.</p>
+      <h3>Esqueci minha senha.</h3>
+      <p>Na tela de entrada, clique em <b>“Esqueci minha senha”</b> e siga o link enviado por e-mail.</p>
       <h3>Meus dados estão seguros?</h3>
-      <p>Sim — ficam na nuvem (Brasil), isolados por organização, e as senhas são protegidas.</p>
-      <h3>Preciso de ajuda?</h3>
-      <p>Fale com a gente: <b>contato@geraescalas.com.br</b>.</p>
+      <p>Sim. Ficam na nuvem (Brasil), isolados por empresa e por filial, com cópia diária e histórico que não pode ser apagado.</p>
+      <h3>Preciso de ajuda.</h3>
+      <p>Toque no botão verde <b>Suporte</b> (WhatsApp) no app ou escreva para <b>contato@geraescalas.com.br</b>.</p>
+      <p class="tiny" style="color:var(--mut);margin-top:14px">As referências legais deste manual são orientação operacional e não substituem um parecer jurídico. Atualizado em dezembro de 2026.</p>
     </section>
   </main>
 </div>
