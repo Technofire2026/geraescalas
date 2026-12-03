@@ -1,0 +1,451 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Treinamento gratuito de vendas consultivas (SPIN Selling) para parceiros do Gera Escalas.">
+<meta property="og:title" content="Curso de vendas SPIN · Gera Escalas"><meta property="og:description" content="Aprenda a vender o Gera Escalas com perguntas que fazem o cliente enxergar o valor. Casos reais, simulação e roteiro pronto.">
+<meta property="og:image" content="https://geraescalas.com.br/og-afiliados.png"><meta property="og:url" content="https://geraescalas.com.br/vendas/"><meta property="og:type" content="website">
+<link rel="icon" href="/logo.png">
+<title>Curso de vendas SPIN · Gera Escalas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* VOICE everyday: a study course for a small sales team
+   IDEA a salesperson's field notebook: a call plan card that fills as the four question types climb
+   PICTURE the SPIN climb: four steps rising from "situação" to "necessidade de solução", with the client's pain growing into value
+   COLOUR white paper, ink #14162b, indigo #3d3bd9 leading, amber #f5a524 accent, red #d6453d for pain
+   TYPE Manrope 800 display + Literata text
+   LAYOUT laptop: title + progress left, climb picture right; then module nav chips and modules in one reading column with exercises full width. Phone: title, picture, nav, modules stacked */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#101225);--ink:light-dark(#14162b,#eceefe);--mut:light-dark(#5a5f7a,#a7abc8);--line:light-dark(#e3e5f0,#2a2e4d);
+--card:light-dark(#f6f7fc,#171a33);--ind:light-dark(#3d3bd9,#8d8bff);--indbg:light-dark(#ecebff,#25245a);--amb:light-dark(#b86e00,#f5b544);--ambbg:light-dark(#fff3dc,#3a2c10);
+--red:light-dark(#c5352d,#ff8077);--redbg:light-dark(#fdecea,#3d1c1b);--grn:light-dark(#0b7a55,#5ad7a6);--grnbg:light-dark(#e3f6ee,#123629)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;margin:0}
+h1,h2,h3,h4,.ui,button,input,textarea,select,label,.chip,.k{font-family:Manrope,system-ui,sans-serif}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.top{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.lede{font-size:18px;color:var(--mut);max-width:34em;margin:0 0 20px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:460px}
+.prog .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ind);transition:width .4s}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav .in{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chip{flex:none;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.chip.done{background:var(--grnbg);border-color:transparent;color:var(--grn)}
+.chip b{color:var(--ind)}
+main .in{max-width:820px}
+section.mod{padding-block:34px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.mh{display:flex;gap:14px;align-items:flex-start}
+.badge{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:800 24px Manrope,sans-serif;color:#fff;background:var(--ind)}
+.badge.s{background:#5b6ad0}.badge.p{background:#d98a00}.badge.i{background:#c5352d}.badge.n{background:#0b7a55}
+h2{font-size:clamp(25px,3.4vw,32px);line-height:1.15;letter-spacing:-.01em;margin:2px 0 4px;font-weight:800}
+.sub{color:var(--mut);font:600 15px Manrope,sans-serif;margin:0}
+h3{font-size:19px;margin:24px 0 8px;font-weight:800}
+p{margin:10px 0}
+ul{padding-left:22px}li{margin:5px 0}
+.box{border-radius:14px;padding:14px 16px;margin:14px 0;border:1px solid var(--line);background:var(--card)}
+.box.key{background:var(--indbg);border-color:transparent}
+.box.warn{background:var(--ambbg);border-color:transparent}
+.box .k{font-weight:800;font-size:14px;display:block;margin-bottom:4px}
+.ex{display:grid;gap:8px;margin:12px 0}
+.ex div{border-left:4px solid var(--ind);background:var(--card);border-radius:0 10px 10px 0;padding:9px 13px;font-size:16px}
+.ex.p div{border-color:#d98a00}.ex.i div{border-color:#c5352d}.ex.n div{border-color:#0b7a55}.ex.s div{border-color:#5b6ad0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:15px/1.45 Manrope,sans-serif}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-weight:800}
+.done-row{margin-top:20px}
+.done-btn{font:700 15px Manrope,sans-serif;border:1.5px solid var(--ind);color:var(--ind);background:transparent;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px}
+.done-btn.on{background:var(--grn);border-color:var(--grn);color:#fff}
+/* exercícios */
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.q .t{font-size:16px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:700 14px Manrope,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 13px;cursor:pointer;min-height:40px}
+.opts button:hover{border-color:var(--ind)}
+.opts button.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn)}
+.opts button.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.fb{font:600 14px/1.45 Manrope,sans-serif;margin-top:8px;color:var(--mut)}
+.score{font:800 18px Manrope,sans-serif;color:var(--ind)}
+details.ans{margin-top:8px}details.ans summary{cursor:pointer;font:700 14px Manrope,sans-serif;color:var(--ind)}
+.plan{display:grid;gap:12px}
+@media(min-width:720px){.plan{grid-template-columns:1fr 1fr}.plan .full{grid-column:1/-1}}
+.plan label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.plan input,.plan textarea,.plan select{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.plan textarea{min-height:92px;resize:vertical}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:700 15px Manrope,sans-serif;border:none;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--ind);color:#fff;min-height:44px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+#roteiro{white-space:pre-wrap;font:15px/1.5 Manrope,sans-serif;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.dlg{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;background:var(--bg)}
+.dlg .hd{background:var(--indbg);padding:11px 14px;font:700 14px/1.4 Manrope,sans-serif}
+.dlg .hd small{display:block;font-weight:600;color:var(--mut)}
+.ln{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.who{font:800 12px Manrope,sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.who.v{background:var(--ind);color:#fff}.who.c{background:var(--ambbg);color:var(--amb)}
+.ln .tx{font-size:16px}
+.tag{display:inline-block;font:800 11px Manrope,sans-serif;padding:2px 7px;border-radius:6px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.s{background:#5b6ad0}.tag.p{background:#d98a00}.tag.i{background:#c5352d}.tag.n{background:#0b7a55}.tag.o{background:#5a5f7a}
+.why{font:600 13.5px/1.45 Manrope,sans-serif;color:var(--mut);margin-top:4px}
+.vs{display:grid;gap:12px;margin:14px 0}
+@media(min-width:720px){.vs{grid-template-columns:1fr 1fr}}
+.vs>div{border-radius:14px;padding:14px 16px;font-size:15.5px}
+.vs .bad{background:var(--redbg)}.vs .good{background:var(--grnbg)}
+.vs h4{margin:0 0 6px;font-size:15px}
+.calc{font:600 15px/1.6 Manrope,sans-serif;background:var(--card);border-radius:12px;padding:12px 14px;margin:12px 0}
+.sim .step{display:none}.sim .step.on{display:block}
+.sim .cli{background:var(--ambbg);border-radius:12px;padding:10px 14px;margin:8px 0 10px;font-size:16px}
+.sim .opts{flex-direction:column}.sim .opts button{text-align:left;font-weight:600;line-height:1.4}
+footer{color:var(--mut);font:14px/1.5 Manrope,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.brandbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);font:800 17px Manrope,sans-serif}
+.brandbar img{width:34px;height:34px;border-radius:9px}
+.brandbar a{color:var(--ind);text-decoration:none;font-weight:700;font-size:14px}
+.brandbar .sp{flex:1}
+.cta{background:var(--indbg);border-radius:16px;padding:20px;margin:28px 0 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta p{flex:1 1 260px;margin:0;font-size:16px}
+.cta a{text-decoration:none}
+</style>
+</head><body>
+<div class="brandbar"><img src="/logo.png" alt=""> Gera Escalas<span class="sp"></span><a href="/afiliados/">Seja parceiro →</a></div>
+
+<header class="band">
+ <div class="in top">
+  <div>
+   <h1>Curso SPIN Selling para o Gera Escalas</h1>
+   <p class="lede">Nove módulos curtos sobre a venda consultiva de Neil Rackham, com conversas reais de venda do Gera Escalas comentadas, simulação, exercícios e um planejador de visita.</p>
+   <div class="prog ui"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px"><span>Seu progresso</span><span id="pg">0 de 8 módulos</span></div><div class="bar"><i id="pgb"></i></div><div style="font-size:13px;color:var(--mut);margin-top:6px">Fica salvo neste navegador.</div></div>
+  </div>
+  <div class="fig" id="climb" aria-label="As quatro perguntas do SPIN levam a necessidade implícita do cliente até uma necessidade explícita"></div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Módulos"><div class="in" id="navin"></div></nav>
+
+<main class="band" style="padding-top:0"><div class="in">
+
+<section class="mod" id="m1" data-t="Por que SPIN">
+ <div class="mh"><div class="badge">1</div><div><h2>Por que o SPIN funciona</h2><p class="sub">Venda grande pede pergunta, não discurso</p></div></div>
+ <p>Neil Rackham e a equipe da Huthwaite acompanharam mais de 35 mil visitas de vendas por cerca de 12 anos. A conclusão principal: as técnicas que funcionam numa venda pequena e rápida (insistir, contornar objeção, fechar na pressão) <b>atrapalham</b> nas vendas maiores, em que o cliente pensa, consulta outras pessoas e decide com calma.</p>
+ <p>Nas vendas que deram certo, o vendedor <b>falava menos e perguntava melhor</b>. E não qualquer pergunta: uma sequência de quatro tipos que leva o próprio cliente a enxergar o tamanho do problema e o valor de resolver.</p>
+ <div class="box key"><span class="k">A ideia central</span>O cliente compra quando a dor dele fica maior que o preço da solução. Seu trabalho não é convencer: é ajudar o cliente a perceber, com as palavras dele, quanto o problema custa.</div>
+ <h3>Necessidade implícita e explícita</h3>
+ <ul>
+  <li><b>Implícita:</b> uma reclamação ou insatisfação. "Montar a escala dá trabalho."</li>
+  <li><b>Explícita:</b> um desejo claro de mudar. "Eu preciso de algo que monte a escala certa sem eu ficar conferindo."</li>
+ </ul>
+ <p>Em vendas grandes, apresentar a solução diante de uma necessidade só implícita gera objeção ("está caro", "agora não"). O SPIN serve para transformar a implícita em explícita antes de apresentar.</p>
+ <h3>Avanço ou continuação?</h3>
+ <p>Toda conversa deve terminar com um <b>avanço</b>: um passo concreto que move a venda (o cliente cria a conta de teste, marca uma demonstração com o sócio, envia a lista da equipe). "Gostei, depois a gente vê" é só uma <b>continuação</b>: parece positivo, mas a venda não andou.</p>
+ <div class="done-row"><button class="done-btn" data-m="m1">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m2" data-t="As 4 etapas">
+ <div class="mh"><div class="badge">2</div><div><h2>As quatro etapas de uma conversa de venda</h2><p class="sub">Onde as perguntas SPIN entram</p></div></div>
+ <div class="scroll"><table>
+  <thead><tr><th>Etapa</th><th>Objetivo</th><th>No Gera Escalas</th></tr></thead>
+  <tbody>
+   <tr><td><b>1. Abertura</b></td><td>Ganhar permissão para perguntar. Curta, sem apresentar produto.</td><td>"Posso te fazer umas perguntas sobre como vocês montam a escala hoje? Assim vejo se faz sentido."</td></tr>
+   <tr><td><b>2. Investigação</b></td><td>Fazer as perguntas S, P, I e N. É a etapa que mais decide a venda.</td><td>Entender equipe, regime, quem monta, erros e o impacto da nova lei.</td></tr>
+   <tr><td><b>3. Demonstração de capacidade</b></td><td>Mostrar como a solução atende às necessidades <b>explícitas</b> que o cliente disse.</td><td>Mostrar só os recursos ligados ao que ele falou: conformidade, ciência assinada, feriados.</td></tr>
+   <tr><td><b>4. Compromisso</b></td><td>Combinar o próximo passo realista (o avanço).</td><td>Criar a conta de teste agora e gerar a escala do mês juntos.</td></tr>
+  </tbody>
+ </table></div>
+ <div class="box warn"><span class="k">Erro comum</span>Pular da abertura direto para a demonstração. Sem investigação, você mostra 20 recursos e o cliente não liga nenhum à dor dele.</div>
+ <div class="done-row"><button class="done-btn" data-m="m2">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m3" data-t="S · Situação">
+ <div class="mh"><div class="badge s">S</div><div><h2>Perguntas de Situação</h2><p class="sub">Fatos sobre o cenário atual do cliente</p></div></div>
+ <p>Servem para entender o contexto: tamanho da equipe, regime, ferramentas, quem decide. São necessárias, mas <b>cansam o cliente</b> e não geram valor para ele. Os vendedores mais eficientes faziam poucas, porque já chegavam sabendo o básico.</p>
+ <div class="ex s">
+  <div>Quantas pessoas entram na escala hoje?</div>
+  <div>Vocês trabalham em 6x1, 5x2 ou em turnos?</div>
+  <div>Quem monta a escala e onde: planilha, papel, grupo de WhatsApp?</div>
+  <div>Vocês têm mais de uma unidade ou setor?</div>
+ </div>
+ <div class="box key"><span class="k">Regra prática</span>Pesquise antes (Instagram, site, Google Maps, quantas unidades) e faça no máximo 3 ou 4 perguntas de situação. O resto você descobre conversando.</div>
+ <div class="done-row"><button class="done-btn" data-m="m3">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m4" data-t="P · Problema">
+ <div class="mh"><div class="badge p">P</div><div><h2>Perguntas de Problema</h2><p class="sub">Dificuldades, insatisfações e falhas</p></div></div>
+ <p>Fazem o cliente falar das dores. Elas revelam as necessidades <b>implícitas</b>. Vendedores experientes fazem muito mais perguntas de problema que os iniciantes.</p>
+ <div class="ex p">
+  <div>Montar a escala do mês costuma levar quanto tempo? Dá retrabalho?</div>
+  <div>Já aconteceu de alguém trabalhar mais dias seguidos do que devia?</div>
+  <div>A equipe reclama que sempre os mesmos pegam o fim de semana?</div>
+  <div>Vocês conseguem saber se alguém passou das 42 horas na semana?</div>
+  <div>Já teve funcionário dizendo que não viu a escala?</div>
+ </div>
+ <div class="box warn"><span class="k">Cuidado</span>Não critique o jeito atual do cliente ("planilha é coisa do passado"). Pergunte com curiosidade e deixe ele concluir.</div>
+ <div class="done-row"><button class="done-btn" data-m="m4">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m5" data-t="I · Implicação">
+ <div class="mh"><div class="badge i">I</div><div><h2>Perguntas de Implicação</h2><p class="sub">O custo de deixar o problema como está</p></div></div>
+ <p>É o coração do SPIN e a parte mais difícil. Pegam um problema que o cliente acha pequeno e mostram as consequências: dinheiro, tempo, risco, equipe, clientes. Assim a dor cresce até justificar a mudança.</p>
+ <div class="ex i">
+  <div>Quando alguém passa das 42 horas, isso vira hora extra na folha? Quanto isso dá no mês?</div>
+  <div>Se um funcionário sair e entrar com ação, vocês teriam como provar que a escala estava certa?</div>
+  <div>E esse tempo que você gasta montando escala, deixa de ir para o quê?</div>
+  <div>Quando a equipe sente que a escala é injusta, o que acontece com faltas e pedidos de demissão?</div>
+  <div>Com a nova lei em 16/12, quanto tempo levaria para refazer as escalas na mão?</div>
+ </div>
+ <div class="box key"><span class="k">Como montar uma pergunta de implicação</span>Pegue um problema que o cliente disse e pergunte: "e isso causa o quê?". Depois puxe uma segunda consequência a partir da primeira. Cada camada aumenta o valor da solução.</div>
+ <div class="box warn"><span class="k">Equilíbrio</span>Implicação demais deixa a conversa pesada. Depois de duas ou três, passe para as perguntas de necessidade de solução, que trazem o lado positivo.</div>
+ <div class="done-row"><button class="done-btn" data-m="m5">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m6" data-t="N · Necessidade">
+ <div class="mh"><div class="badge n">N</div><div><h2>Perguntas de Necessidade de solução</h2><p class="sub">O cliente diz o valor com as próprias palavras</p></div></div>
+ <p>Viram o foco para a solução e os ganhos. A diferença para a implicação: aqui o cliente fala dos <b>benefícios</b>, não das dores. Quando ele mesmo diz por que seria bom resolver, a necessidade fica <b>explícita</b> e ele se convence sozinho. É também o que ele vai repetir para o sócio ou para o contador.</p>
+ <div class="ex n">
+  <div>Se a escala saísse pronta e já conferida pela lei, como isso ajudaria você?</div>
+  <div>Seria útil ter registrado que cada funcionário viu e assinou a escala?</div>
+  <div>O que você faria com as horas que hoje vão para a planilha?</div>
+  <div>Se a equipe recebesse a escala no celular, isso diminuiria as reclamações?</div>
+ </div>
+ <div class="box key"><span class="k">Sinal de que funcionou</span>O cliente responde com frases como "isso me ajudaria muito porque…". Aí é hora de mostrar o recurso que resolve exatamente aquilo.</div>
+ <div class="done-row"><button class="done-btn" data-m="m6">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m7" data-t="Benefícios e objeções">
+ <div class="mh"><div class="badge">7</div><div><h2>Benefício de verdade e objeções</h2><p class="sub">Como apresentar sem gerar resistência</p></div></div>
+ <p>Rackham separa três formas de falar da solução:</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Tipo</th><th>O que é</th><th>Exemplo</th><th>Efeito</th></tr></thead>
+  <tbody>
+   <tr><td><b>Característica</b></td><td>Um fato do produto</td><td>"O app tem relatório de conformidade."</td><td>Quase nenhum</td></tr>
+   <tr><td><b>Vantagem</b></td><td>Como o produto pode ajudar</td><td>"Ele confere a lei por você."</td><td>Médio; em vendas grandes pode gerar objeção</td></tr>
+   <tr><td><b>Benefício</b></td><td>Como o produto atende a uma necessidade <b>que o cliente disse</b></td><td>"Você disse que tem medo de ação trabalhista. Este relatório prova, mês a mês, que cada pessoa estava dentro da lei."</td><td>Alto</td></tr>
+  </tbody>
+ </table></div>
+ <h3>Prevenir é melhor que contornar</h3>
+ <p>A maioria das objeções nasce de apresentar cedo demais, antes de a necessidade ficar explícita. Se o cliente diz "está caro", normalmente a implicação ficou pequena. Volte às perguntas: "Quanto vocês gastam por mês com hora extra que não estava planejada?"</p>
+ <div class="done-row"><button class="done-btn" data-m="m7">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m8" data-t="Roteiro pronto">
+ <div class="mh"><div class="badge">8</div><div><h2>Roteiros prontos por segmento</h2><p class="sub">Para ligação, visita ou WhatsApp</p></div></div>
+ <div class="scroll"><table>
+  <thead><tr><th>Segmento</th><th>S</th><th>P</th><th>I</th><th>N</th></tr></thead>
+  <tbody>
+   <tr><td><b>Bar e restaurante</b></td><td>Quantos trabalham no salão e na cozinha? Hoje é 6x1?</td><td>Sexta e sábado sempre faltam pessoas?</td><td>Quanto você paga de extra para cobrir o fim de semana?</td><td>Ajudaria se o app bloqueasse folga nos dias de pico?</td></tr>
+   <tr><td><b>Hospital e clínica</b></td><td>Quantos plantonistas por turno? Vocês têm sobreaviso?</td><td>Já ficou turno descoberto por erro na escala?</td><td>O que acontece com o atendimento e com a direção quando isso ocorre?</td><td>Seria útil ver, antes de publicar, onde falta médico?</td></tr>
+   <tr><td><b>Segurança e portaria</b></td><td>Os postos funcionam 24h? Quantas pessoas por posto?</td><td>Alguém já emendou dois turnos sem o descanso de 11h?</td><td>E se isso aparecer numa fiscalização ou numa ação?</td><td>Ajudaria se o próprio sistema impedisse isso?</td></tr>
+   <tr><td><b>Comércio e varejo</b></td><td>Quantas lojas? Quem monta a escala de cada uma?</td><td>Cada gerente faz de um jeito?</td><td>Como você sabe se todas as lojas estão dentro da lei?</td><td>Seria útil ver todas as filiais num só lugar, com cada gerente vendo só a dele?</td></tr>
+  </tbody>
+ </table></div>
+ <h3>Fechamento com avanço</h3>
+ <div class="ex n"><div>"Pelo que você falou, o principal é não errar a escala na virada da nova lei e ter como provar. Que tal criarmos sua conta agora e gerarmos a escala de dezembro juntos? Leva uns 15 minutos."</div></div>
+ <div class="done-row"><button class="done-btn" data-m="m8">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="m9" data-t="Na prática">
+ <div class="mh"><div class="badge">9</div><div><h2>Na prática: vendas do Gera Escalas comentadas</h2><p class="sub">Três conversas completas, do primeiro contato ao avanço</p></div></div>
+ <p>Leia cada conversa prestando atenção na etiqueta de cada fala do vendedor (<span class="tag s">S</span><span class="tag p">P</span><span class="tag i">I</span><span class="tag n">N</span>) e no comentário em cinza: ele explica <b>por que</b> aquela pergunta veio naquele momento.</p>
+
+ <h3>Caso 1 · Restaurante pelo WhatsApp</h3>
+ <div class="dlg">
+  <div class="hd">Marcos, dono do Restaurante Maré Alta, 22 funcionários<small>Chegou pela landing page e mandou "quero saber o preço"</small></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Oi, quanto custa o sistema?</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag o">Abertura</span>Oi, Marcos! O plano começa em R$ 99 por mês. Para eu te indicar o plano certo, posso te fazer 3 perguntas rápidas sobre a escala de vocês?<div class="why">Responde o preço sem esconder (esconder gera desconfiança) e pede permissão para investigar.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Pode.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag s">S</span>Quantas pessoas entram na escala e vocês trabalham em 6x1?<div class="why">Duas situações numa pergunta só. Ele vê no Instagram que o restaurante abre todos os dias; não precisa perguntar isso.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">22, entre salão e cozinha. É 6x1, eu mesmo faço numa planilha.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag p">P</span>E no fim de semana, costuma faltar gente ou sobrar gente fora de hora?<div class="why">Problema típico do segmento: o pico é sexta, sábado e domingo.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Falta. Todo sábado eu chamo alguém de folga e pago extra.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>Mais ou menos quantas horas extras isso dá por mês?<div class="why">Primeira implicação: transformar "falta gente" em número.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Umas 40 horas, por aí.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>E quem é chamado na folga acaba trabalhando 7 dias seguidos?<div class="why">Segunda implicação, puxada da primeira: além do dinheiro, existe risco trabalhista.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Às vezes sim… nunca tinha pensado nisso.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag n">N</span>Se a escala já saísse distribuindo mais gente no sábado e avisando quando alguém passa de 6 dias, isso ajudaria em quê?<div class="why">Agora o cliente vai dizer o valor com as palavras dele.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Ia economizar esse extra e eu parava de ficar com medo de processo.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag o">Avanço</span>Então faz sentido testar. Você cria a conta grátis agora e eu te ajudo a gerar a escala de dezembro em 15 minutos por chamada de vídeo. Pode ser hoje às 15h?<div class="why">Avanço concreto, com dia e hora. Nada de "qualquer coisa me chama".</div></div></div>
+ </div>
+ <div class="calc">Conta que o vendedor pode mostrar depois (salário de R$ 1.800):<br>Hora normal = 1.800 ÷ 220 = R$ 8,18 · Hora extra (50%) = R$ 12,27<br>40 horas × R$ 12,27 = <b>R$ 491 por mês</b> em extras, contra R$ 99 do plano.</div>
+
+ <h3>Caso 2 · Clínica por telefone</h3>
+ <div class="dlg">
+  <div class="hd">Patrícia, coordenadora de enfermagem de uma clínica 24h<small>Indicação de um cliente; quem assina é o diretor</small></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag o">Abertura</span>Patrícia, o Dr. Henrique me falou que você cuida das escalas da clínica. Posso entender como funciona hoje para ver se o Gera Escalas ajuda vocês?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Pode, mas já adianto que a gente tem uma planilha que funciona.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag s">S</span>Ótimo, então vocês já têm método. Os plantões são 12x36? Quantas pessoas por turno?<div class="why">Não discute a planilha. Valoriza o que ela já faz e segue perguntando.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">12x36, 3 técnicas por turno, 14 pessoas no total.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag p">P</span>Quando alguém troca plantão com colega, como você fica sabendo?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Pelo WhatsApp. Às vezes descubro na hora, quando a pessoa não aparece.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>E quando isso acontece, o turno fica com 2 técnicas? O que isso causa no atendimento?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Fica pesado, e já tivemos reclamação de paciente. Eu tenho que ligar para alguém vir.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>E se o diretor perguntar quem estava escalada naquele dia, você consegue mostrar?<div class="why">Implicação ligada a quem decide: ela vai precisar defender a compra para o diretor.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Mais ou menos… a planilha não guarda as trocas.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag n">N</span>Seria útil as trocas passarem por você no próprio app, com histórico e com cada técnica assinando que viu a escala?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Seria, porque aí eu tenho como provar e não sou pega de surpresa.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag o">Avanço</span>Que tal eu montar a escala de dezembro de vocês no teste e apresentar para você e o Dr. Henrique na quinta? Assim ele vê com os dados reais.<div class="why">O avanço inclui o decisor. Vender só para quem não assina é uma continuação disfarçada.</div></div></div>
+ </div>
+
+ <h3>Caso 3 · Rede de farmácias, visita presencial, com objeção de preço</h3>
+ <div class="dlg">
+  <div class="hd">Sr. Antônio, dono de 4 farmácias, 38 funcionários<small>Cada gerente monta a escala da sua loja</small></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag s">S</span>Cada uma das 4 lojas tem um gerente que faz a escala?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Isso, cada um faz do seu jeito.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag p">P</span>E o senhor consegue conferir se as quatro estão certas?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Não dá tempo. Confio neles.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>E se uma loja errar a folga do domingo das funcionárias, ou passar das 42 horas, quem responde na Justiça é o gerente ou a empresa?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">A empresa, claro.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>Com a lei nova valendo a partir de 16/12, os quatro gerentes vão precisar refazer tudo. Quanto tempo o senhor acha que isso vai levar?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Sei lá, uma semana de confusão.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag n">N</span>Se o senhor visse as quatro lojas num só lugar, com cada gerente vendo só a dele e um relatório dizendo quem está dentro da lei, o que mudaria?</div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Eu dormiria tranquilo. Mas R$ 199 por mês é caro para escala.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag i">I</span>Entendo. O senhor sabe quanto custa uma ação trabalhista por domingo não concedido, só em honorários de advogado?<div class="why">Não dá desconto. Volta para a implicação: a objeção de preço quase sempre significa que a dor ainda parece pequena.</div></div></div>
+  <div class="ln"><div class="who c">C</div><div class="tx">Só o advogado já é mais que um ano disso.</div></div>
+  <div class="ln"><div class="who v">V</div><div class="tx"><span class="tag o">Avanço</span>Então vamos fazer assim: crio a conta agora, cadastramos a loja do centro juntos e o senhor vê o relatório de conformidade dela ainda hoje. Se fizer sentido, colocamos as outras três.<div class="why">Começa pequeno e com prova: um avanço fácil de aceitar.</div></div></div>
+ </div>
+
+ <h3>O mesmo cliente, do jeito errado e do jeito certo</h3>
+ <div class="vs">
+  <div class="bad"><h4>❌ Jeito errado</h4>"O Gera Escalas tem 6x1, 5x2, 12x36, feriados de todos os estados, relatório de conformidade, assinatura digital, filiais, permutas, backup na nuvem… quer assinar?"<p style="margin-bottom:0"><b>Resultado:</b> "Vou pensar." Nenhum recurso foi ligado a uma dor do cliente.</p></div>
+  <div class="good"><h4>✅ Jeito certo</h4>"Você disse que paga 40 horas extras por mês porque falta gente no sábado. Olha aqui: o app distribui mais gente no sábado e avisa antes de alguém passar de 6 dias seguidos."<p style="margin-bottom:0"><b>Resultado:</b> o cliente vê a solução para o problema <b>dele</b>.</p></div>
+ </div>
+
+ <h3>Qual recurso mostrar para cada dor</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>O cliente disse…</th><th>Mostre</th></tr></thead>
+  <tbody>
+   <tr><td>"Gasto horas fazendo a escala."</td><td>Gerar a escala do mês com um clique e aproveitar o mês anterior</td></tr>
+   <tr><td>"Tenho medo de processo."</td><td>Relatório de conformidade por pessoa e histórico de alterações</td></tr>
+   <tr><td>"Funcionário diz que não viu a escala."</td><td>Ciência com assinatura eletrônica registrada</td></tr>
+   <tr><td>"Reclamam que é injusto."</td><td>Rodízio de domingos e grade por time</td></tr>
+   <tr><td>"Tenho várias lojas."</td><td>Filiais, com o gerente vendo só a sua</td></tr>
+   <tr><td>"Erro com feriado."</td><td>Feriados nacionais, estaduais e municipais por ano</td></tr>
+  </tbody>
+ </table></div>
+ <div class="done-row"><button class="done-btn" data-m="m9">Marcar módulo como concluído</button></div>
+</section>
+
+<section class="mod" id="sim">
+ <h2>Simulação: venda o Gera Escalas</h2>
+ <p class="sub">A cliente é a Juliana, gerente de um supermercado com 30 funcionários. Escolha a melhor resposta em cada passo. <span class="score" id="scs"></span></p>
+ <div class="sim" id="simbox"></div>
+</section>
+
+<section class="mod" id="ex1">
+ <h2>Exercício 1: que tipo de pergunta é esta?</h2>
+ <p class="sub">Clique em S, P, I ou N. <span class="score" id="sc1"></span></p>
+ <div id="cls"></div>
+</section>
+
+<section class="mod" id="ex2">
+ <h2>Exercício 2: transforme o problema em implicação</h2>
+ <p class="sub">Escreva sua pergunta e depois compare com a sugestão.</p>
+ <div id="tra"></div>
+</section>
+
+<section class="mod" id="ex3">
+ <h2>Teste final</h2>
+ <p class="sub">Seis perguntas. <span class="score" id="sc3"></span></p>
+ <div id="quiz"></div>
+</section>
+
+<section class="mod" id="plan" style="border-bottom:none">
+ <h2>Planejador de visita</h2>
+ <p class="sub">Preencha antes de falar com o cliente. Fica salvo neste navegador e gera um roteiro para copiar.</p>
+ <form class="plan" id="pf" style="margin-top:14px">
+  <div><label for="p_cli">Cliente</label><input id="p_cli" placeholder="Ex.: Restaurante Sabor do Mar"></div>
+  <div><label for="p_seg">Segmento</label><select id="p_seg"><option>Bar e restaurante</option><option>Hospital e clínica</option><option>Segurança e portaria</option><option>Comércio e varejo</option><option>Indústria</option><option>Outro</option></select></div>
+  <div class="full"><label for="p_s">S · O que já sei e o que falta confirmar</label><textarea id="p_s" placeholder="Ex.: 3 unidades no Instagram; confirmar nº de funcionários e se é 6x1"></textarea></div>
+  <div><label for="p_p">P · Problemas que devo explorar</label><textarea id="p_p" placeholder="Ex.: falta gente no sábado; reclamação de injustiça"></textarea></div>
+  <div><label for="p_i">I · Implicações que quero que ele perceba</label><textarea id="p_i" placeholder="Ex.: custo de hora extra; risco de ação trabalhista"></textarea></div>
+  <div class="full"><label for="p_n">N · Benefícios que quero que ele diga</label><textarea id="p_n" placeholder="Ex.: ter a escala no celular da equipe; provar que estava dentro da lei"></textarea></div>
+  <div class="full"><label for="p_av">Avanço que vou propor</label><input id="p_av" placeholder="Ex.: criar a conta de teste e gerar a escala de dezembro juntos"></div>
+ </form>
+ <div class="acts"><button class="btn" id="gerar">Gerar roteiro</button><button class="btn ghost" id="copiar">Copiar roteiro</button><button class="btn ghost" id="limpar">Limpar</button></div>
+ <div id="roteiro" hidden></div>
+</section>
+
+</div></main>
+
+<div class="band" style="padding-top:0"><div class="in" style="max-width:820px"><div class="cta"><p><b>Pronto para vender?</b> Crie sua conta de parceiro, pegue seu link e ganhe comissão por cada cliente que assinar.</p><a class="btn" href="/afiliados/">Quero ser parceiro</a></div></div></div>
+<footer class="band"><div class="in">Material de estudo baseado nas ideias do livro <i>SPIN Selling</i>, de Neil Rackham (1988), com exemplos próprios para o Gera Escalas. Resumo em linguagem própria; para aprofundar, leia o livro.</div></footer>
+
+<script>
+{
+const MODS=[...document.querySelectorAll("section.mod[data-t]")];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=store.get("spin_done",{});
+const navin=document.getElementById("navin");
+function paintNav(){navin.innerHTML=MODS.map((m,i)=>`<a class="chip${done[m.id]?" done":""}" href="#${m.id}"><b>${i+1}</b> ${m.dataset.t}${done[m.id]?" ✓":""}</a>`).join("")+`<a class="chip" href="#sim">Simulação</a><a class="chip" href="#ex1">Exercícios</a><a class="chip" href="#plan">Planejador</a>`;
+  const n=MODS.filter(m=>done[m.id]).length;document.getElementById("pg").textContent=n+" de "+MODS.length+" módulos";document.getElementById("pgb").style.width=(n/MODS.length*100)+"%";
+  document.querySelectorAll(".done-btn").forEach(b=>{const on=!!done[b.dataset.m];b.classList.toggle("on",on);b.textContent=on?"✓ Módulo concluído":"Marcar módulo como concluído";});}
+document.querySelectorAll(".done-btn").forEach(b=>b.addEventListener("click",()=>{done[b.dataset.m]=!done[b.dataset.m];store.set("spin_done",done);paintNav();}));
+paintNav();
+
+/* figura: a subida SPIN */
+const fig=document.getElementById("climb");
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ST=[["S","Situação","fatos do cenário","#5b6ad0"],["P","Problema","necessidade implícita","#d98a00"],["I","Implicação","a dor fica grande","#c5352d"],["N","Necessidade de solução","necessidade explícita","#0b7a55"]];
+function draw(){const W=fig.clientWidth,H=fig.clientHeight,narrow=W<520;const m={l:12,r:12,t:22,b:40};const w=(W-m.l-m.r)/4;const stepH=(H-m.t-m.b-70)/4;
+  let s=`<defs><linearGradient id="pain" x1="0" x2="1"><stop offset="0" stop-color="#d98a00" stop-opacity=".15"/><stop offset=".72" stop-color="#c5352d" stop-opacity=".55"/><stop offset="1" stop-color="#0b7a55" stop-opacity=".6"/></linearGradient></defs>`;
+  const base=H-m.b;
+  /* faixa da dor crescendo */
+  s+=`<path d="M${m.l} ${base} L${m.l+w} ${base-6} L${m.l+2*w} ${base-16} L${m.l+3*w} ${base-58} L${W-m.r} ${base-70} L${W-m.r} ${base} Z" fill="url(#pain)"/>`;
+  ST.forEach((d,i)=>{const x=m.l+i*w,top=base-70-(i+1)*stepH;const hh=base-top;
+    s+=`<rect x="${x+4}" y="${top}" width="${w-8}" height="${hh-74}" rx="14" fill="${d[3]}"/>`;
+    s+=`<text x="${x+w/2}" y="${top+ (narrow?40:52)}" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="${narrow?30:44}">${d[0]}</text>`;
+    const lines=narrow?[d[1].split(" ")[0]]:d[1].split(" de ").length>1?[d[1].split(" de ")[0],"de "+d[1].split(" de ")[1]]:[d[1]];
+    lines.forEach((t,j)=>{s+=`<text x="${x+w/2}" y="${top+(narrow?62:78)+j*17}" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="700" font-size="${narrow?12:14}">${t}</text>`;});
+    if(!narrow&&hh-74>140)s+=`<text x="${x+w/2}" y="${top+118+(lines.length-1)*17}" text-anchor="middle" fill="#fff" fill-opacity=".85" font-family="Manrope" font-size="13">${d[2]}</text>`;
+  });
+  s+=`<text x="${m.l+4}" y="${H-12}" fill="${css('--mut')}" font-family="Manrope" font-weight="700" font-size="13">Dor percebida pelo cliente →</text>`;
+  s+=`<text x="${W-m.r}" y="${H-12}" text-anchor="end" fill="${css('--grn')}" font-family="Manrope" font-weight="800" font-size="13">valor da solução</text>`;
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+/* simulação */
+const SIM=[
+ ["Oi, vi o anúncio de vocês. Como funciona?",["Funciona assim: você cadastra os funcionários, escolhe 6x1 ou 5x2, o app gera a escala, tem feriados, relatórios, assinatura…","Posso te fazer umas perguntas rápidas sobre como vocês montam a escala hoje? Assim te mostro só o que interessa.","Temos planos a partir de R$ 99. Quer o link para assinar?"],1,"Abertura que pede permissão para investigar. Despejar recursos ou mandar o link de pagamento antes de entender a dor costuma gerar \"vou pensar\"."],
+ ["Pode perguntar.",["Quantas pessoas entram na escala e quem monta hoje?","Qual o faturamento do supermercado?","Qual o seu cargo, a data de fundação, o CNPJ e quantos caixas vocês têm?"],0,"Poucas perguntas de situação, só as úteis. Interrogatório longo cansa e não gera valor para ela."],
+ ["São 30 pessoas, eu monto numa planilha.",["Planilha é muito arriscada, sabia?","E o que costuma dar mais trabalho ou dar errado nessa planilha?","Legal, então vou te mostrar o sistema."],1,"Pergunta de problema, sem criticar o método dela. Agora ela vai contar a dor."],
+ ["O domingo. Sempre tem briga de quem folga, e às vezes eu erro e alguém fica sem folgar no domingo.",["E quando alguém fica sem o domingo de folga, isso já virou reclamação ou risco de ação trabalhista?","O nosso app resolve isso!","Isso é normal, acontece em todo lugar."],0,"Implicação: ela mesma vai medir o tamanho do problema. Apresentar agora seria cedo."],
+ ["Já teve uma funcionária que reclamou no sindicato. Deu dor de cabeça.",["Que pena. Vamos assinar?","Se a escala já fizesse o rodízio dos domingos sozinha e você tivesse um relatório provando que todos folgaram, como isso te ajudaria?","Quer desconto?"],1,"Necessidade de solução: ela diz o benefício com as palavras dela e a necessidade fica explícita."],
+ ["Ia acabar com a briga e eu teria como provar.",["Então que tal gerarmos agora, juntas, a escala de dezembro no teste grátis? Leva uns 15 minutos.","Ótimo, qualquer coisa me chama!","Vou te mandar um material para você ler."],0,"Avanço concreto, com ação imediata. As outras são continuações: parecem gentis, mas a venda não anda."]];
+let ss=0,si=0;const sb=document.getElementById("simbox");
+sb.innerHTML=SIM.map((s,i)=>`<div class="step${i===0?" on":""}" data-i="${i}"><div class="ui" style="font-weight:700;font-size:14px;color:var(--mut)">Passo ${i+1} de ${SIM.length}</div><div class="cli"><b>Juliana:</b> ${s[0]}</div><div class="opts">${s[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")+`<div class="step" data-i="end"><div class="box key"><span class="k" id="simfim"></span>Repare na sequência que fechou a venda: abertura → situação → problema → implicação → necessidade → avanço.</div><button class="btn ghost" id="simre">Refazer simulação</button></div>`;
+sb.querySelectorAll(".step[data-i]:not([data-i=end])").forEach(st=>{const s=SIM[+st.dataset.i];st.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(st.dataset.done)return;st.dataset.done=1;const ok=+b.dataset.j===s[2];if(ok)ss++;si++;b.classList.add(ok?"ok":"no");if(!ok)st.querySelector(`[data-j="${s[2]}"]`).classList.add("ok");const fb=st.querySelector(".fb");fb.innerHTML=(ok?"Boa. ":"Melhor seria a destacada em verde. ")+s[3]+` <button class="btn" style="margin-top:8px;display:block">Continuar</button>`;document.getElementById("scs").textContent=`· ${ss} de ${si}`;fb.querySelector("button").addEventListener("click",()=>{st.classList.remove("on");const nx=st.nextElementSibling;nx.classList.add("on");if(nx.dataset.i==="end")document.getElementById("simfim").textContent=`Você acertou ${ss} de ${SIM.length}.`+(ss===SIM.length?" Venda fechada!":" Revise os casos práticos do módulo 9.");});}));});
+document.getElementById("simre").addEventListener("click",()=>{ss=0;si=0;document.getElementById("scs").textContent="";sb.querySelectorAll(".step").forEach(st=>{st.classList.remove("on");delete st.dataset.done;st.querySelectorAll(".opts button").forEach(b=>b.className="");const f=st.querySelector(".fb");if(f)f.textContent="";});sb.querySelector(".step").classList.add("on");});
+
+/* exercício 1 */
+const CL=[["Quantas pessoas trabalham em cada turno?","S","Levanta um fato do cenário."],["A equipe reclama de quem pega o domingo?","P","Busca uma insatisfação: necessidade implícita."],["Se alguém entrar com ação, vocês conseguem provar que a escala estava certa?","I","Mostra a consequência de um problema."],["Seria útil a equipe assinar no celular que viu a escala?","N","Leva o cliente a dizer o benefício."],["Vocês usam planilha ou algum sistema?","S","Fato sobre ferramentas atuais."],["Quanto isso representa de hora extra no fim do mês?","I","Coloca preço no problema."],["Já faltou gente num sábado por erro na escala?","P","Investiga uma falha."],["Se a escala de dezembro saísse pronta hoje, o que mudaria para você?","N","Foca no ganho da solução."],["E quando falta gente no sábado, o que acontece com o atendimento?","I","Puxa a consequência de um problema já citado."],["Quem decide sobre a compra de sistemas aí?","S","Fato sobre o processo de decisão."]];
+let s1=0,a1=0;
+document.getElementById("cls").innerHTML=CL.map((c,i)=>`<div class="q" data-i="${i}"><div class="t">${i+1}. ${c[0]}</div><div class="opts">${["S","P","I","N"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+document.querySelectorAll("#cls .q").forEach(q=>{const c=CL[+q.dataset.i];q.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(q.dataset.done)return;q.dataset.done=1;a1++;const ok=b.dataset.k===c[1];if(ok)s1++;b.classList.add(ok?"ok":"no");if(!ok)q.querySelector(`[data-k="${c[1]}"]`).classList.add("ok");q.querySelector(".fb").textContent=(ok?"Certo. ":"É "+c[1]+". ")+c[2];document.getElementById("sc1").textContent=`· ${s1} de ${a1} certas`;}));});
+
+/* exercício 2 */
+const TR=[["“Montar a escala toma muito tempo.”","O que você deixa de fazer na operação nessas horas? E quanto vale esse tempo no mês?"],["“Às vezes alguém trabalha 7 dias seguidos.”","Se isso aparecer numa fiscalização ou numa ação trabalhista, quanto pode custar? Vocês teriam como se defender?"],["“O pessoal diz que a escala é injusta.”","Isso tem aparecido em faltas, atestados ou pedidos de demissão? Quanto custa substituir alguém?"],["“Cada filial faz a escala de um jeito.”","Como você fica sabendo se uma filial errou? Quanto tempo leva para descobrir?"]];
+document.getElementById("tra").innerHTML=TR.map((t,i)=>`<div class="q"><div class="t"><b>Problema:</b> ${t[0]}</div><label class="ui" for="tr${i}" style="font-size:14px;font-weight:700">Sua pergunta de implicação</label><textarea id="tr${i}" style="width:100%;font:16px Manrope,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:64px;margin-top:4px"></textarea><details class="ans"><summary>Ver sugestão</summary><p>${t[1]}</p></details></div>`).join("");
+TR.forEach((t,i)=>{const e=document.getElementById("tr"+i);e.value=store.get("spin_tr"+i,"");e.addEventListener("input",()=>store.set("spin_tr"+i,e.value));});
+
+/* teste final */
+const QZ=[["Numa venda grande, qual tipo de pergunta mais aumenta a chance de fechar?",["Situação","Implicação","Fechamento"],1,"As de implicação aumentam o valor percebido da solução."],["O que é uma necessidade explícita?",["Uma reclamação do cliente","Um desejo claro de mudar, dito pelo cliente","Um recurso do produto"],1,"É quando o cliente afirma que quer resolver."],["Por que fazer poucas perguntas de situação?",["Porque são proibidas","Porque cansam o cliente e não geram valor para ele","Porque só servem no fim"],1,"Pesquise antes e pergunte só o que falta."],["Qual destas é um benefício no sentido de Rackham?",["O app tem 18 telas","O app confere a lei","Você disse que precisa provar a escala; a ciência assinada faz isso"],2,"Benefício liga o recurso a uma necessidade que o cliente disse."],["O cliente diz 'gostei, depois a gente conversa'. Isso é:",["Um avanço","Uma continuação","Um fechamento"],1,"Nada concreto foi combinado; a venda não andou."],["Qual a melhor reação quando o cliente diz 'está caro'?",["Dar desconto na hora","Voltar às perguntas de implicação","Mudar de assunto"],1,"Normalmente a dor ainda parece menor que o preço."]];
+let s3=0,a3=0;
+document.getElementById("quiz").innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><div class="t">${i+1}. ${q[0]}</div><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+document.querySelectorAll("#quiz .q").forEach(qq=>{const q=QZ[+qq.dataset.i];qq.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(qq.dataset.done)return;qq.dataset.done=1;a3++;const ok=+b.dataset.j===q[2];if(ok)s3++;b.classList.add(ok?"ok":"no");if(!ok)qq.querySelector(`[data-j="${q[2]}"]`).classList.add("ok");qq.querySelector(".fb").textContent=(ok?"Certo. ":"Não. ")+q[3];document.getElementById("sc3").textContent=`· ${s3} de ${a3}`+(a3===QZ.length?(s3>=5?" · Ótimo!":" · Revise os módulos 1, 5 e 7"):"");}));});
+
+/* planejador */
+const F=["p_cli","p_seg","p_s","p_p","p_i","p_n","p_av"];
+const saved=store.get("spin_plan",{});F.forEach(id=>{const e=document.getElementById(id);if(saved[id]!=null)e.value=saved[id];e.addEventListener("input",()=>{saved[id]=e.value;store.set("spin_plan",saved);});});
+document.getElementById("pf").addEventListener("submit",e=>e.preventDefault());
+const v=id=>document.getElementById(id).value.trim();
+function roteiro(){return `ROTEIRO SPIN — ${v("p_cli")||"Cliente"} (${v("p_seg")})\n\nABERTURA\n“Posso te fazer algumas perguntas sobre como vocês montam a escala hoje? Assim vejo se faz sentido para vocês.”\n\nS · SITUAÇÃO (no máximo 3 ou 4)\n${v("p_s")||"-"}\n\nP · PROBLEMA\n${v("p_p")||"-"}\n\nI · IMPLICAÇÃO\n${v("p_i")||"-"}\n\nN · NECESSIDADE DE SOLUÇÃO\n${v("p_n")||"-"}\n\nDEMONSTRAÇÃO\nMostrar só os recursos ligados ao que o cliente disse.\n\nAVANÇO\n${v("p_av")||"-"}`;}
+const out=document.getElementById("roteiro");
+document.getElementById("gerar").addEventListener("click",()=>{out.textContent=roteiro();out.hidden=false;});
+document.getElementById("copiar").addEventListener("click",async ev=>{const t=roteiro();out.textContent=t;out.hidden=false;const b=ev.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent="Copiado ✓";}catch(e){const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecionado: use Ctrl+C";}setTimeout(()=>b.textContent="Copiar roteiro",2200);});
+document.getElementById("limpar").addEventListener("click",()=>{F.forEach(id=>{const e=document.getElementById(id);if(e.tagName!=="SELECT")e.value="";saved[id]="";});store.set("spin_plan",saved);out.hidden=true;});
+}
+</script>
+
+</body></html>
