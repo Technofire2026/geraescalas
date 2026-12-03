@@ -643,6 +643,7 @@
         <span class="tiny" id="bkmsg"></span>
       </div>
       <p class="tiny" style="color:#b45309">Ao importar, os dados atuais deste navegador serão substituídos pelos do arquivo.</p>
+      <div id="bk_auto" style="margin-top:12px;display:none"></div>
       <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
       <h3 style="margin:0 0 8px;font-size:15px">Recomeçar escalas</h3>
       <p class="tiny">Zera a <b>escala atual</b> e o <b>histórico de continuidade</b>, mas <b>mantém</b> o efetivo, os operadores e as configurações. Útil para iniciar um novo ciclo do zero.</p>
@@ -657,14 +658,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.112</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.113</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.112 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.113 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -6658,7 +6659,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.112) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.113) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6756,5 +6757,107 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   ["Assinatura","Filiais","Operadores (acesso ao aplicativo)"].forEach(function(t){_secToggle(t,!g);});
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
+<script>
+/* ===== Maturidade operacional (v13.113): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
+function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
+/* --- 1) Histórico de alterações no servidor (só inclusão) --- */
+function _auditServer(acao,detalhe){try{if(!db||!state.user||!state.user.orgId||state._auditOff)return;var st="";try{st=(typeof setorNome==="function"?setorNome():"")||"";}catch(e){}
+  db.from("auditoria").insert({org_id:state.user.orgId,filial_id:_filialUuid(),setor:st||null,acao:String(acao||""),detalhe:String(detalhe||"")}).then(function(r){if(r&&r.error&&/auditoria|relation|schema cache|does not exist/i.test(r.error.message||""))state._auditOff=true;},function(){});}catch(e){}}
+(function(){var _l=log;log=function(acao,detalhe){_l.apply(this,arguments);_auditServer(acao,detalhe);};})();
+var _aud={rows:null,q:"",dias:"30",err:null};
+async function _audCarregar(){if(!db||!state.user||!state.user.orgId||state._auditOff)return false;
+  var q=db.from("auditoria").select("criado_em,user_email,acao,detalhe,setor,filial_id").eq("org_id",state.user.orgId).order("criado_em",{ascending:false}).limit(2000);
+  if(_aud.dias!=="tudo"){var d=new Date();d.setDate(d.getDate()-(+_aud.dias||30));q=q.gte("criado_em",d.toISOString());}
+  var r=await q;if(r.error){if(/auditoria|relation|schema cache|does not exist/i.test(r.error.message||""))state._auditOff=true;_aud.err=r.error.message;return false;}_aud.rows=r.data||[];return true;}
+function _audFiltradas(){var t=(_aud.q||"").toLowerCase().trim();return (_aud.rows||[]).filter(function(e){return !t||[e.user_email,e.acao,e.detalhe,e.setor].join(" ").toLowerCase().indexOf(t)>=0;});}
+function _audFilialNome(id){if(!id)return "";var f=(state.filiais||[]).filter(function(x){return x.id===id;})[0];return f?f.nome:"";}
+function _audHTML(){var arr=_audFiltradas();var temFil=(state.filiais||[]).length>1;
+  var h='<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12.5px;color:#065f46">🔒 <b>Histórico protegido</b>: cada ação é gravada no servidor com quem fez e quando, e <b>não pode ser editada nem apagada</b>.'+(isGerente()?' Você vê as ações da sua filial.':' Gerentes veem só a filial deles.')+'</div>'
+   +'<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><input id="aud_q" placeholder="Buscar (pessoa, ação, operador…)" value="'+esc(_aud.q)+'" oninput="_aud.q=this.value;_audPinta()" style="flex:1 1 200px;min-width:0;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:7px">'
+   +'<select onchange="_aud.dias=this.value;_audRecarrega()" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:7px">'+[["7","Últimos 7 dias"],["30","Últimos 30 dias"],["90","Últimos 90 dias"],["tudo","Tudo"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===_aud.dias?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>'
+   +'<span class="tiny" id="aud_n">'+arr.length+' registro(s)</span><button class="btn dark" style="margin-left:auto" onclick="exportLog()">⬇ Exportar (CSV)</button></div>'
+   +'<div class="logwrap"><table class="logtbl"><thead><tr><th>Data/hora</th><th>Operador</th>'+(temFil?'<th>Filial</th>':'')+'<th>Setor</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="aud_tb">'+_audLinhas(arr,temFil)+'</tbody></table></div>';return h;}
+function _audLinhas(arr,temFil){if(!arr.length)return '<tr><td colspan="6" class="tiny">Nenhum registro no período.</td></tr>';return arr.slice(0,1000).map(function(e){return '<tr><td>'+fmtTs(e.criado_em)+'</td><td>'+esc(e.user_email||"")+'</td>'+(temFil?'<td>'+esc(_audFilialNome(e.filial_id))+'</td>':'')+'<td>'+esc(e.setor||"")+'</td><td>'+esc(e.acao)+'</td><td>'+esc(e.detalhe||"")+'</td></tr>';}).join("");}
+function _audPinta(){var arr=_audFiltradas();var tb=document.getElementById("aud_tb"),n=document.getElementById("aud_n");if(tb)tb.innerHTML=_audLinhas(arr,(state.filiais||[]).length>1);if(n)n.textContent=arr.length+" registro(s)";}
+async function _audRecarrega(){var b=document.getElementById("auditbody");if(b)b.innerHTML='<span class="tiny">Carregando histórico…</span>';if(await _audCarregar()){if(b)b.innerHTML=_audHTML();}else{state._audLocal=true;_renderAuditLocal();}}
+var _renderAuditLocal=renderAudit;
+renderAudit=function(){_renderAuditLocal();if(db&&state.user&&state.user.orgId&&!state._auditOff){_audCarregar().then(function(ok){var b=document.getElementById("auditbody");if(ok&&b)b.innerHTML=_audHTML();});}};
+(function(){var _ex=exportLog;exportLog=function(){if(!_aud.rows||state._auditOff)return _ex.apply(this,arguments);var temFil=(state.filiais||[]).length>1;var lines=[["Data/hora","Operador"].concat(temFil?["Filial"]:[]).concat(["Setor","Acao","Detalhe"])];_audFiltradas().forEach(function(e){lines.push([fmtTs(e.criado_em),e.user_email||""].concat(temFil?[_audFilialNome(e.filial_id)]:[]).concat([e.setor||"",e.acao,e.detalhe||""]));});
+  var csv=lines.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"';}).join(";");}).join("\n");var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Historico_alteracoes_"+ymd(new Date())+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);};})();
+
+/* registros que faltavam: feriados, regras e folga fixa */
+(function(){
+  function wrap(nome,fn){if(typeof window[nome]!=="function")return;var o=window[nome];window[nome]=function(){var r=o.apply(this,arguments);try{fn.apply(this,arguments);}catch(e){}return r;};}
+  function dBR(d){var p=String(d||"").split("-");return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):String(d||"");}
+  function fer(d){return (state.config.feriados||[]).filter(function(f){return (f.data||f)===d;})[0]||{};}
+  wrap("ferAddAno",function(y,sil){log(sil?"Feriados carregados (automático)":"Feriados carregados",y+((state.config.ferUF)?(" · "+state.config.ferUF+(state.config.ferCidade?"/"+state.config.ferCidade:"")):" · nacionais"));});
+  wrap("ferToggleFunciona",function(d){var f=fer(d);log("Feriado alterado",dBR(d)+" "+(f.nome||"")+": "+(f.fecha?"empresa fecha/folga":"empresa funciona"));});
+  wrap("ferSetTipo",function(d,t){log("Feriado alterado",dBR(d)+": tipo "+(t||"feriado"));});
+  wrap("ferAddCustom",function(){log("Feriado adicionado",(document.getElementById("fer_newnome")||{}).value||"");});
+  var _rm=window.ferRemove;if(_rm)window.ferRemove=function(d){var f=fer(d);var r=_rm.apply(this,arguments);try{log("Feriado removido",dBR(d)+" "+(f.nome||""));}catch(e){}return r;};
+  var _sf=window.setFolgaCfg,_tm=null;if(_sf)window.setFolgaCfg=function(){var r=_sf.apply(this,arguments);clearTimeout(_tm);_tm=setTimeout(function(){try{var fc=state.config.folgaCfg||{};log("Regras de folga alteradas",(fc.trab||"?")+"×"+(fc.folga||"?")+" · folgam/dia "+(fc.maxDia||"?")+" · "+(fc.hIni||"")+"–"+(fc.hFim||"")+(fc.porTurma?" · rodízio por time":"")+(fc.acordo?" · com acordo coletivo":" · sem acordo"));}catch(e){}},4000);return r;};
+  ["turmaFixaDia","turmaFixaRef","turmaFixaLimpar"].forEach(function(n){var o=window[n];if(!o)return;var t=null;window[n]=function(id){var r=o.apply(this,arguments);clearTimeout(t);t=setTimeout(function(){try{var tm=(state.config.turmas||[]).filter(function(x){return x.id===id;})[0]||{};var fx=tm.fixa;log("Folga fixa do time",(tm.nome||id)+": "+((fx&&fx.dias&&fx.dias.length)?("ciclo a partir de "+dBR(fx.ref)+", "+fx.dias.length+" dia(s) de folga em 14"):"sem folga fixa"));}catch(e){}},3000);return r;};});
+})();
+
+/* --- 2) Backups automáticos na nuvem + restauração --- */
+var _BKT={diario:"Automático (diário)",manual:"Manual",antes_restauracao:"Antes da última restauração"};
+async function _bkRender(){var box=document.getElementById("bk_auto");if(!box)return;
+  if(!db||!state.user||!state.user.orgId){box.style.display="none";return;}box.style.display="";
+  var adm=isOwner()||(state.user.role==="admin");var fil=adm?null:(isGerente()?(state.user.filialId||null):null);
+  if(!adm&&!fil){box.style.display="none";return;}
+  box.innerHTML='<div style="border:1px solid #c7d2fe;background:#f5f7ff;border-radius:10px;padding:10px 12px"><div style="font-weight:700;color:#3730a3;margin-bottom:4px">☁️ Cópias automáticas na nuvem</div><div class="tiny" style="color:var(--mut);line-height:1.45">O servidor guarda uma cópia de tudo <b>todo dia de madrugada</b>, por <b>30 dias</b>. Se algo der errado, volte os dados para um dia anterior. '+(adm?'A restauração pode ser da empresa toda ou só de uma filial.':'Você restaura só os dados da sua filial.')+'</div><div id="bk_list" class="tiny" style="margin-top:8px">Carregando…</div>'+(adm?'<button class="btn ghost" style="margin-top:8px;padding:6px 12px;font-size:13px" onclick="bkAgora()">💾 Fazer backup agora</button> <span class="tiny" id="bk_msg"></span>':'')+'</div>';
+  var r=await db.rpc("listar_backups",{p_org:state.user.orgId,p_filial:fil});
+  var L=document.getElementById("bk_list");if(!L)return;
+  if(r.error){L.innerHTML=/listar_backups|function|schema cache/i.test(r.error.message||"")?'<span style="color:#b45309">Para ligar as cópias automáticas, rode no Supabase o arquivo <b>geraescalas_maturidade.sql</b>.</span>':'<span style="color:#b91c1c">'+esc(r.error.message)+'</span>';return;}
+  var rows=r.data||[];if(!rows.length){L.innerHTML='Nenhuma cópia ainda. A primeira sai na próxima madrugada'+(adm?' (ou clique em “Fazer backup agora”)':'')+'.';return;}
+  var filOpts=adm&&(state.filiais||[]).length>1?('<select id="bk_escopo" style="font:inherit;font-size:12.5px;padding:3px 6px;border:1px solid var(--line2);border-radius:6px;margin-bottom:6px"><option value="">Restaurar: empresa toda</option>'+(state.filiais||[]).map(function(f){return '<option value="'+f.id+'">Restaurar só: '+esc(f.nome)+'</option>';}).join("")+'</select>'):'';
+  L.innerHTML=filOpts+'<div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff">'+rows.map(function(b){var p=String(b.dia).split("-");var dBR=p[2]+"/"+p[1]+"/"+p[0];var hr=b.salvo_em?new Date(b.salvo_em):null;return '<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)"><b style="min-width:84px">'+dBR+'</b><span style="flex:1;color:var(--mut)">'+(_BKT[b.tipo]||b.tipo)+(hr?' · '+pad(hr.getHours())+':'+pad(hr.getMinutes()):'')+'</span><button class="btn ghost" style="padding:3px 10px;font-size:12px" onclick="bkRestaurar(\''+b.dia+'\',\''+b.tipo+'\')">↺ Restaurar</button></div>';}).join("")+'</div>';
+}
+async function bkAgora(){var m=document.getElementById("bk_msg");if(m)m.textContent="Salvando…";var r=await db.rpc("backup_agora",{p_org:state.user.orgId});if(r.error){if(m){m.textContent="Falha: "+r.error.message;m.style.color="#b91c1c";}return;}log("Backup manual na nuvem",(r.data||0)+" item(ns)");if(m){m.textContent="Cópia salva ✓";m.style.color="#15803d";}_bkRender();}
+function bkRestaurar(dia,tipo){var adm=isOwner()||(state.user.role==="admin");var fil=adm?((document.getElementById("bk_escopo")||{}).value||null):(state.user.filialId||null);
+  var p=String(dia).split("-");var dBR=p[2]+"/"+p[1]+"/"+p[0];var alvo=fil?("a filial "+((_audFilialNome(fil))||"")):"a empresa toda";
+  confirmModal({tone:"danger",icon:"↺",title:"Restaurar cópia de "+dBR,html:'<p style="margin:2px 0 8px;font-size:13.5px;color:#334155;line-height:1.55">Os dados d'+(fil?'a filial <b>'+esc(_audFilialNome(fil)||"")+'</b>':'a <b>empresa toda</b>')+' (equipe, configurações e escalas) voltarão a ficar como estavam em <b>'+dBR+'</b> ('+esc(_BKT[tipo]||tipo)+').</p><p style="margin:0;font-size:13px;color:#065f46">O estado atual fica guardado como <b>“Antes da última restauração”</b>, então dá para desfazer.</p>',okTone:"danger",okLabel:"Restaurar",requireText:"RESTAURAR",inputPlaceholder:"digite RESTAURAR para confirmar",
+    onOk:async function(){var r=await db.rpc("restaurar_backup",{p_org:state.user.orgId,p_dia:dia,p_tipo:tipo,p_filial:fil});if(r.error){alert("Falha ao restaurar: "+r.error.message);return;}
+      try{["ciops:militares","ciops:carry","ciops:config","ciops:schedule","ciops:relhist","ciops:setores"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+      toast("Cópia restaurada","Recarregando os dados de "+dBR+"…");setTimeout(function(){location.reload();},1200);}});}
+(function(){var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{_bkRender();}catch(e){}};})();
+
+/* --- 3) Aviso automático quando a escala é publicada ou alterada --- */
+(function(){function m(){state._lastInput=Date.now();}document.addEventListener("pointerdown",m,true);document.addEventListener("keydown",m,true);})();
+var _ESC_LBL={S:"serviço",F:"folga",V:"férias",A:"atestado"};
+function _escSnapshot(){var sc=state.schedule;if(!sc||!sc.result)return null;var y=sc.year,mo=sc.month,out={};
+  function add(res,mils){var N=res.N;(mils||[]).forEach(function(m){if(!m||!m.nome)return;var t="";for(var d=1;d<=N;d++){var dt=new Date(y,mo,d);t+=onVacation(m,dt)?"V":(onAtestado(m,dt)?"A":(_servicoNoDia(res,d,m.id)?"S":"F"));}out[m.id]={nome:m.nome,t:t};});}
+  if(sc.turnos&&sc.turnos.length){var all=state._milAll||state.militares||[];sc.turnos.forEach(function(x){var mils=(x.milIds||[]).map(function(id){return all.filter(function(mm){return String(mm.id)===String(id);})[0];}).filter(Boolean);add(x.result,mils);});}
+  else add(sc.result,state.militares);
+  return {ym:y+"-"+pad(mo+1),y:y,mo:mo,p:out};}
+function _escMensagens(snap){var prev=((state.config._pub||{})[snap.ym])||null;var nomeMes=MESES[snap.mo]+"/"+snap.y;var out=[];
+  Object.keys(snap.p).forEach(function(pid){var c=snap.p[pid],ant=prev&&prev[pid];
+    if(!ant){var serv=0,fs=[];for(var i=0;i<c.t.length;i++){if(c.t[i]==="S")serv++;else if(c.t[i]==="F")fs.push(pad(i+1));}
+      out.push({nome:c.nome,titulo:"Escala de "+nomeMes+" publicada",corpo:"Sua escala de "+nomeMes+" está no app: "+serv+" dia(s) de serviço"+(fs.length?". Folgas: "+fs.slice(0,12).join(", ")+(fs.length>12?"…":""):"")+"."});return;}
+    if(ant===c.t)return;var ch=[];for(var d=0;d<c.t.length;d++){if(ant[d]!==c.t[d])ch.push("dia "+pad(d+1)+": "+(_ESC_LBL[ant[d]]||"?")+" → "+(_ESC_LBL[c.t[d]]||"?"));}
+    if(ch.length)out.push({nome:c.nome,titulo:"Sua escala de "+nomeMes+" mudou",corpo:ch.slice(0,6).join("; ")+(ch.length>6?" e mais "+(ch.length-6)+" mudança(s)":"")+"."});});
+  return out;}
+function _escAvisoLigado(){return state.config.avisoAuto!==false;}
+function _escAgendarAviso(){try{if(!db||!state.user||!state.user.orgId||!isAdmin()||!_escAvisoLigado())return;if(!state._lastInput||Date.now()-state._lastInput>8000)return; /* só mudanças feitas pelo usuário */
+  var sc=state.schedule;if(!sc||!sc.result)return;var hoje=new Date();if(sc.year*12+sc.month<hoje.getFullYear()*12+hoje.getMonth())return; /* mês passado: não avisa */
+  try{db.auth.getSession().then(function(s){state._tok=s&&s.data&&s.data.session&&s.data.session.access_token;});}catch(e){}
+  state._avisoPend=true;clearTimeout(state._avisoT);state._avisoT=setTimeout(function(){_escFlushAviso(false);},60000);_escAvisoBadge();}catch(e){}}
+function _escAvisoBadge(){var el=document.getElementById("_avisoPendEl");if(!state._avisoPend){if(el)el.remove();return;}if(!el){el=document.createElement("div");el.id="_avisoPendEl";el.className="noprint";el.style.cssText="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9998;background:#1e1b4b;color:#fff;border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center";document.body.appendChild(el);}
+  el.innerHTML='📣 A equipe será avisada das mudanças em 1 min <button style="background:#4f46e5;color:#fff;border:0;border-radius:999px;padding:3px 10px;font:inherit;cursor:pointer" onclick="_escFlushAviso(false)">Avisar agora</button><button style="background:transparent;color:#c7d2fe;border:0;font:inherit;cursor:pointer" title="Não avisar estas mudanças" onclick="_escCancelarAviso()">✕</button>';}
+function _escCancelarAviso(){clearTimeout(state._avisoT);state._avisoPend=false;var s=_escSnapshot();if(s){state.config._pub=state.config._pub||{};var mp={};Object.keys(s.p).forEach(function(k){mp[k]=s.p[k].t;});state.config._pub[s.ym]=mp;saveConfig();}_escAvisoBadge();}
+function _escFlushAviso(saindo){if(!state._avisoPend)return;clearTimeout(state._avisoT);state._avisoPend=false;_escAvisoBadge();
+  var snap=_escSnapshot();if(!snap)return;var msgs=_escMensagens(snap);
+  var tok=state._tok;msgs.forEach(function(mm){try{if(saindo&&tok){fetch(SB_URL+"/rest/v1/rpc/notificar_pessoa",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tok},body:JSON.stringify({p_pessoa_nome:mm.nome,p_titulo:mm.titulo,p_corpo:mm.corpo})});}else{db.rpc("notificar_pessoa",{p_pessoa_nome:mm.nome,p_titulo:mm.titulo,p_corpo:mm.corpo}).then(function(){},function(){});}}catch(e){}});
+  state.config._pub=state.config._pub||{};var mp={};Object.keys(snap.p).forEach(function(k){mp[k]=snap.p[k].t;});state.config._pub[snap.ym]=mp;
+  var ks=Object.keys(state.config._pub).sort();while(ks.length>4){delete state.config._pub[ks.shift()];}
+  try{saveConfig();}catch(e){}
+  if(msgs.length){try{log("Aviso automático de escala",MESES[snap.mo]+"/"+snap.y+" · "+msgs.length+" pessoa(s)");}catch(e){}if(!saindo)toast("Equipe avisada",msgs.length+" pessoa(s) receberam aviso das mudanças na escala.");}}
+window.addEventListener("pagehide",function(){try{_escFlushAviso(true);}catch(e){}});
+(function(){var _ss=saveSchedule;saveSchedule=function(){var r=_ss.apply(this,arguments);_escAgendarAviso();return r;};})();
+function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Aviso automático de escala",on?"ligado":"desligado");}catch(e){}}
+(function(){var _rn=renderNotif;renderNotif=function(){var r=_rn.apply(this,arguments);Promise.resolve(r).then(function(){try{if(isAdmin()){var b=document.getElementById("notifbody")||document.querySelector("#notifmodal .mbox, #notifmodal");var bt=document.querySelector('[onclick="avisarEquipe()"]');if(bt&&!document.getElementById("aviso_auto_chk")){var d=document.createElement("div");d.className="tiny";d.style.cssText="margin:-4px 0 10px";d.innerHTML='<label style="cursor:pointer"><input type="checkbox" id="aviso_auto_chk" '+(_escAvisoLigado()?'checked':'')+' onchange="setAvisoAuto(this.checked)"> 📣 Avisar a equipe <b>automaticamente</b> quando a escala for publicada ou alterada (só quem teve dias mudados)</label>';bt.parentElement.insertAdjacentElement("afterend",d);}}}catch(e){}});return r;};})();
+</script>
+
 </body>
 </html>
