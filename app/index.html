@@ -654,14 +654,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.104</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.105</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.104 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.105 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -3670,10 +3670,24 @@ function renderSchedule(){
   document.getElementById("escala").innerHTML=_tgl+h;
 }
 function setFolgaView(v){state._folgaView=v;if(state.schedule&&state.schedule.multiTurno){renderFolgaMulti();}else{renderFolga();}}
-function _gradeFolgaTabela(fs){
+function _gradeFolgaGrupos(){
+  /* Rodízio por time: separa a grade em um bloco por time (como os turnos) */
+  var res=state.schedule&&state.schedule.result;if(!res||res.tipo!=="folga")return null;
+  var fc=(res.cfg)||state.config.folgaCfg||{};if(!(fc.porTurma||(state.config.folgaCfg||{}).porTurma))return null;
+  var ts=state.config.turmas||[];if(!ts.length)return null;
+  var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
+  if(!mils.some(function(m){return !m.folguista&&m.turmaId&&ids[m.turmaId];}))return null;
+  var gs=[];
+  ts.forEach(function(t){var l=mils.filter(function(m){return !m.folguista&&m.turmaId===t.id;});if(l.length)gs.push({nome:t.nome,lista:l,t:t});});
+  var sem=mils.filter(function(m){return !m.folguista&&!(m.turmaId&&ids[m.turmaId]);});if(sem.length)gs.push({nome:"Sem time",lista:sem});
+  var fol=mils.filter(function(m){return m.folguista;});if(fol.length)gs.push({nome:"Folguistas",lista:fol});
+  return gs.length>1?gs:null;
+}
+function _gradeFolgaTabela(fs,lista){
+  if(lista===undefined){var _gs=_gradeFolgaGrupos();if(_gs){return _gs.map(function(g){var _rt="";try{var _fx=g.t&&g.t.fixa;if(_fx&&_fx.ref&&_fx.dias&&_fx.dias.length){var _r0=parseYmd(_fx.ref);var _sa=_fx.dias.filter(function(o){return o<7;}).map(function(o){return _DSEM[addDays(_r0,o).getDay()];}).join(" + "),_sb=_fx.dias.filter(function(o){return o>=7;}).map(function(o){return _DSEM[addDays(_r0,o).getDay()];}).join(" + ");_rt=(_sa&&_sb&&_sa!==_sb)?(_sa+" / "+_sb+" (alternando)"):(_sa||_sb);}}catch(e){_rt="";}return '<section class="time-sec" style="margin:0 0 18px;break-inside:avoid"><div class="turno-hd" style="font-weight:800;font-size:15px;color:var(--cbm,#4f46e5);border-left:4px solid var(--cbm,#4f46e5);padding-left:8px;margin:10px 0 6px">'+(g.nome==="Folguistas"?'🔁 ':'👥 ')+esc(g.nome)+' <span style="font-weight:600;color:var(--mut);font-size:13px">· '+g.lista.length+' pessoa'+(g.lista.length===1?'':'s')+(_rt?' · folga fixa: '+esc(_rt):'')+'</span></div>'+_gradeFolgaTabela(fs,g.lista)+'</section>';}).join("");}}
   if(!state.schedule||!state.schedule.result)return "";
   var res=state.schedule.result,year=state.schedule.year,month=state.schedule.month;
-  var AB=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];var mils=(state.militares||[]).slice().sort(function(a,b){return (a.folguista?1:0)-(b.folguista?1:0);});
+  var AB=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];var mils=(lista||state.militares||[]).slice().sort(function(a,b){return (a.folguista?1:0)-(b.folguista?1:0);});
   var _fs=fs||12,_em=Math.round(_fs*1.05),_sm=Math.max(8,Math.round(_fs*0.62));
   var gh='<div class="tblwrap"><table class="esc gradef" style="font-size:'+_fs+'px"><thead><tr><th style="text-align:left;position:sticky;left:0;background:#312e81">Pessoa</th>';
   for(var gd=1;gd<=res.N;gd++){var _dth=new Date(year,month,gd);var _wd=_dth.getDay();var _ferh=isFeriado(_dth);var _pfh=_ferh?"":pontoFacultativo(_dth);var _hbg=_ferh?';background:#b45309':(_pfh?';background:#a16207;box-shadow:inset 0 -3px 0 #fde68a':((_wd===0||_wd===6)?';background:#4338ca':''));gh+='<th title="'+(_ferh?esc(feriadoNome(_dth)):(_pfh?esc('Ponto facultativo: '+_pfh):''))+'" style="padding:4px 5px'+_hbg+'">'+(_ferh?'\u2605':(_pfh?'\u25C7':''))+pad(gd)+'<br><span style="font-weight:400;font-size:'+_sm+'px">'+AB[_wd][0]+'</span></th>';}
