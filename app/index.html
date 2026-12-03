@@ -653,14 +653,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.114</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.115</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.114 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.115 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -1562,9 +1562,7 @@ function renderTurmas(){
     if(!ts.length){asg.innerHTML="";}
     else{
       var opts=function(sel){return '<option value="">— sem time —</option>'+ts.map(function(t){return '<option value="'+t.id+'"'+(t.id===sel?' selected':'')+'>'+esc(t.nome)+'</option>';}).join("");};
-      asg.innerHTML='<div class="tiny" style="font-weight:700;margin-bottom:4px">Atribuir pessoas aos times</div>'+(state.militares||[]).map(function(m){
-        return '<div class="oprow" style="justify-content:space-between">'+esc((m.posto?m.posto+" ":"")+m.nome)+' <select onchange="setMilitarTurma('+m.id+',this.value)" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">'+opts(m.turmaId||"")+'</select></div>';
-      }).join("")||'<span class="tiny">cadastre pessoas na equipe</span>';
+      asg.innerHTML=(state.militares||[]).length?_tAssignHTML(ts):'<span class="tiny">cadastre pessoas na equipe</span>';
     }
   }
 }
@@ -6654,7 +6652,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.114) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.115) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6753,7 +6751,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.114): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.115): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6855,7 +6853,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.114) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.115) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6882,6 +6880,34 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
     else if(t==="turno")txt="Turno do dia "+hh(D.tn.dia[0])+"–"+hh(D.tn.dia[1])+", da noite "+hh(D.tn.noite[0])+"–"+hh(D.tn.noite[1])+".";
     var el=document.getElementById("cfg_resumo");if(txt&&el&&el.innerHTML.indexOf("Horários:")<0&&el.innerHTML.indexOf("Plantão começa")<0&&el.innerHTML.indexOf("Turno do dia")<0){var i=el.innerHTML.indexOf(" Começa ");el.innerHTML=i>0?(el.innerHTML.slice(0,i)+" "+txt+el.innerHTML.slice(i)):(el.innerHTML+" "+txt);}}catch(e){}return r;};
   try{_horTipoRender();}catch(e){}})();
+</script>
+<script>
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.115) */
+var _tAs={sel:{},q:""};
+function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
+function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
+  var cols=ts.map(function(t){return {id:t.id,nome:t.nome};}).concat([{id:"",nome:"Sem time"}]);
+  var q=(_tAs.q||"").toLowerCase().trim();var nSel=Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}).length;
+  var h='<div class="tiny" style="font-weight:700;margin-bottom:6px">Atribuir pessoas aos times</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><input id="tas_q" placeholder="🔎 Buscar pessoa…" value="'+esc(_tAs.q)+'" oninput="_tAs.q=this.value;_tAsPinta()" style="flex:1 1 180px;min-width:0;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:7px">'
+   +'<span class="tiny" style="color:var(--mut)">Clique nas pessoas para selecionar'+(window.matchMedia&&matchMedia("(pointer:fine)").matches?' ou arraste para outro time':'')+'.</span></div>'
+   +'<div id="tas_bar" style="display:'+(nSel?'flex':'none')+';gap:8px;flex-wrap:wrap;align-items:center;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:7px 10px;margin-bottom:8px;position:sticky;top:0;z-index:2"><b id="tas_n" style="color:#3730a3">'+nSel+' selecionada(s)</b><span class="tiny">mover para</span><select id="tas_dest" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">'+cols.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>';}).join("")+'</select><button class="btn primary" style="padding:5px 12px;font-size:13px" onclick="_tAsMover()">Mover</button><button class="btn ghost" style="padding:5px 10px;font-size:13px" onclick="_tAs.sel={};renderTurmas()">Limpar seleção</button></div>'
+   +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">';
+  cols.forEach(function(c){var lista=mils.filter(function(m){var tid=(m.turmaId&&ids[m.turmaId])?m.turmaId:"";return tid===c.id;});
+    var todosSel=lista.length&&lista.every(function(m){return _tAs.sel[String(m.id)];});
+    h+='<div class="tas-col" data-tid="'+esc(c.id)+'" ondragover="event.preventDefault();this.style.background=\'#eef2ff\'" ondragleave="this.style.background=\'\'" ondrop="_tAsDrop(event,this)" style="border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0;'+(c.id?'':'border-style:dashed;')+'">'
+      +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><b title="'+esc(c.nome)+'" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:'+(c.id?'var(--cbm,#4f46e5)':'var(--mut)')+'">'+(c.id?'👥 ':'')+esc(c.nome)+'</b><span class="tiny" style="flex:none;background:#f1f5f9;border-radius:99px;padding:0 7px">'+lista.length+'</span>'+(lista.length?'<button class="tiny" style="margin-left:auto;white-space:nowrap;flex:none;background:none;border:0;color:var(--cbm,#4f46e5);cursor:pointer;font-weight:600;font-size:11.5px" onclick="_tAsTodos(\''+esc(c.id)+'\','+(todosSel?'false':'true')+')">'+(todosSel?'desmarcar':'marcar todos')+'</button>':'')+'</div>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:5px;max-height:240px;overflow:auto;align-content:flex-start">'
+      +(lista.map(function(m){var sid=String(m.id);var on=!!_tAs.sel[sid];var vis=!q||_tAsNome(m).toLowerCase().indexOf(q)>=0;
+        return '<span class="tas-chip" data-nome="'+esc(_tAsNome(m).toLowerCase())+'" draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+esc(sid)+'\')" onclick="_tAsToggle(\''+esc(sid)+'\')" style="display:'+(vis?'inline-flex':'none')+';align-items:center;gap:4px;cursor:pointer;user-select:none;font-size:12.5px;padding:3px 9px;border-radius:99px;border:1px solid '+(on?'#4f46e5':'var(--line2)')+';background:'+(on?'#4f46e5':'#fff')+';color:'+(on?'#fff':'inherit')+'">'+(on?'✓ ':'')+esc(_tAsNome(m))+'</span>';}).join("")||'<span class="tiny" style="color:var(--mut)">ninguém</span>')
+      +'</div></div>';});
+  return h+'</div>';}
+function _tAsPinta(){var q=(_tAs.q||"").toLowerCase().trim();[].forEach.call(document.querySelectorAll("#turma_assign .tas-chip"),function(el){el.style.display=(!q||el.getAttribute("data-nome").indexOf(q)>=0)?"inline-flex":"none";});}
+function _tAsToggle(id){if(!isAdmin())return;_tAs.sel[id]=!_tAs.sel[id];var y=window.scrollY;renderTurmas();window.scrollTo(0,y);var e=document.getElementById("tas_q");if(e&&_tAs.q){_tAsPinta();}}
+function _tAsTodos(tid,on){var ts=state.config.turmas||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});var q=(_tAs.q||"").toLowerCase().trim();(state.militares||[]).forEach(function(m){var t=(m.turmaId&&ids[m.turmaId])?m.turmaId:"";if(t===tid&&(!q||_tAsNome(m).toLowerCase().indexOf(q)>=0))_tAs.sel[String(m.id)]=on;});var y=window.scrollY;renderTurmas();window.scrollTo(0,y);}
+function _tAsAplicar(lista,tid){if(!isAdmin()||!lista.length)return;var n=0;(state.militares||[]).forEach(function(m){if(lista.indexOf(String(m.id))>=0){m.turmaId=tid||null;n++;}});saveMil();var tn=((state.config.turmas||[]).filter(function(t){return t.id===tid;})[0]||{}).nome||"sem time";try{log("Pessoas movidas de time",n+" pessoa(s) → "+tn);}catch(e){}var y=window.scrollY;renderTurmas();window.scrollTo(0,y);}
+function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];});var tid=(document.getElementById("tas_dest")||{}).value||"";_tAs.sel={};_tAsAplicar(lista,tid);}
+function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 </body>
 </html>
