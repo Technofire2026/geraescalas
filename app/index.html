@@ -608,12 +608,13 @@
       <div id="cfg_operadores"></div>
       <div class="row" id="opaddrow" style="margin-top:8px">
         <label class="fld"><span>Nome</span><input id="op_nome"></label>
-        <label class="fld"><span>Posto</span><input id="op_posto" style="width:110px"></label>
+        <label class="fld"><span>Cargo</span><input id="op_posto" style="width:120px" placeholder="opcional"></label>
         <label class="fld"><span>E-mail</span><input id="op_login" type="email" placeholder="email@exemplo.com"></label>
-        <label class="fld"><span>Senha</span><div class="pwwrap"><input id="op_senha" type="password"><button type="button" class="eye" onclick="togglePw('op_senha',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label><label class="fld"><span>Acesso</span><select id="op_role" onchange="_opRoleChange()" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"><option value="view">Visualização</option><option value="admin">Administrador</option><option value="membro">Funcionário</option><option value="gerente">Gerente de filial</option></select></label><label class="fld" id="op_filial_wrap" style="display:none"><span>Filial (gerente)</span><select id="op_filial_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label><label class="fld"><span>Pessoa na escala (funcionário)</span><input id="op_pessoa" placeholder="nome exato na escala"></label><label class="fld"><span>Setor (funcionário)</span><select id="op_setor_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label>
+        <label class="fld"><span>Senha inicial</span><div class="pwwrap"><input id="op_senha" type="password" placeholder="mín. 6 · em branco se já tem conta"><button type="button" class="eye" onclick="togglePw('op_senha',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label><label class="fld"><span>Acesso</span><select id="op_role" onchange="_opRoleChange()" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"><option value="view">Visualização</option><option value="admin">Administrador</option><option value="gerente">Gerente de filial</option><option value="membro">Funcionário</option></select></label><label class="fld" id="op_filial_wrap" style="display:none"><span>Filial (gerente)</span><select id="op_filial_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label><label class="fld" id="op_pessoa_wrap" style="display:none"><span>Pessoa na escala</span><input id="op_pessoa" placeholder="nome exato na escala"></label><label class="fld" id="op_setor_wrap" style="display:none"><span>Setor</span><select id="op_setor_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label>
         <button class="btn dark" onclick="criarOperador()">Adicionar operador</button>
       </div>
-      <span class="tiny" id="cfg_opmsg"></span>
+      <div class="tiny" id="op_rolehelp" style="color:var(--mut);margin:2px 0 4px;line-height:1.45"></div>
+      <span class="tiny" id="cfg_opmsg" style="display:block;line-height:1.5"></span>
       <div id="takeoverbox" style="display:none;margin-top:10px;padding:10px;border:1px solid #fed7aa;background:#fff7ed;border-radius:8px">
         <div class="tiny" style="margin-bottom:6px">É o dono desta corporação mas aparece como Administrador? Se o Proprietário definiu uma <b>senha-mestra de recuperação</b>, você pode assumir a propriedade. Caso contrário, restaure um <b>Backup</b> ou peça ao Proprietário atual.</div>
         <button class="btn dark" onclick="assumirPropriedade()">👑 Assumir a propriedade</button>
@@ -656,14 +657,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.109</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.110</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.109 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.110 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -1273,23 +1274,44 @@ async function criarOperador(){
   var nome=(val("op_nome")||"").trim(),posto=(val("op_posto")||"").trim(),email=(val("op_login")||"").trim().toLowerCase(),senha=val("op_senha")||"";
   var role=(document.getElementById("op_role")||{}).value||"view";
   var m=document.getElementById("cfg_opmsg");
-  function say(t,c){if(m){m.textContent=t;m.style.color=c||"var(--mut)";}}
-  if(!nome||!email||!senha){say("Preencha nome, e-mail e senha.","#b91c1c");return;}
-  if(senha.length<6){say("Senha m\u00ednima de 6 caracteres.","#b91c1c");return;}
+  function say(t,c){if(m){m.innerHTML=t;m.style.color=c||"var(--mut)";}}
+  var RN={view:"Visualização",admin:"Administrador",membro:"Funcionário",gerente:"Gerente de filial"};
+  /* valida TUDO antes de criar a conta */
+  if(!nome){say("Preencha o <b>nome</b>.","#b91c1c");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("Confira o <b>e-mail</b>.","#b91c1c");return;}
+  var filial=null,pessoa=null,setor=null;
+  if(role==="gerente"){filial=(val("op_filial_sel")||"")||null;if(!filial){say("Escolha a <b>filial</b> do gerente.","#b91c1c");return;}}
+  if(role==="membro"){pessoa=(val("op_pessoa")||"").trim()||null;setor=(val("op_setor_sel")||"").trim()||null;if(!pessoa){say("Informe a <b>pessoa na escala</b> (o nome exatamente como aparece na escala).","#b91c1c");return;}}
+  try{var _ja=await db.from("members").select("user_id").eq("org_id",state.user.orgId).eq("email",email).limit(1);if(_ja.data&&_ja.data.length){say("Este e-mail já é operador desta empresa. Para mudar o acesso, use a lista acima.","#b45309");return;}}catch(e){}
+  function limpar(){["op_nome","op_posto","op_login","op_senha","op_pessoa"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});}
+  async function vincular(){
+    var rv=await db.rpc("vincular_operador",{p_org:state.user.orgId,p_email:email,p_nome:nome,p_posto:posto,p_role:role,p_filial:filial,p_pessoa:pessoa,p_setor:setor});
+    if(rv.error){var msg=rv.error.message||"";if(/vincular_operador|function|PGRST202|schema cache/i.test(msg+" "+(rv.error.code||"")))say("Este e-mail já tem conta no Gera Escalas. Para vinculá-lo, rode no Supabase o arquivo <b>geraescalas_vincular_operador.sql</b> e tente de novo.","#b91c1c");else say("Falha ao vincular: "+esc(msg),"#b91c1c");return false;}
+    if(rv.data==="ja_membro"){say("Este e-mail já é operador desta empresa.","#b45309");return false;}
+    if(rv.data==="nao_encontrado"){say("Não encontrei a conta deste e-mail. Confira se está escrito certo.","#b91c1c");return false;}
+    log("Vínculo de operador",email+" ("+role+")");limpar();
+    say("✅ <b>"+esc(nome)+"</b> já tinha conta no Gera Escalas e foi <b>vinculado</b> à sua empresa como <b>"+RN[role]+"</b>. Ele entra com o e-mail e a <b>senha que já usa</b> (a senha digitada aqui não foi aplicada). Se não lembrar, use “Esqueci minha senha” na tela de entrada.","#15803d");
+    renderOperadoresCloud();return true;
+  }
+  /* senha: obrigatória só para conta nova */
+  if(senha&&senha.length<6){say("A senha precisa de ao menos <b>6 caracteres</b>.","#b91c1c");return;}
+  if(!senha){say("Verificando o e-mail...");var vv=await vincular();if(vv===false&&m&&/Não encontrei/.test(m.textContent))say("Este e-mail ainda não tem conta. Defina uma <b>senha inicial</b> (mínimo 6) para criar.","#b91c1c");return;}
   say("Criando operador...");
-  var tmp;try{tmp=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:"sb-temp-op"}});}catch(e){say("Erro: "+e.message,"#b91c1c");return;}
+  var tmp;try{tmp=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:"sb-temp-op"}});}catch(e){say("Erro: "+esc(e.message),"#b91c1c");return;}
   var r=await tmp.auth.signUp({email:email,password:senha,options:{data:{nome:nome}}});
-  if(r.error){say("Falha: "+r.error.message,"#b91c1c");return;}
+  var jaExiste=(r.error&&/already|registered|exists/i.test(r.error.message||""))||(!r.error&&r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0);
+  if(jaExiste){await vincular();return;}
+  if(r.error){say("Falha: "+esc(r.error.message),"#b91c1c");return;}
   var newId=r.data.user&&r.data.user.id;
-  if(!newId){say("N\u00e3o foi poss\u00edvel criar (o 'Confirm email' pode estar ligado no Supabase).","#b91c1c");return;}
+  if(!newId){say("Não foi possível criar (o 'Confirm email' pode estar ligado no Supabase).","#b91c1c");return;}
   var _ins={org_id:state.user.orgId,user_id:newId,nome:nome,posto:posto,role:role,email:email};
-  if(role==="gerente"){_ins.filial_id=(val("op_filial_sel")||"")||null;if(!_ins.filial_id){say("Escolha a filial do gerente.","#b91c1c");return;}}
-  if(role==="membro"){_ins.pessoa_nome=(val("op_pessoa")||"").trim()||null;_ins.setor=(val("op_setor_sel")||"").trim()||null;}
+  if(role==="gerente")_ins.filial_id=filial;
+  if(role==="membro"){_ins.pessoa_nome=pessoa;_ins.setor=setor;}
   var r2=await db.from("members").insert(_ins);
-  if(r2.error){say("Usu\u00e1rio criado, mas falhou vincular \u00e0 organiza\u00e7\u00e3o: "+r2.error.message,"#b91c1c");return;}
-  log("Cadastro de operador",email+" ("+role+")");
-  ["op_nome","op_posto","op_login","op_senha","op_pessoa"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
-  say((role==="membro"?"Funcion\u00e1rio":"Operador")+" criado! Entregue o e-mail e a senha a ele (pode trocar depois).","#15803d");
+  if(r2.error){say("Conta criada, mas falhou vincular à empresa: "+esc(r2.error.message)+". Tente <b>Adicionar operador</b> de novo deixando a senha em branco.","#b91c1c");return;}
+  log("Cadastro de operador",email+" ("+role+")");limpar();
+  var _fn=(role==="gerente"&&typeof state.filiais!=="undefined")?((state.filiais||[]).filter(function(f){return f.id===filial;})[0]||{}).nome:"";
+  say("✅ "+RN[role]+" <b>"+esc(nome)+"</b> criado"+(_fn?" na filial <b>"+esc(_fn)+"</b>":"")+". Entregue o e-mail <b>"+esc(email)+"</b> e a senha inicial a ele; ele pode trocar a senha depois.","#15803d");
   renderOperadoresCloud();
 }
 async function setOperRoleCloud(userId,role){
@@ -6008,13 +6030,26 @@ async function cloudEnter(){
     box.innerHTML=`<div style="max-width:380px;margin:0 auto;text-align:left">${AUTH_BRAND}<p class="tiny">Sua conta ainda n\u00e3o tem uma organiza\u00e7\u00e3o. Crie uma para come\u00e7ar:</p><label class="fld"><span>Nome da organiza\u00e7\u00e3o</span><input id="cg_org"></label><label class="fld"><span>CNPJ ou CPF (para cobran\u00e7a)</span><input id="cg_doc" placeholder="somente n\u00fameros" inputmode="numeric"></label><button class="btn primary" style="width:100%;justify-content:center;margin-top:6px" onclick="cloudCreateOrg()">Criar organiza\u00e7\u00e3o</button><button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="logout()">Sair</button><div id="cg_msg" class="tiny" style="margin-top:10px"></div></div>`;
     return;
   }
-  var m=q.data[0];
+  var _lista=q.data,_pk="ge:org:"+u.id,_pref=null;try{_pref=localStorage.getItem(_pk);}catch(e){}
+  var m=_lista.filter(function(x){return x.org_id===_pref;})[0];
+  if(!m&&_lista.length>1){_cloudEscolherOrgUI(_lista,u);return;}
+  m=m||_lista[0];state._nOrgs=_lista.length;
   var _o=m.organizations||{};state.user={login:u.email,uid:u.id,nome:m.nome||u.email,posto:m.posto||"",role:m.role||"view",pessoa:m.pessoa_nome||"",setor:m.setor||"",filialId:m.filial_id||null,orgId:m.org_id,orgNome:_o.nome||"",orgCnpj:_o.cnpj||"",orgStatus:_o.status||"trial",trialEnds:_o.trial_ends_at||null,assinaturaExpira:_o.assinatura_expira_em||null,planoTier:_o.plano_tier||""};
   try{if(!m.email){await db.from("members").update({email:u.email}).eq("org_id",m.org_id).eq("user_id",u.id);}}catch(e){}
   await cloudPullAll();
   loadConfig();loadLog();load();if(typeof restoreSchedule==="function")restoreSchedule();
   showApp();
 }
+function _cloudEscolherOrgUI(lista,u){
+  document.getElementById("authgate").style.display="flex";var _ap=document.getElementById("app");if(_ap)_ap.style.display="none";
+  var RN={owner:"Proprietário",admin:"Administrador",gerente:"Gerente de filial",view:"Visualização",membro:"Funcionário"};
+  var box=document.getElementById("authbox");
+  box.innerHTML='<div style="max-width:400px;margin:0 auto;text-align:left">'+AUTH_BRAND+'<h2 style="margin:6px 0">Escolha a empresa</h2><p class="tiny" style="color:var(--mut)">Sua conta (<b>'+esc(u.email||"")+'</b>) tem acesso a mais de uma empresa. Em qual quer entrar?</p>'
+   +lista.map(function(x){var o=x.organizations||{};return '<button class="btn ghost" style="width:100%;justify-content:space-between;margin-top:8px;padding:12px 14px;text-align:left" onclick="cloudEscolherOrg(\''+x.org_id+'\')"><span><b>'+esc(o.nome||"Empresa")+'</b></span><span class="tiny" style="color:var(--mut)">'+(RN[x.role]||x.role)+'</span></button>';}).join("")
+   +'<button class="btn ghost" style="width:100%;justify-content:center;margin-top:14px" onclick="logout()">Sair</button></div>';
+}
+async function cloudEscolherOrg(orgId){try{var u=(await db.auth.getSession()).data.session.user;localStorage.setItem("ge:org:"+u.id,orgId);}catch(e){}await cloudEnter();}
+async function trocarEmpresa(){try{var u=(await db.auth.getSession()).data.session.user;localStorage.removeItem("ge:org:"+u.id);}catch(e){}location.reload();}
 function renderRecoveryGate(){
   document.getElementById("authgate").style.display="flex";
   var _ap=document.getElementById("app");if(_ap)_ap.style.display="none";
@@ -6526,6 +6561,8 @@ async function setOperFilial(userId,fid){
 function _opRoleChange(){
   var r=(document.getElementById("op_role")||{}).value;
   var w=document.getElementById("op_filial_wrap"); if(w)w.style.display=(r==="gerente")?"":"none";
+  ["op_pessoa_wrap","op_setor_wrap"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=(r==="membro")?"":"none";});
+  var h=document.getElementById("op_rolehelp");if(h)h.innerHTML={view:"<b>Visualização</b>: só consulta as escalas, sem alterar nada.",admin:"<b>Administrador</b>: monta e altera escalas de <b>todas as filiais</b>; não mexe em assinatura nem em operadores.",gerente:"<b>Gerente de filial</b>: monta e altera escalas <b>só da filial escolhida</b>; não vê as outras filiais.",membro:"<b>Funcionário</b>: vê a própria escala e pede permutas. Informe o nome exatamente como aparece na escala."}[r]||"";
   var sl=document.getElementById("op_filial_sel"); if(sl&&!sl.options.length)sl.innerHTML=_filialOpts(filialAtiva());
 }
 (function(){ if(typeof applyPerms!=="function")return; var _ap=applyPerms;
@@ -6621,7 +6658,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.109) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.110) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6710,5 +6747,7 @@ function abrirConformidade(){openRelatorios();var p=document.getElementById("rel
 </script>
 
 <script>(function(){var _sm=_seloMarkup;_seloMarkup=function(res){var h=_sm.apply(this,arguments);try{if(isAdmin())h+='<div class="noprint" style="margin:6px 0 0"><button type="button" class="btn ghost" style="padding:5px 11px;font-size:12.5px;color:#047857;border-color:#a7f3d0;background:#ecfdf5;font-weight:700" onclick="abrirConformidade()">✅ Ver conformidade por pessoa</button></div>';}catch(e){}return h;};})();</script>
+<script>(function(){var _ru=renderUserbar;renderUserbar=function(){_ru.apply(this,arguments);try{if((state._nOrgs||0)>1){var ub=document.getElementById("userbar");if(ub&&!document.getElementById("ub_troca")){var a=document.createElement("button");a.id="ub_troca";a.type="button";a.textContent="⇄ trocar empresa";a.title="Sua conta tem acesso a mais de uma empresa";a.style.cssText="margin-left:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer";a.onclick=trocarEmpresa;ub.appendChild(a);}}}catch(e){}};
+var _rc=renderOperadoresCloud;renderOperadoresCloud=async function(){var r=await _rc.apply(this,arguments);try{_opRoleChange();}catch(e){}return r;};})();</script>
 </body>
 </html>
