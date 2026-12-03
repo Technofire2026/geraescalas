@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gera Escalas — Monte escalas de serviço em minutos</title>
-<meta name="description" content="App para montar escalas de plantão, turno, giro e plantão médico (hospital) em minutos. Vários médicos por turno, sobreaviso, feriados e faturamento. Continuidade automática, rotação justa, setores. 14 dias grátis.">
-<meta property="og:title" content="Gera Escalas — Monte escalas de serviço em minutos">
-<meta property="og:description" content="Plantões, turnos e giros — justos, automáticos e prontos para imprimir. Já gera a escala 5x2 (nova lei). 14 dias grátis.">
+<title>Gera Escalas — Escalas de trabalho dentro da nova lei</title>
+<meta name="description" content="A partir de 16/12/2026 a jornada cai para 42h e a 6x1 acaba. O Gera Escalas monta a escala do mês em minutos, confere a lei pessoa por pessoa e registra a ciência da equipe. 14 dias grátis.">
+<meta property="og:title" content="Gera Escalas — Escalas de trabalho dentro da nova lei">
+<meta property="og:description" content="Sua escala está pronta para a EC 141/2026? Monte em minutos, confira a lei pessoa por pessoa e tenha tudo registrado. 14 dias grátis.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gera Escalas">
 <meta property="og:locale" content="pt_BR">
@@ -16,22 +16,22 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gera Escalas — monte escalas de serviço em minutos">
+<meta property="og:image:alt" content="Gera Escalas — escalas de trabalho dentro da nova lei">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gera Escalas — Monte escalas de serviço em minutos">
-<meta name="twitter:description" content="Plantões, turnos e giros — justos, automáticos e prontos para imprimir. 14 dias grátis.">
+<meta name="twitter:title" content="Gera Escalas — Escalas de trabalho dentro da nova lei">
+<meta name="twitter:description" content="Monte a escala em minutos, confira a lei pessoa por pessoa e tenha tudo registrado. 14 dias grátis.">
 <meta name="twitter:image" content="https://geraescalas.com.br/og.png?v=2">
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>
   :root{
     --indigo:#4f46e5;--indigo-d:#4338ca;--indigo-900:#1e1b4b;--indigo-800:#312e81;
-    --teal:#0d9488;--teal-l:#14b8a6;--amber:#f59e0b;
+    --teal:#0d9488;--teal-l:#14b8a6;--amber:#f59e0b;--red:#dc2626;
     --ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#ffffff;--soft:#f5f6fb;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:14px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
   .btn:active{transform:translateY(1px)}
   .btn.primary{background:var(--indigo);color:#fff;box-shadow:0 6px 18px rgba(79,70,229,.35)}
@@ -40,8 +40,7 @@
   .btn.white{background:#fff;color:var(--indigo-800)}
   .btn.lg{padding:16px 28px;font-size:17px}
 
-  /* topo fixo */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;gap:12px;padding:12px 0}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--indigo-900)}
   .brand svg{width:34px;height:34px;border-radius:9px}
@@ -50,107 +49,122 @@
   .nav-links{display:none;gap:20px}
   .nav-links a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}
   .nav-links a:hover{color:var(--indigo)}
-  @media(min-width:840px){.nav-links{display:flex}}
+  @media(min-width:900px){.nav-links{display:flex}}
 
   /* herói */
-  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#eef2ff 0%,#f5f6fb 60%,#ecfeff 100%)}
-  .hero-inner{display:grid;grid-template-columns:1fr;gap:34px;padding:56px 0 64px;align-items:center}
-  @media(min-width:860px){.hero-inner{grid-template-columns:1.05fr .95fr;padding:76px 0 84px}}
-  .tagpill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c7d2fe;color:var(--indigo-d);font-weight:700;font-size:13px;border-radius:999px;padding:6px 14px;margin-bottom:18px}
-  h1.big{font-size:clamp(30px,6.2vw,50px);line-height:1.08;letter-spacing:-.02em;color:var(--indigo-900);font-weight:800}
+  .hero{background:linear-gradient(160deg,#eef2ff 0%,#f5f6fb 60%,#ecfeff 100%)}
+  .hero-inner{display:grid;grid-template-columns:1fr;gap:34px;padding-top:52px;padding-bottom:60px;align-items:center}
+  @media(min-width:880px){.hero-inner{grid-template-columns:1.1fr .9fr;padding-top:72px;padding-bottom:80px}}
+  .tagpill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #fecaca;color:#b91c1c;font-weight:700;font-size:13px;border-radius:999px;padding:6px 14px;margin-bottom:18px}
+  h1.big{font-size:clamp(30px,5.8vw,48px);line-height:1.1;letter-spacing:-.02em;color:var(--indigo-900);font-weight:800}
   h1.big .hl{color:var(--indigo)}@supports((-webkit-background-clip:text) or (background-clip:text)){h1.big .hl{background:linear-gradient(90deg,var(--indigo),var(--teal-l));-webkit-background-clip:text;background-clip:text;color:transparent}}
-  .sub{font-size:clamp(16px,2.4vw,20px);color:#475569;margin:18px 0 26px;max-width:560px}
+  .sub{font-size:clamp(16px,2.3vw,19px);color:#475569;margin:18px 0 26px;max-width:580px}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap}
   .mini{font-size:13px;color:var(--mut);margin-top:14px}
-  .mini b{color:var(--teal)}
+  .countdown{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(30,27,75,.12)}
+  .countdown .lbl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  .countdown .num{font-size:64px;font-weight:800;color:var(--indigo-900);line-height:1;margin:8px 0 4px}
+  .countdown .num small{font-size:20px;color:var(--mut);font-weight:700}
+  .countdown .tl{margin-top:18px;display:grid;gap:10px}
+  .countdown .tl div{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#334155}
+  .countdown .tl b.d{min-width:92px;color:var(--indigo)}
 
-  /* mockup celular */
-  .phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/19;background:#0f172a;border-radius:36px;padding:12px;box-shadow:0 30px 60px rgba(30,27,75,.35);position:relative}
-  .phone .screen{background:#f1f5f9;border-radius:26px;height:100%;overflow:hidden;display:flex;flex-direction:column}
-  .ph-top{background:linear-gradient(180deg,#312e81,#1e1b4b);color:#fff;padding:14px 14px 12px;display:flex;align-items:center;gap:8px}
-  .ph-top svg{width:26px;height:26px;border-radius:7px}
-  .ph-top b{font-size:14px}
-  .ph-top small{display:block;font-size:9px;color:#c7d2fe}
-  .ph-body{padding:10px;overflow:hidden;flex:1}
-  .ph-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-  .ph-card.we{background:#fffbeb;border-color:#fde68a}
-  .ph-d{font-size:17px;font-weight:800;color:var(--indigo-900)}
-  .ph-w{font-size:9px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-  .ph-h{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}
-  .ph-g{display:flex;justify-content:space-between;font-size:11px;padding:2px 0}
-  .ph-g .l{color:var(--mut);font-weight:700;font-size:9px}
-  .ph-g .v{font-weight:600}
+  section{padding:68px 0}
+  .alt{background:var(--soft)}
+  .spin{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+  .spin i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--indigo);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
+  .center{text-align:center}
+  h2{font-size:clamp(24px,4.2vw,36px);color:var(--indigo-900);letter-spacing:-.01em;line-height:1.15;font-weight:800}
+  .lead{color:var(--mut);max-width:660px;margin:14px auto 0;font-size:17px}
 
-  /* seções */
-  section{padding:64px 0}
-  .eyebrow{color:var(--indigo);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-bottom:8px}
-  h2{font-size:clamp(24px,4.2vw,36px);text-align:center;color:var(--indigo-900);letter-spacing:-.01em;line-height:1.15;font-weight:800}
-  .lead{text-align:center;color:var(--mut);max-width:640px;margin:14px auto 0;font-size:17px}
+  /* situação: perguntas clicáveis */
+  .qgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:34px}
+  @media(min-width:760px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+  .q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .q h3{font-size:16.5px;color:var(--ink);margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{border:1.5px solid #c7d2fe;background:#fff;color:var(--indigo-d);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .opt.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  .diag{margin:22px auto 0;max-width:760px;background:#fff;border:1.5px dashed #c7d2fe;border-radius:16px;padding:16px 20px;color:#334155;font-size:15px;display:none}
+  .diag.show{display:block}
 
-  /* dores */
+  /* problema */
   .pains{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px}
   @media(min-width:720px){.pains{grid-template-columns:repeat(3,1fr)}}
-  .pain{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .pain{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
   .pain .ic{font-size:26px}
-  .pain h3{font-size:17px;margin:10px 0 6px;color:var(--ink)}
+  .pain h3{font-size:16.5px;margin:10px 0 6px;color:var(--ink);line-height:1.3}
   .pain p{color:var(--mut);font-size:14.5px}
 
-  /* passos */
+  /* implicação */
+  .imp{display:grid;grid-template-columns:1fr;gap:22px;margin-top:36px;align-items:start}
+  @media(min-width:880px){.imp{grid-template-columns:1fr 1fr}}
+  .risk{display:grid;gap:12px}
+  .risk div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 16px;font-size:15px;color:#334155}
+  .risk b{color:var(--ink)}
+  .calc{background:var(--indigo-900);color:#fff;border-radius:20px;padding:26px}
+  .calc h3{font-size:19px;margin-bottom:4px}
+  .calc .hint{color:#c7d2fe;font-size:13.5px;margin-bottom:16px}
+  .calc label{display:block;font-size:13.5px;color:#e0e7ff;margin:12px 0 4px;font-weight:600}
+  .calc input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #4338ca;background:#312e81;color:#fff}
+  .calc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .res{margin-top:18px;background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px}
+  .res .big{font-size:34px;font-weight:800;color:#b91c1c;line-height:1.1}
+  .res .det{font-size:13.5px;color:#475569;margin-top:6px}
+
+  /* necessidade de solução */
+  .needs{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px}
+  @media(min-width:720px){.needs{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.needs{grid-template-columns:repeat(3,1fr)}}
+  .need{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .15s,box-shadow .15s}
+  .need:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.08)}
+  .need .e{font-size:15px;font-weight:700;color:var(--indigo);margin-bottom:8px}
+  .need h3{font-size:16.5px;color:var(--ink);margin-bottom:6px;line-height:1.3}
+  .need p{color:var(--mut);font-size:14.5px}
+
   .steps{display:grid;grid-template-columns:1fr;gap:18px;margin-top:40px}
   @media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
   .step{text-align:center;padding:8px}
   .step .n{width:52px;height:52px;border-radius:14px;background:var(--indigo);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(79,70,229,.3)}
   .step h3{font-size:18px;margin-bottom:6px}
-  .step p{color:var(--mut);font-size:14.5px;max-width:280px;margin:0 auto}
+  .step p{color:var(--mut);font-size:14.5px;max-width:290px;margin:0 auto}
 
-  /* features */
-  .feat-sec{background:var(--soft)}
-  .feats{display:grid;grid-template-columns:1fr;gap:16px;margin-top:40px}
-  @media(min-width:640px){.feats{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:960px){.feats{grid-template-columns:repeat(3,1fr)}}
-  .feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .15s,box-shadow .15s}
-  .feat:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.08)}
-  .feat .ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#eef2ff;margin-bottom:12px}
-  .feat h3{font-size:16.5px;margin-bottom:6px}
-  .feat p{color:var(--mut);font-size:14px}
-
-  /* para quem */
-  .who{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+  .who{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
   .chip{background:#fff;border:1px solid #c7d2fe;color:var(--indigo-d);font-weight:700;border-radius:999px;padding:10px 18px;font-size:14.5px}
 
-  /* planos */
   .plans{display:grid;grid-template-columns:1fr;gap:20px;margin-top:44px;max-width:980px;margin-left:auto;margin-right:auto}
-  @media(min-width:840px){.plans{grid-template-columns:repeat(3,1fr)}}
-  .price .old{font-size:16px;color:#94a3b8;text-decoration:line-through;font-weight:600;display:block}
-  .promo{display:inline-block;background:#dcfce7;color:#15803d;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:6px}
-  .econ{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:12px;padding:12px 16px;margin:22px auto 0;max-width:640px;text-align:center;font-size:14.5px}
+  @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
   .plan{border:1.5px solid var(--line);border-radius:20px;padding:30px 26px;background:#fff;position:relative}
   .plan.pro{border-color:var(--indigo);box-shadow:0 16px 40px rgba(79,70,229,.18)}
-  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--indigo);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px}
+  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--indigo);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;white-space:nowrap}
   .plan h3{font-size:20px;color:var(--indigo-900)}
   .price{font-size:40px;font-weight:800;color:var(--ink);margin:8px 0 2px}
   .price small{font-size:15px;color:var(--mut);font-weight:600}
+  .tiny{font-size:13px}
   .plan ul{list-style:none;margin:18px 0;text-align:left}
   .plan li{padding:7px 0 7px 26px;position:relative;color:#334155;font-size:15px}
   .plan li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
   .plan .btn{width:100%;margin-top:8px}
+  .trust{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px}
+  .trust span{color:#475569;font-size:14.5px;font-weight:600}
 
-  /* confiança */
-  .trust{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
-  .trust .t{display:flex;align-items:center;gap:8px;color:#475569;font-size:14.5px;font-weight:600}
+  .faq{max-width:780px;margin:34px auto 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:16px}
+  .faq p{color:#475569;margin-top:10px;font-size:15px}
 
-  /* cta final */
   .cta{background:linear-gradient(160deg,var(--indigo-800),var(--indigo-900));color:#fff;text-align:center;border-radius:26px;padding:52px 26px;margin:20px 0}
   .cta h2{color:#fff}
-  .cta p{color:#c7d2fe;margin:12px auto 26px;max-width:520px}
+  .cta p{color:#c7d2fe;margin:12px auto 26px;max-width:560px}
 
   footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
   .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
   .foot a{color:var(--indigo);text-decoration:none}
+  .legal{font-size:12.5px;color:#94a3b8;margin-top:10px}
 
-  /* animação ao rolar */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
   .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -158,16 +172,18 @@
 <header>
   <div class="wrap nav">
     <div class="brand">
-      <svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="28" fill="#4f46e5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#3730a3" stroke-width="10"/><path d="M60 29 a31 31 0 0 1 27 16" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M87 45 a31 31 0 0 1 -13 41" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/><path d="M74 86 a31 31 0 0 1 -41 -9" fill="none" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/><path d="M49 60 l8 8 l15 -18" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="#4f46e5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#3730a3" stroke-width="10"/><path d="M60 29 a31 31 0 0 1 27 16" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M87 45 a31 31 0 0 1 -13 41" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/><path d="M74 86 a31 31 0 0 1 -41 -9" fill="none" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/><path d="M49 60 l8 8 l15 -18" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Gera Escalas
     </div>
     <div class="sp"></div>
     <nav class="nav-links">
-      <a href="#como">Como funciona</a>
-      <a href="#recursos">Recursos</a>
+      <a href="#hoje">Sua escala hoje</a>
+      <a href="#custo">Quanto custa</a>
+      <a href="#solucao">Como resolvemos</a>
       <a href="#planos">Planos</a>
+      <a href="/manual.html">Manual</a>
     </nav>
-    <a class="btn primary" href="/app">Começar grátis</a>
+    <a class="btn primary" href="/app">Testar grátis</a>
   </div>
 </header>
 
@@ -175,182 +191,256 @@
 <div class="hero">
   <div class="wrap hero-inner">
     <div>
-      <span class="tagpill">🔥 14 dias grátis · sem cartão</span><span class="tagpill" style="margin-left:8px;background:#ecfdf5;color:#047857;border-color:#a7f3d0">✅ Já gera a escala 5x2 (nova lei)</span>
-      <h1 class="big">Monte escalas de serviço <span class="hl">em minutos</span>, não em horas.</h1>
-      <p class="sub">Plantões, turnos e giros organizados, com distribuição justa, continuidade automática entre os meses e impressão pronta para o serviço.</p>
+      <span class="tagpill">⚠️ A 6x1 acaba em 16/12/2026 (EC 141/2026)</span>
+      <h1 class="big">Sua escala de trabalho está pronta para a <span class="hl">nova lei</span>?</h1>
+      <p class="sub">A jornada cai para 42h por semana e as folgas mudam. O Gera Escalas monta a escala do mês em minutos, confere a lei pessoa por pessoa e guarda a ciência assinada da equipe.</p>
       <div class="cta-row">
-        <a class="btn primary lg" href="/app">Começar grátis →</a>
-        <a class="btn ghost lg" href="#planos">Ver planos</a>
+        <a class="btn primary lg" href="/app">Testar grátis por 14 dias →</a>
+        <a class="btn ghost lg" href="#hoje">Fazer o diagnóstico</a>
       </div>
-      <p class="mini">✓ Funciona no celular e no computador &nbsp;·&nbsp; ✓ Dados na nuvem &nbsp;·&nbsp; <b>Pix ou cartão</b> &nbsp;·&nbsp; ✓ Pronto para a <b>EC 141/2026</b> — escala <b>5×2</b> a partir de <b>16/12/2026</b></p>
+      <p class="mini">Sem cartão · Funciona no celular e no computador · Dados no Brasil</p>
+      <p class="mini" style="margin-top:8px;color:#b91c1c;font-weight:700">⏳ Teste grátis e valores atuais válidos até 16/12/2026.</p>
     </div>
-    <!-- mockup -->
-    <div class="phone">
-      <div class="screen">
-        <div class="ph-top">
-          <svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="28" fill="#4f46e5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#3730a3" stroke-width="10"/><path d="M60 29 a31 31 0 0 1 27 16" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M87 45 a31 31 0 0 1 -13 41" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/><path d="M74 86 a31 31 0 0 1 -41 -9" fill="none" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/><path d="M49 60 l8 8 l15 -18" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>Gera Escalas</b><small>Outubro 2026 · Escala</small></div>
-        </div>
-        <div class="ph-body">
-          <div class="ph-card"><div class="ph-h"><span class="ph-d">02</span><span class="ph-w">Sexta</span></div><div class="ph-g"><span class="l">1º Giro</span><span class="v">Ana Paula</span></div><div class="ph-g"><span class="l">2º Giro</span><span class="v">Bruno L.</span></div></div>
-          <div class="ph-card we"><div class="ph-h"><span class="ph-d">03</span><span class="ph-w">Sábado</span></div><div class="ph-g"><span class="l">1º Giro</span><span class="v">Carla M.</span></div><div class="ph-g"><span class="l">2º Giro</span><span class="v">Ana Paula</span></div></div>
-          <div class="ph-card we"><div class="ph-h"><span class="ph-d">04</span><span class="ph-w">Domingo</span></div><div class="ph-g"><span class="l">1º Giro</span><span class="v">Diego R.</span></div><div class="ph-g"><span class="l">2º Giro</span><span class="v">Carla M.</span></div></div>
-          <div class="ph-card"><div class="ph-h"><span class="ph-d">05</span><span class="ph-w">Segunda</span></div><div class="ph-g"><span class="l">1º Giro</span><span class="v">Eduardo S.</span></div></div>
-        </div>
+    <div class="countdown reveal">
+      <div class="lbl">Faltam para a nova jornada</div>
+      <div class="num" id="dias">—<small> dias</small></div>
+      <div class="tl">
+        <div><b class="d">16/12/2026</b><span>Limite de <b>42h semanais</b>, 5x2 como regra e 2 folgas por semana.</span></div>
+        <div><b class="d">16/12/2027</b><span>Limite cai para <b>40h semanais</b>.</span></div>
+        <div><b class="d">Hoje</b><span>Quem ainda faz a escala na planilha precisa refazer tudo.</span></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- DORES -->
-<section>
+<!-- S: SITUAÇÃO -->
+<section id="hoje">
   <div class="wrap">
-    <div class="eyebrow reveal">Chega de sofrimento</div>
-    <h2 class="reveal">Montar escala na planilha é um perrengue</h2>
-    <div class="pains">
-      <div class="pain reveal"><div class="ic">😵</div><h3>Toma horas</h3><p>Cada mês é do zero, com risco de furar dia e refazer tudo.</p></div>
-      <div class="pain reveal"><div class="ic">⚖️</div><h3>Fica injusto</h3><p>Sempre tem quem pega mais fim de semana — e as reclamações vêm.</p></div>
-      <div class="pain reveal"><div class="ic">🧩</div><h3>Quebra na virada do mês</h3><p>A continuidade entre um mês e outro vira dor de cabeça.</p></div>
+    <div class="center"><div class="spin reveal"><i>S</i> Situação</div>
+    <h2 class="reveal">Como a sua escala é feita hoje?</h2>
+    <p class="lead reveal">Responda com um clique. São 4 perguntas e no fim você vê onde está o risco.</p></div>
+    <div class="qgrid">
+      <div class="q reveal" data-q="ferramenta"><h3>1. Onde a escala é montada?</h3><div class="opts"><button class="opt" data-v="planilha">Planilha</button><button class="opt" data-v="papel">Papel ou quadro</button><button class="opt" data-v="whats">WhatsApp</button><button class="opt" data-v="sistema">Num sistema</button></div></div>
+      <div class="q reveal" data-q="regime"><h3>2. Qual é o regime da equipe?</h3><div class="opts"><button class="opt" data-v="6x1">6x1</button><button class="opt" data-v="5x2">5x2</button><button class="opt" data-v="turnos">Turnos ou plantões</button><button class="opt" data-v="misto">Misto</button></div></div>
+      <div class="q reveal" data-q="tempo"><h3>3. Quanto tempo leva por mês?</h3><div class="opts"><button class="opt" data-v="1">Até 1 hora</button><button class="opt" data-v="4">2 a 5 horas</button><button class="opt" data-v="10">Mais de 5 horas</button></div></div>
+      <div class="q reveal" data-q="confere"><h3>4. Alguém confere a escala pela lei antes de publicar?</h3><div class="opts"><button class="opt" data-v="sim">Sim, sempre</button><button class="opt" data-v="as">Às vezes</button><button class="opt" data-v="nao">Não</button></div></div>
     </div>
+    <div class="diag" id="diag" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- P: PROBLEMA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center"><div class="spin reveal"><i>P</i> Problema</div>
+    <h2 class="reveal">Alguma destas situações acontece aí?</h2></div>
+    <div class="pains">
+      <div class="pain reveal"><div class="ic">📅</div><h3>Alguém trabalhou mais dias seguidos do que podia?</h3><p>Na virada do mês ou depois de uma troca, a sequência passa do limite e ninguém percebe.</p></div>
+      <div class="pain reveal"><div class="ic">⏱️</div><h3>Você sabe se alguém passou das 42h na semana?</h3><p>Na planilha, a soma das horas por semana quase nunca é feita.</p></div>
+      <div class="pain reveal"><div class="ic">♀</div><h3>As mulheres folgam um domingo a cada 15 dias?</h3><p>É regra da CLT (art. 386) e uma das mais esquecidas.</p></div>
+      <div class="pain reveal"><div class="ic">🗓️</div><h3>Feriado municipal pegou alguém de surpresa?</h3><p>Feriado trabalhado sem folga compensatória é pago em dobro.</p></div>
+      <div class="pain reveal"><div class="ic">😤</div><h3>Sempre os mesmos pegam o fim de semana?</h3><p>A sensação de injustiça vira reclamação, falta e pedido de demissão.</p></div>
+      <div class="pain reveal"><div class="ic">📵</div><h3>A equipe diz que não viu a escala?</h3><p>Sem registro de quem viu e quando, a palavra de um vale contra a do outro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- I: IMPLICAÇÃO -->
+<section id="custo">
+  <div class="wrap">
+    <div class="center"><div class="spin reveal"><i>I</i> Implicação</div>
+    <h2 class="reveal">O que acontece se continuar assim?</h2>
+    <p class="lead reveal">Escala errada não aparece no dia. Aparece no fim do mês, na folha, e às vezes anos depois, numa ação trabalhista.</p></div>
+    <div class="imp">
+      <div class="risk">
+        <div class="reveal"><b>Horas acima do limite viram hora extra</b>, com adicional de no mínimo 50%, e domingo ou feriado trabalhado sem folga é pago em dobro.</div>
+        <div class="reveal"><b>Fiscalização e ação trabalhista</b> cobram de forma retroativa. Sem registro, a empresa não tem como provar que a escala estava certa.</div>
+        <div class="reveal"><b>Tempo do gestor:</b> horas todo mês montando, conferindo e refazendo, em vez de cuidar da operação.</div>
+        <div class="reveal"><b>Equipe desgastada:</b> escala injusta aumenta faltas, atestados e rotatividade. Cada substituição custa contratação e treinamento.</div>
+      </div>
+      <div class="calc reveal">
+        <h3>Quanto a escala manual custa por ano?</h3>
+        <p class="hint">Uma estimativa simples, com os seus números.</p>
+        <div class="row">
+          <div><label for="c_func">Funcionários na escala</label><input id="c_func" type="number" min="1" value="20" inputmode="numeric"></div>
+          <div><label for="c_sal">Salário médio (R$)</label><input id="c_sal" type="number" min="0" value="2200" inputmode="numeric"></div>
+        </div>
+        <div class="row">
+          <div><label for="c_horas">Horas por mês montando a escala</label><input id="c_horas" type="number" min="0" value="4" inputmode="numeric"></div>
+          <div><label for="c_ext">Horas extras não planejadas por pessoa/mês</label><input id="c_ext" type="number" min="0" value="2" inputmode="numeric"></div>
+        </div>
+        <div class="res">
+          <div class="tiny" style="color:var(--mut);font-weight:700">Custo estimado por ano</div>
+          <div class="big" id="c_tot">—</div>
+          <div class="det" id="c_det"></div>
+        </div>
+        <p class="hint" style="margin:12px 0 0">Estimativa: hora = salário ÷ 220; hora extra com 50%; tempo do gestor com salário 1,5× o médio. Não inclui multas nem ações trabalhistas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- N: NECESSIDADE DE SOLUÇÃO -->
+<section id="solucao" class="alt">
+  <div class="wrap">
+    <div class="center"><div class="spin reveal"><i>N</i> Necessidade de solução</div>
+    <h2 class="reveal">E se a escala já saísse certa?</h2>
+    <p class="lead reveal">Pense no que mudaria na sua operação se cada resposta abaixo fosse “sim”.</p></div>
+    <div class="needs">
+      <div class="need reveal"><div class="e">E se…</div><h3>a escala do mês ficasse pronta em minutos?</h3><p>Você cadastra a equipe uma vez, escolhe o tipo de escala (5x2, 6x1, 4x3, giros, plantões, turnos) e clica em gerar. O mês seguinte continua de onde o anterior parou.</p></div>
+      <div class="need reveal"><div class="e">E se…</div><h3>cada pessoa fosse conferida pela lei antes de publicar?</h3><p>O relatório de <b>conformidade por pessoa</b> mostra dias seguidos, repousos, domingos, feriados e horas, com ✔, ⚠ ou ✖ e o motivo.</p></div>
+      <div class="need reveal"><div class="e">E se…</div><h3>a equipe assinasse que viu a escala?</h3><p>O funcionário confere no celular e assina com a senha. Fica registrado quem, quando, de onde e qual versão da escala.</p></div>
+      <div class="need reveal"><div class="e">E se…</div><h3>os feriados já viessem certos?</h3><p>Nacionais, estaduais e da capital de todos os estados, separados dos pontos facultativos, com folga compensatória ou pagamento em dobro.</p></div>
+      <div class="need reveal"><div class="e">E se…</div><h3>ninguém mais reclamasse de injustiça?</h3><p>Rodízio justo de fins de semana, times que folgam juntos, folga fixa por time e folga dominical das mulheres garantida.</p></div>
+      <div class="need reveal"><div class="e">E se…</div><h3>toda mudança ficasse registrada?</h3><p>Histórico protegido de quem mudou o quê, cópia de segurança diária e aviso automático no celular de quem teve a escala alterada.</p></div>
+    </div>
+    <div class="center" style="margin-top:34px"><a class="btn primary lg reveal" href="/app">Quero minha escala certa →</a></div>
   </div>
 </section>
 
 <!-- COMO FUNCIONA -->
 <section id="como">
   <div class="wrap">
-    <div class="eyebrow reveal">Como funciona</div>
-    <h2 class="reveal">3 passos e a escala está pronta</h2>
+    <div class="center"><h2 class="reveal">Do cadastro à escala assinada em 3 passos</h2></div>
     <div class="steps">
-      <div class="step reveal"><div class="n">1</div><h3>Cadastre a equipe</h3><p>Adicione as pessoas, cargos, férias e atestados.</p></div>
-      <div class="step reveal"><div class="n">2</div><h3>Gere a escala</h3><p>Escolha o tipo (giro, plantão, turno, ciclo) e clique em gerar.</p></div>
-      <div class="step reveal"><div class="n">3</div><h3>Compartilhe</h3><p>Imprima em PDF, exporte ou envie o link para a equipe consultar.</p></div>
+      <div class="step reveal"><div class="n">1</div><h3>Cadastre a equipe</h3><p>Um a um ou por planilha, com férias, atestados, times e turnos.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>Gere e confira</h3><p>O app monta a escala, aponta qualquer risco legal e sugere o ajuste.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Publique</h3><p>A equipe recebe o aviso no celular, vê a escala e assina a ciência. Imprima em PDF quando precisar.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- RECURSOS -->
-<section id="recursos" class="feat-sec">
-  <div class="wrap">
-    <div class="eyebrow reveal">Recursos</div>
-    <h2 class="reveal">Tudo que a sua escala precisa</h2>
-    <p class="lead reveal">Do plantão simples ao plantão médico de hospital, com regras justas e automáticas.</p>
-    <div class="feats">
-      <div class="feat reveal" style="border-color:#c7d2fe;box-shadow:0 10px 28px rgba(79,70,229,.12)"><div class="ic">🩺</div><h3>Escala de plantão médico <span style="font-size:11px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;vertical-align:middle">novo</span></h3><p>Para <b>hospital, UTI e pronto-socorro</b>: <b>vários médicos por turno</b>, papéis (plantonista, diarista, <b>sobreaviso</b>, residente), disponibilidade por médico, <b>feriados</b> e <b>faturamento por médico</b> em CSV. Dimensione pelos <b>leitos</b>.</p></div>
-      <div class="feat reveal"><div class="ic">📅</div><h3>Escala 5×2 da nova lei</h3><p>Gere a <b>5×2</b> (EC 141/2026) já dentro da lei: <b>folga no domingo</b> garantida, <b>carga horária</b> controlada (42h) e a quantidade certa de folgas. Avisa antes quando a configuração não fecha e sugere o ajuste.</p></div>
-      <div class="feat reveal"><div class="ic">🕒</div><h3>Controle de ponto + AFD</h3><p>Registre o ponto com <b>biometria facial</b>, tenha <b>espelho de ponto</b> por funcionário e o <b>AFD assinado</b> digitalmente — trilha legal (REP-P) no mesmo app.</p></div>
-      <div class="feat reveal"><div class="ic">➕</div><h3>Hora extra e relatórios</h3><p>Lance <b>hora extra</b> direto na grade e gere <b>relatórios</b> (semanal, mensal, anual e individual) em <b>CSV e PDF</b> para o contador.</p></div>
-      <div class="feat reveal"><div class="ic">🔁</div><h3>Permuta e substituição pelo app</h3><p>O funcionário pede a <b>permuta</b> pelo celular; ao aprovar, a <b>escala muda sozinha</b> e avisa os envolvidos.</p></div>
-      <div class="feat reveal"><div class="ic">🔄</div><h3>Vários tipos de escala</h3><p>Giro (2 e 3 giros), plantão 24h, turno dia/noite, <b>ciclo por turmas</b> e <b>ciclo individual</b> (24×48, 24×72, 12×36…) e <b>plantão médico</b>.</p></div>
-      <div class="feat reveal"><div class="ic">⚖️</div><h3>Rotação justa de fim de semana</h3><p>Ninguém emenda fins de semana; o serviço fica equilibrado automaticamente.</p></div>
-      <div class="feat reveal"><div class="ic">🔗</div><h3>Continuidade automática</h3><p>A virada do mês encaixa sozinha, sem furos nem repetições.</p></div>
-      <div class="feat reveal"><div class="ic">🏢</div><h3>Setores + Mapa do dia</h3><p>Vários setores numa conta e um mapa consolidado de quem está de serviço no dia.</p></div>
-      <div class="feat reveal"><div class="ic">☁️</div><h3>Nuvem e multiusuário</h3><p>Acesse do celular e do computador; dê acesso à equipe com papéis (admin/consulta).</p></div>
-      <div class="feat reveal"><div class="ic">🖨️</div><h3>PDF, CSV e impressão</h3><p>Documentos prontos para o serviço, com nome automático por setor e data.</p></div>
-      <div class="feat reveal" style="border-color:#c7d2fe"><div class="ic">🔁</div><h3>Folguistas e coringas <span style="font-size:11px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;vertical-align:middle">novo</span></h3><p>Pessoal de <b>reserva</b> que cobre as folgas da equipe. O app calcula <b>quantos folguistas</b> você precisa, preenche a cobertura automaticamente e o <b>coringa</b> cobre folgas de <b>qualquer turno</b>. Imprima a escala individual e <b>envie por WhatsApp</b> a cada um.</p></div>
-      <div class="feat reveal"><div class="ic">🕐</div><h3>Vários turnos no mesmo setor</h3><p>Divida a equipe em <b>turnos</b> (ex.: 07h, 19h), cada um com seu horário e <b>intervalo de almoço</b>. As folgas são <b>escalonadas</b> entre os turnos para espalhar a demanda e precisar de menos gente.</p></div>
-      <div class="feat reveal" style="border-color:#fbcfe8"><div class="ic">♀</div><h3>Folga dominical das mulheres <span style="font-size:11px;background:#fce7f3;color:#be185d;border-radius:999px;padding:2px 8px;vertical-align:middle">CLT art. 386</span></h3><p>Garante à mulher folga em um <b>domingo a cada 15 dias</b> (domingos alternados), como manda a lei. Opcional — ligue ou desligue conforme a sua <b>convenção coletiva</b>.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow reveal">Para quem é</div>
-    <h2 class="reveal">Feito para equipes que trabalham por escala</h2>
     <div class="who">
+      <span class="chip reveal">🍽️ Bares e restaurantes</span>
+      <span class="chip reveal">🛒 Comércio e varejo</span>
       <span class="chip reveal">🏥 Saúde e hospitais</span>
       <span class="chip reveal">🛡️ Segurança e portaria</span>
-      <span class="chip reveal">🏭 Indústria / turnos</span>
-      <span class="chip reveal">🚒 Bombeiros e PM</span>
+      <span class="chip reveal">🏭 Indústria e turnos</span>
       <span class="chip reveal">🏨 Hotelaria</span>
-      <span class="chip reveal">🍽️ Bares e restaurantes</span>
-      <span class="chip reveal">🍕 Pizzarias</span>
-      <span class="chip reveal">⚙️ Serviços 24h</span>
+      <span class="chip reveal">🏢 Empresas com filiais</span>
     </div>
   </div>
 </section>
 
 <!-- PLANOS -->
-<section id="planos" class="feat-sec">
+<section id="planos" class="alt">
   <div class="wrap">
-    <div class="eyebrow reveal">Planos</div>
-    <h2 class="reveal">Simples e sem pegadinha</h2>
-    <p class="lead reveal">Comece grátis por 14 dias. Depois, escolha o plano conforme o porte da sua operação — sem cobrar por funcionário.</p>
+    <div class="center"><h2 class="reveal">Quanto custa resolver</h2>
+    <p class="lead reveal">Teste grátis por 14 dias com a escala do mês atual. Depois, escolha o plano pelo porte da operação, sem cobrança por funcionário.</p>
+    <p class="reveal" style="display:inline-block;margin-top:14px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-weight:700;border-radius:999px;padding:7px 16px;font-size:14.5px">⏳ Teste grátis e estes valores valem até 16/12/2026</p></div>
     <div class="plans">
       <div class="plan reveal">
         <h3>Essencial</h3>
         <div class="price">R$ 99 <small>/ mês</small></div>
-        <p class="tiny" style="margin:-6px 0 10px;color:var(--mut)">ou R$ 990/ano · 2 meses grátis (Pix)</p>
+        <p class="tiny" style="margin:-6px 0 10px;color:var(--mut)">ou R$ 990/ano no Pix (2 meses grátis)</p>
         <ul>
-          <li>Todos os tipos de escala, sem limite</li>
-          <li>Nuvem e multiusuário</li>
-          <li>Setores ilimitados + Mapa do dia</li>
-          <li>Já gera a escala <b>5x2 (nova lei)</b></li>
-          <li>14 dias grátis · cancele quando quiser</li>
+          <li>1 setor</li>
+          <li>Todos os tipos de escala</li>
+          <li>Conformidade por pessoa e selo da nova lei</li>
+          <li>Ciência da escala assinada pela equipe</li>
+          <li>Feriados de todos os estados</li>
         </ul>
-        <a class="btn ghost" href="/app">Começar grátis</a>
+        <a class="btn ghost" href="/app">Testar grátis</a>
       </div>
       <div class="plan pro reveal">
-        <span class="badge">MAIS COMPLETO</span>
+        <span class="badge">MAIS ESCOLHIDO</span>
         <h3>Profissional</h3>
         <div class="price">R$ 199 <small>/ mês</small></div>
-        <p class="tiny" style="margin:-6px 0 10px;color:var(--mut)">ou R$ 1.990/ano · 2 meses grátis (Pix)</p>
+        <p class="tiny" style="margin:-6px 0 10px;color:var(--mut)">ou R$ 1.990/ano no Pix (2 meses grátis)</p>
         <ul>
           <li>Tudo do Essencial</li>
-          <li>Vários setores e equipes em paralelo</li>
+          <li>Vários setores e filiais</li>
+          <li>Gerente por filial</li>
           <li>Suporte prioritário no WhatsApp</li>
           <li>Treinamento de implantação</li>
-          <li>Para quem hoje paga alguém só pra montar escala</li>
         </ul>
-        <a class="btn primary" href="/app">Começar grátis</a>
+        <a class="btn primary" href="/app">Testar grátis</a>
       </div>
       <div class="plan reveal">
         <h3>Sob consulta</h3>
         <div class="price" style="font-size:26px">Vamos conversar</div>
         <ul>
-          <li><b>Controle de ponto</b> (biometria facial)</li>
-          <li><b>Ponto legal (REP-P)</b>: AFD + assinatura ICP-Brasil</li>
-          <li>Órgãos públicos e grandes operações</li>
-          <li>Hospitais, bombeiros, segurança</li>
-          <li>Implantação assistida · faturamento, nota e empenho</li>
+          <li>Controle de ponto com biometria facial</li>
+          <li>Ponto legal (REP-P): AFD e assinatura ICP-Brasil</li>
+          <li>Hospitais, órgãos públicos e grandes operações</li>
+          <li>Implantação assistida</li>
         </ul>
         <a class="btn ghost" href="https://wa.me/5598970171130?text=Ol%C3%A1!%20Quero%20falar%20sobre%20o%20Gera%20Escalas%20para%20minha%20opera%C3%A7%C3%A3o" target="_blank" rel="noopener">Falar com especialista</a>
       </div>
     </div>
-    <p class="tiny reveal" style="text-align:center;color:var(--mut);margin:16px 0 0">🕒 <b>Controle de ponto</b> (biometria facial e ponto legal REP-P, com AFD e assinatura ICP-Brasil) disponível <b>sob consulta</b>. <a href="https://wa.me/5598970171130?text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20controle%20de%20ponto%20do%20Gera%20Escalas" target="_blank" rel="noopener">Fale com a gente</a>.</p>
-    <div class="econ reveal">⏱️ <b>Pare de perder horas montando escala.</b> O que levava 2–3 horas na planilha (e ainda dava erro e reclamação) sai em <b>minutos</b> — esse tempo economizado, todo mês, paga a assinatura muitas vezes.</div>
     <div class="trust">
-      <span class="t reveal">🔒 Conforme a LGPD</span>
-      <span class="t reveal">🇧🇷 Dados no Brasil</span>
-      <span class="t reveal">💚 Pix ou cartão</span>
+      <span>🔒 Conforme a LGPD</span>
+      <span>🇧🇷 Dados no Brasil</span>
+      <span>☁️ Cópia de segurança diária</span>
+      <span>💚 Pix ou cartão</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Minha empresa tem acordo coletivo. O app considera?</summary><p>Sim. Com acordo ou convenção de compensação, o limite passa a 6 dias seguidos, com folga no 7º, e as 42h são conferidas pela média do mês. Sem acordo, vale a regra geral de 5 dias seguidos e 42h em cada semana.</p></details>
+      <details class="reveal"><summary>A equipe precisa instalar alguma coisa?</summary><p>Não. Funciona no navegador do celular e do computador. Quem quiser pode adicionar à tela inicial e receber avisos como um aplicativo.</p></details>
+      <details class="reveal"><summary>O que posso fazer no teste grátis?</summary><p>Usar todos os recursos por 14 dias e gerar e ajustar a escala do mês atual quantas vezes quiser. Os outros meses ficam liberados ao assinar, com a escala continuando de onde parou. O teste grátis e os valores atuais valem até 16/12/2026.</p></details>
+      <details class="reveal"><summary>O app substitui o contador ou o advogado?</summary><p>Não. Ele organiza a escala e confere as regras da jornada, para o contador receber dados certos. Dúvidas jurídicas específicas devem ser vistas com o seu advogado ou sindicato.</p></details>
+      <details class="reveal"><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade no plano mensal.</p></details>
     </div>
   </div>
 </section>
 
 <!-- CTA FINAL -->
-<section>
+<section style="padding-top:0">
   <div class="wrap">
     <div class="cta reveal">
-      <h2>Sua próxima escala pode ficar pronta hoje.</h2>
-      <p>Crie sua conta grátis e monte a primeira escala em minutos.</p>
-      <a class="btn white lg" href="/app">Começar grátis →</a>
+      <h2>Comece pela escala deste mês.</h2>
+      <p>Em 14 dias grátis você monta, confere e publica a escala do mês dentro da nova lei. Sem cartão.<br><b style="color:#fde68a">Teste grátis e valores atuais válidos até 16/12/2026.</b></p>
+      <a class="btn white lg" href="/app">Testar grátis →</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <div class="brand" style="font-size:16px">
-      <svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="28" fill="#4f46e5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#3730a3" stroke-width="10"/><path d="M60 29 a31 31 0 0 1 27 16" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M87 45 a31 31 0 0 1 -13 41" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/><path d="M74 86 a31 31 0 0 1 -41 -9" fill="none" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/><path d="M49 60 l8 8 l15 -18" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Gera Escalas
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand" style="font-size:16px">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="#4f46e5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#3730a3" stroke-width="10"/><path d="M60 29 a31 31 0 0 1 27 16" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M87 45 a31 31 0 0 1 -13 41" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/><path d="M74 86 a31 31 0 0 1 -41 -9" fill="none" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/><path d="M49 60 l8 8 l15 -18" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Gera Escalas
+      </div>
+      <div>© 2026 Gera Escalas · <a href="/manual.html">Manual</a> · <a href="https://instagram.com/geraescalas" target="_blank" rel="noopener">@geraescalas</a> · <a href="https://wa.me/5598970171130" target="_blank" rel="noopener">WhatsApp (98) 97017-1130</a></div>
     </div>
-    <div>© 2026 Gera Escalas · <a href="/">geraescalas.com.br</a> · <a href="https://instagram.com/geraescalas" target="_blank" rel="noopener">@geraescalas</a> · <a href="https://wa.me/5598970171130" target="_blank" rel="noopener">WhatsApp (98) 97017-1130</a></div>
+    <p class="legal">Referências: Emenda Constitucional 141/2026, Portaria MTE 2.041/2026, CLT art. 386 e Lei 605/1949. O conteúdo desta página é informativo e não substitui orientação jurídica.</p>
   </div>
 </footer>
 
 <script>
-  // animação de aparecer ao rolar
+  /* contagem regressiva até 16/12/2026 */
+  (function(){var el=document.getElementById("dias");if(!el)return;var alvo=new Date(2026,11,16);var d=Math.ceil((alvo-new Date())/86400000);
+    if(d>0)el.innerHTML=d+'<small> dia'+(d>1?'s':'')+'</small>';else{el.innerHTML='Já <small>em vigor</small>';var l=el.previousElementSibling;if(l)l.textContent="A nova jornada";}})();
+
+  /* S: diagnóstico */
+  (function(){var resp={};var box=document.getElementById("diag");
+    document.querySelectorAll(".q").forEach(function(q){q.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){q.querySelectorAll(".opt").forEach(function(x){x.classList.remove("on");});b.classList.add("on");resp[q.getAttribute("data-q")]=b.getAttribute("data-v");pinta();});});});
+    function pinta(){var n=Object.keys(resp).length;if(!n)return;var pts=[];
+      if(resp.ferramenta&&resp.ferramenta!=="sistema")pts.push("A escala feita em "+({planilha:"planilha",papel:"papel ou quadro",whats:"WhatsApp"})[resp.ferramenta]+" não confere dias seguidos, horas por semana nem domingos sozinha.");
+      if(resp.regime==="6x1")pts.push("O regime 6x1 precisa mudar: a partir de 16/12/2026 a regra é 2 folgas por semana e 42h. Com acordo coletivo, até 6 dias seguidos com folga no 7º.");
+      if(resp.regime==="turnos"||resp.regime==="misto")pts.push("Em turnos e plantões, o risco está nas horas da semana, no descanso de 11h entre jornadas e nos feriados trabalhados.");
+      if(resp.tempo&&+resp.tempo>=4)pts.push("São cerca de "+(resp.tempo==="10"?"mais de 5":"2 a 5")+" horas por mês, ou "+(+resp.tempo*12)+"+ horas por ano, só montando escala.");
+      if(resp.confere==="nao"||resp.confere==="as")pts.push("Sem conferência antes de publicar, o erro só aparece na folha ou numa reclamação.");
+      if(!pts.length)pts.push("Ótimo ponto de partida. Veja abaixo os pontos que costumam escapar mesmo em escalas conferidas.");
+      box.innerHTML='<b>Seu diagnóstico'+(n<4?' (parcial)':'')+':</b><ul style="margin:8px 0 0 18px">'+pts.map(function(p){return "<li>"+p+"</li>";}).join("")+'</ul>'+(n===4?'<div style="margin-top:12px"><a class="btn primary" href="/app" style="padding:10px 16px;font-size:15px">Resolver isso no teste grátis →</a></div>':'');box.classList.add("show");
+      var h=document.getElementById("c_horas");if(h&&resp.tempo){h.value=resp.tempo;calc();}}
+  })();
+
+  /* I: calculadora */
+  function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});}
+  function num(id){var v=parseFloat((document.getElementById(id)||{}).value);return isFinite(v)&&v>0?v:0;}
+  function calc(){var f=num("c_func"),s=num("c_sal"),h=num("c_horas"),e=num("c_ext");var hora=s/220;
+    var tempo=h*hora*1.5*12,extras=f*e*hora*1.5*12,tot=tempo+extras;
+    document.getElementById("c_tot").textContent=brl(tot);
+    document.getElementById("c_det").innerHTML="Tempo do gestor: <b>"+brl(tempo)+"</b> · Horas extras não planejadas: <b>"+brl(extras)+"</b><br>O plano Essencial custa <b>R$ 990 por ano</b> no Pix.";}
+  ["c_func","c_sal","c_horas","c_ext"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",calc);});calc();
+
+  /* animação ao rolar */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(Math.min(i%3,2)*70)+"ms";io.observe(el);});
 </script>
