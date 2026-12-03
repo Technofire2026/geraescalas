@@ -653,14 +653,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.116</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.117</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.116 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.117 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -811,7 +811,7 @@
     <h2>📄 Relatórios por funcionário</h2>
     <p class="muted" style="margin:0 0 8px">Serviços, folgas, atestados, férias e horas extras de cada funcionário — para enviar à folha de pagamento.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0">
-      <label class="fld"><span>Período</span><select id="rel_per" onchange="renderRelatorio()"><option value="conformidade">✅ Conformidade por pessoa (mês)</option><option value="mensal">Mensal (mês atual)</option><option value="semanal">Semanal (mês atual)</option><option value="anual">Anual</option><option value="individual">Individual (contábil)</option><option value="ponto">Espelho de ponto (mês)</option></select></label>
+      <label class="fld"><span>Período</span><select id="rel_per" onchange="renderRelatorio()"><option value="conformidade">✅ Conformidade por pessoa (mês)</option><option value="ciencia">📝 Ciência da escala (assinaturas)</option><option value="mensal">Mensal (mês atual)</option><option value="semanal">Semanal (mês atual)</option><option value="anual">Anual</option><option value="individual">Individual (contábil)</option><option value="ponto">Espelho de ponto (mês)</option></select></label>
       <label class="fld" id="rel_anowrap" style="display:none"><span>Ano</span><select id="rel_ano" onchange="renderRelatorio()"></select></label>
       <label class="fld" id="rel_funcwrap" style="display:none"><span>Funcionário</span><select id="rel_func" onchange="renderRelatorio()"></select></label>
       <div style="flex:1"></div>
@@ -6652,7 +6652,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.116) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.117) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6751,7 +6751,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.116): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.117): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6853,7 +6853,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.116) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.117) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6882,7 +6882,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.116) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.117) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6909,5 +6909,78 @@ function _tAsAplicar(lista,tid){if(!isAdmin()||!lista.length)return;var n=0;(sta
 function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];});var tid=(document.getElementById("tas_dest")||{}).value||"";_tAs.sel={};_tAsAplicar(lista,tid);}
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
+<script>
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.117) ===== */
+var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
+async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
+function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
+function _cienciaResumo(ym,t){var p=ym.split("-");var nm=MESES[+p[1]-1]+"/"+p[0];var s=0,f=[],v=0,a=0;for(var i=0;i<t.length;i++){var c=t[i];if(c==="S")s++;else if(c==="F")f.push(pad(i+1));else if(c==="V")v++;else if(c==="A")a++;}return nm+" · "+s+" dia(s) de serviço · folgas: "+(f.join(", ")||"nenhuma")+(v?" · férias: "+v+" dia(s)":"")+(a?" · atestado: "+a+" dia(s)":"");}
+function _cienciaMinha(){try{if(!state.user||state.user.role!=="membro")return null;var pid=_minhaPessoaId();if(pid==null)return null;var sn=_escSnapshot();if(!sn||!sn.p[pid])return null;return {ym:sn.ym,y:sn.y,mo:sn.mo,pid:pid,nome:sn.p[pid].nome,t:sn.p[pid].t};}catch(e){return null;}}
+async function _cienciaBar(){var esc0=document.getElementById("escala");if(!esc0)return;var bar=document.getElementById("cienciaBar");
+  var me=_cienciaMinha();if(!me||!db||!state.user.orgId){if(bar)bar.remove();return;}
+  if(!bar){bar=document.createElement("div");bar.id="cienciaBar";bar.className="noprint";esc0.parentNode.insertBefore(bar,esc0);}
+  var h=await _cienciaHash(me.ym,me.nome,me.t);state._cienMe={me:me,hash:h};
+  var r=await db.from("escala_ciencia").select("hash,assinado_em").eq("org_id",state.user.orgId).eq("ym",me.ym).eq("user_id",state.user.uid).order("assinado_em",{ascending:false});
+  if(r.error){bar.innerHTML="";return;}
+  var rows=r.data||[];var atual=rows.filter(function(x){return x.hash===h;})[0];var nomeMes=MESES[me.mo]+"/"+me.y;
+  var box='border-radius:10px;padding:10px 14px;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px';
+  if(atual)bar.innerHTML='<div style="'+box+';background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46">✅ <span>Você assinou a ciência da sua escala de <b>'+nomeMes+'</b> em '+_fmtDH(atual.assinado_em)+' · código <b>'+h.slice(0,8).toUpperCase()+'</b></span><button class="btn ghost" style="margin-left:auto;padding:4px 10px;font-size:12.5px" onclick="cienciaAbrir()">Ver minha escala</button></div>';
+  else bar.innerHTML='<div style="'+box+';background:#fff7ed;border:1px solid #fdba74;color:#9a3412">📝 <span>'+(rows.length?'<b>Sua escala de '+nomeMes+' mudou</b> depois da sua assinatura. Confira e assine de novo.':'Confira sua escala de <b>'+nomeMes+'</b> e assine a ciência.')+'</span><button class="btn primary" style="margin-left:auto;padding:6px 14px;font-size:13px" onclick="cienciaAbrir()">Ver e assinar</button></div>';}
+function cienciaAbrir(){var c=state._cienMe;if(!c)return;var me=c.me;var nomeMes=MESES[me.mo]+"/"+me.y;var cor={S:["#dcfce7","#166534","Serv."],F:["#dbeafe","#1e40af","Folga"],V:["#fef3c7","#92400e","Férias"],A:["#fee2e2","#991b1b","Atest."]};
+  var dias="";for(var d=1;d<=me.t.length;d++){var k=me.t[d-1],c2=cor[k]||cor.F;var w=new Date(me.y,me.mo,d).getDay();var fer="";try{fer=isFeriado(new Date(me.y,me.mo,d))?" ★":"";}catch(e){}dias+='<div style="min-width:0;overflow:hidden;border-radius:7px;padding:4px 1px;text-align:center;background:'+c2[0]+';color:'+c2[1]+';'+(w===0?'outline:2px solid #fca5a5;':'')+'"><div style="font-weight:800">'+pad(d)+fer+'</div><div style="font-size:10px">'+_DSEMA[w]+'</div><div style="font-size:10px;font-weight:700">'+c2[2]+'</div></div>';}
+  var jaOk=false;var bar=document.getElementById("cienciaBar");if(bar&&/Você assinou/.test(bar.textContent))jaOk=true;
+  var html='<p style="margin:0 0 8px;font-size:13px;color:#334155"><b>'+esc(me.nome)+'</b> · '+esc((state.user.orgNome||""))+((typeof setorNome==="function"&&setorNome())?' · '+esc(setorNome()):'')+'</p>'
+   +'<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:10px">'+dias+'</div>'
+   +'<p class="tiny" style="margin:0 0 8px;color:#475569">'+esc(_cienciaResumo(me.ym,me.t))+'</p>'
+   +(jaOk?'<p style="margin:0;color:#065f46;font-size:13px">✅ Ciência já assinada para esta versão da escala.</p>':
+     '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0;cursor:pointer"><input type="checkbox" id="cien_ok" style="margin-top:3px"> <span>Declaro que <b>li e estou ciente</b> da minha escala de trabalho de <b>'+nomeMes+'</b>, como mostrada acima.</span></label>'
+     +'<label style="display:block;font-size:12.5px;color:#475569;margin-top:6px">Confirme com a sua senha do app<input id="cien_pw" type="password" autocomplete="current-password" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"></label>'
+     +'<div id="cien_msg" class="tiny" style="margin-top:6px"></div><p class="tiny" style="color:#64748b;margin:8px 0 0;line-height:1.4">A assinatura eletrônica registra seu nome, data e hora, IP, aparelho e um código da escala exata que você viu. Ela não pode ser alterada depois.</p>');
+  if(jaOk){confirmModal({title:"Minha escala — "+nomeMes,icon:"📅",html:html,okLabel:"Fechar",hideCancel:true});return;}
+  confirmModal({title:"Assinar ciência da escala — "+nomeMes,icon:"📝",html:html,okLabel:"Assinar",cancelLabel:"Agora não",onOk:function(){}});
+  var ok=document.getElementById("cm_ok");if(ok){ok.onclick=cienciaAssinar;}}
+async function cienciaAssinar(){var m=document.getElementById("cien_msg");function say(t,c){if(m){m.textContent=t;m.style.color=c||"#475569";}}
+  var c=state._cienMe;if(!c)return;if(!(document.getElementById("cien_ok")||{}).checked){say("Marque a declaração de ciência.","#b91c1c");return;}
+  var pw=(document.getElementById("cien_pw")||{}).value||"";if(pw.length<6){say("Digite a sua senha.","#b91c1c");return;}
+  var bt=document.getElementById("cm_ok");if(bt){bt.disabled=true;bt.textContent="Assinando…";}
+  try{var tmp=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:"sb-temp-cien"}});var a=await tmp.auth.signInWithPassword({email:state.user.login,password:pw});try{await tmp.auth.signOut();}catch(e){}
+    if(a.error){say("Senha incorreta.","#b91c1c");if(bt){bt.disabled=false;bt.textContent="Assinar";}return;}}catch(e){say("Não foi possível conferir a senha: "+e.message,"#b91c1c");if(bt){bt.disabled=false;bt.textContent="Assinar";}return;}
+  var me=c.me;var r=await db.rpc("assinar_escala",{p_org:state.user.orgId,p_filial:_filialUuid(),p_setor:(typeof setorNome==="function"?setorNome():"")||"",p_ym:me.ym,p_pessoa_id:String(me.pid),p_pessoa_nome:me.nome,p_dias:me.t,p_resumo:_cienciaResumo(me.ym,me.t),p_hash:c.hash,p_aparelho:(navigator.userAgent||"").slice(0,300)});
+  if(r.error){say(/assinar_escala|function|schema cache/i.test(r.error.message||"")?"A assinatura ainda não foi ativada pela empresa.":("Falha: "+r.error.message),"#b91c1c");if(bt){bt.disabled=false;bt.textContent="Assinar";}return;}
+  var ov=document.getElementById("cmodal");if(ov)ov.remove();toast("Ciência assinada","Código "+c.hash.slice(0,8).toUpperCase()+" · "+_fmtDH((r.data&&r.data.assinado_em)||new Date().toISOString()));_cienciaBar();}
+(function(){var _rs=renderSchedule;renderSchedule=function(){var r=_rs.apply(this,arguments);try{if(state.user&&state.user.role==="membro")_cienciaBar();}catch(e){}return r;};})();
+
+/* --- Relatório para o gestor: quem assinou --- */
+async function _relCienciaRender(box){
+  if(!state.schedule||!state.schedule.result){box.innerHTML='<div class="muted">Gere ou abra a escala do mês para ver as assinaturas.</div>';return;}
+  if(!db||!state.user||!state.user.orgId){box.innerHTML='<div class="muted">Disponível na versão em nuvem.</div>';return;}
+  box.innerHTML='<div class="muted">Carregando assinaturas…</div>';
+  var sn=_escSnapshot();if(!sn){box.innerHTML='<div class="muted">Sem escala.</div>';return;}
+  var setor=(typeof setorNome==="function"?setorNome():"")||"";
+  var q=await db.from("escala_ciencia").select("pessoa_nome,hash,assinado_em,ip,user_email,aparelho").eq("org_id",state.user.orgId).eq("ym",sn.ym).eq("setor",setor).order("assinado_em",{ascending:false});
+  if(q.error){box.innerHTML=/escala_ciencia|relation|schema cache|does not exist/i.test(q.error.message||"")?'<div style="color:#b45309">Para ligar a assinatura de ciência, rode no Supabase o arquivo <b>geraescalas_ciencia.sql</b>.</div>':'<div style="color:#b91c1c">'+esc(q.error.message)+'</div>';return;}
+  var mq=await db.from("members").select("pessoa_nome").eq("org_id",state.user.orgId).eq("role","membro");var temLogin={};((mq&&mq.data)||[]).forEach(function(x){if(x.pessoa_nome)temLogin[x.pessoa_nome.trim().toLowerCase()]=1;});
+  var sig={};(q.data||[]).forEach(function(x){var k=(x.pessoa_nome||"").trim().toLowerCase();(sig[k]=sig[k]||[]).push(x);});
+  var linhas=[];for(var pid in sn.p){var p=sn.p[pid];var k=p.nome.trim().toLowerCase();var h=await _cienciaHash(sn.ym,p.nome,p.t);var ls=sig[k]||[];var at=ls.filter(function(x){return x.hash===h;})[0];
+    var st=at?"ok":(ls.length?"antiga":(temLogin[k]?"pendente":"semlogin"));linhas.push({nome:p.nome,st:st,s:at||ls[0]||null,login:!!temLogin[k]});}
+  var ord={pendente:0,antiga:1,semlogin:2,ok:3};linhas.sort(function(a,b){return ord[a.st]-ord[b.st]||a.nome.localeCompare(b.nome);});
+  var LB={ok:["✔ Assinada","#047857"],antiga:["⚠ Assinou versão anterior","#b45309"],pendente:["⏳ Pendente","#b91c1c"],semlogin:["— Sem acesso ao app","#64748b"]};
+  var n=function(s){return linhas.filter(function(l){return l.st===s;}).length;};var nomeMes=MESES[sn.mo]+"/"+sn.y;
+  _relCache={tipo:"ciencia-escala-"+sn.ym,titulo:"Ciência da escala — "+nomeMes+(setor?" · "+setor:""),cols:["Funcionário","Situação","Assinado em","Código","IP","Conta"],rows:linhas.map(function(l){return [l.nome,LB[l.st][0].replace(/^[^ ]+ /,""),l.s?_fmtDH(l.s.assinado_em):"",l.s?l.s.hash.slice(0,8).toUpperCase():"",l.s&&l.s.ip||"",l.s&&l.s.user_email||""];}),nota:"Assinatura eletrônica com senha do funcionário. O código é o resumo (SHA-256) da escala exata que a pessoa viu; se a escala muda depois, a assinatura passa a valer para a versão anterior.",rodape:"Registro gerado pelo Gera Escalas. Não pode ser alterado nem apagado."};
+  var card=function(v,t,cor,bg){return '<div style="flex:1 1 110px;border-radius:10px;background:'+bg+';padding:9px 12px"><div style="font-size:21px;font-weight:800;color:'+cor+'">'+v+'</div><div class="tiny" style="color:'+cor+';font-weight:700">'+t+'</div></div>';};
+  var pend=linhas.filter(function(l){return l.st==="pendente"||l.st==="antiga";});
+  box.innerHTML='<div style="font-weight:800;color:#1e1b4b;font-size:15px;margin-bottom:4px">📝 Ciência da escala — '+nomeMes+(setor?' · '+esc(setor):'')+'</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">'+card(n("ok"),"assinaram","#047857","#ecfdf5")+card(n("pendente")+n("antiga"),"faltam assinar","#b91c1c","#fef2f2")+card(n("semlogin"),"sem acesso ao app","#64748b","#f1f5f9")+'</div>'
+   +(pend.length?'<button class="btn primary" style="margin:4px 0 10px;padding:6px 12px;font-size:13px" onclick="cienciaLembrar()">📣 Lembrar quem falta assinar ('+pend.length+')</button> <span class="tiny" id="cien_lmsg"></span>':'')
+   +'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr>'+["Funcionário","Situação","Assinado em","Código","IP"].map(function(c,i){return '<th style="padding:7px 8px;background:#1e1b4b;color:#fff;text-align:'+(i===0?'left':'center')+'">'+c+'</th>';}).join("")+'</tr></thead><tbody>'
+   +linhas.map(function(l){var td='style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:center"';return '<tr><td style="padding:6px 8px;border-bottom:1px solid var(--line);font-weight:600">'+esc(l.nome)+'</td><td '+td+'><b style="color:'+LB[l.st][1]+'">'+LB[l.st][0]+'</b></td><td '+td+'>'+(l.s?_fmtDH(l.s.assinado_em):'')+'</td><td '+td+'>'+(l.s?'<code>'+l.s.hash.slice(0,8).toUpperCase()+'</code>':'')+'</td><td '+td+'>'+esc(l.s&&l.s.ip||"")+'</td></tr>';}).join("")+'</tbody></table></div>'
+   +'<div class="tiny" style="color:var(--mut);margin-top:8px;line-height:1.45">Assinatura eletrônica: o funcionário confirma com a própria senha. O código é o resumo (SHA-256) da escala exata que ele viu; se a escala mudar depois, a assinatura fica valendo para a versão anterior e ele recebe o pedido de nova assinatura. Funcionários sem acesso ao app precisam de login (⚙ Configurações → Operadores → Funcionário).</div>';
+  state._cienPend=pend.map(function(l){return l.nome;});state._cienMes=nomeMes;}
+function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(nome){try{db.rpc("notificar_pessoa",{p_pessoa_nome:nome,p_titulo:"Assine a ciência da sua escala",p_corpo:"Abra o Gera Escalas, confira sua escala de "+state._cienMes+" e toque em “Ver e assinar”."});n++;}catch(e){}});try{log("Lembrete de ciência da escala",state._cienMes+" · "+n+" pessoa(s)");}catch(e){}var m=document.getElementById("cien_lmsg");if(m){m.textContent="Lembrete enviado para "+n+" pessoa(s) ✓";m.style.color="#15803d";}}
+(function(){var _rr=renderRelatorio;renderRelatorio=function(){var per=(val("rel_per")||"");if(per!=="ciencia")return _rr.apply(this,arguments);var aw=document.getElementById("rel_anowrap");if(aw)aw.style.display="none";var fw=document.getElementById("rel_funcwrap");if(fw)fw.style.display="none";var box=document.getElementById("rel_body");if(box)_relCienciaRender(box);};})();
+/* aviso automático também pede a assinatura */
+(function(){if(typeof _escMensagens!=="function")return;var _em=_escMensagens;_escMensagens=function(){var out=_em.apply(this,arguments);out.forEach(function(m){m.corpo+=" Abra o app e toque em “Ver e assinar” para confirmar que viu.";});return out;};})();
+</script>
+
 </body>
 </html>
