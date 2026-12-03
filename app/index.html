@@ -602,10 +602,10 @@
       <h3 style="margin:0 0 8px;font-size:15px">Operadores (acesso ao aplicativo)</h3>
       <div id="cfg_operadores"></div>
       <div class="row" id="opaddrow" style="margin-top:8px">
-        <label class="fld"><span>Nome</span><input id="op_nome"></label>
+        <label class="fld"><span>Nome</span><input id="op_nome" autocomplete="off"></label>
         <label class="fld"><span>Cargo</span><input id="op_posto" style="width:120px" placeholder="opcional"></label>
-        <label class="fld"><span>E-mail</span><input id="op_login" type="email" placeholder="email@exemplo.com"></label>
-        <label class="fld"><span>Senha inicial</span><div class="pwwrap"><input id="op_senha" type="password" placeholder="mín. 6 · em branco se já tem conta"><button type="button" class="eye" onclick="togglePw('op_senha',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label><label class="fld"><span>Acesso</span><select id="op_role" onchange="_opRoleChange()" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"><option value="view">Visualização</option><option value="admin">Administrador</option><option value="gerente">Gerente de filial</option><option value="membro">Funcionário</option></select></label><label class="fld" id="op_filial_wrap" style="display:none"><span>Filial (gerente)</span><select id="op_filial_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label><label class="fld" id="op_pessoa_wrap" style="display:none"><span>Pessoa na escala</span><input id="op_pessoa" placeholder="nome exato na escala"></label><label class="fld" id="op_setor_wrap" style="display:none"><span>Setor</span><select id="op_setor_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label>
+        <label class="fld"><span>E-mail</span><input id="op_login" type="email" autocomplete="off" data-lpignore="true" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" placeholder="email@exemplo.com"></label>
+        <label class="fld"><span>Senha inicial</span><div class="pwwrap"><input id="op_senha" type="password" autocomplete="new-password" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" placeholder="mín. 6 · em branco se já tem conta"><button type="button" class="eye" onclick="togglePw('op_senha',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label><label class="fld"><span>Acesso</span><select id="op_role" onchange="_opRoleChange()" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"><option value="view">Visualização</option><option value="admin">Administrador</option><option value="gerente">Gerente de filial</option><option value="membro">Funcionário</option></select></label><label class="fld" id="op_filial_wrap" style="display:none"><span>Filial (gerente)</span><select id="op_filial_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label><label class="fld" id="op_pessoa_wrap" style="display:none"><span>Pessoa na escala</span><input id="op_pessoa" placeholder="nome exato na escala"></label><label class="fld" id="op_setor_wrap" style="display:none"><span>Setor</span><select id="op_setor_sel" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:6px"></select></label>
         <button class="btn dark" onclick="criarOperador()">Adicionar operador</button>
       </div>
       <div class="tiny" id="op_rolehelp" style="color:var(--mut);margin:2px 0 4px;line-height:1.45"></div>
@@ -618,14 +618,14 @@
         <h3 style="margin:0 0 4px;font-size:15px">Senha-mestra de recuperação (opcional)</h3>
         <p class="tiny">Define uma senha que permite <b>reassumir a propriedade</b> caso você perca o acesso. Se não definir, a recuperação só será possível restaurando um <b>Backup</b>. Guarde-a em local seguro e não compartilhe.</p>
         <div class="tiny" id="cfg_masterstatus" style="margin-bottom:6px"></div>
-        <label class="fld"><span>Definir / alterar senha-mestra</span><div class="pwwrap"><input id="cfg_master" type="password" placeholder="nova senha-mestra"><button type="button" class="eye" onclick="togglePw('cfg_master',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label>
+        <label class="fld"><span>Definir / alterar senha-mestra</span><div class="pwwrap"><input id="cfg_master" type="password" autocomplete="new-password" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" placeholder="nova senha-mestra"><button type="button" class="eye" onclick="togglePw('cfg_master',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost" onclick="salvarMestra()">Salvar senha-mestra</button><button class="btn ghost" onclick="removerMestra()">Remover</button> <span class="tiny" id="cfg_mastermsg"></span></div>
       </div>
       <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
       <h3 style="margin:0 0 8px;font-size:15px">Trocar minha senha</h3>
       <div class="row">
-        <label class="fld"><span>Senha atual</span><div class="pwwrap"><input id="ps_atual" type="password"><button type="button" class="eye" onclick="togglePw('ps_atual',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label>
-        <label class="fld"><span>Nova senha</span><div class="pwwrap"><input id="ps_nova" type="password"><button type="button" class="eye" onclick="togglePw('ps_nova',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label>
+        <label class="fld"><span>Senha atual</span><div class="pwwrap"><input id="ps_atual" type="password" autocomplete="off" data-lpignore="true" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')"><button type="button" class="eye" onclick="togglePw('ps_atual',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label>
+        <label class="fld"><span>Nova senha</span><div class="pwwrap"><input id="ps_nova" type="password" autocomplete="new-password" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')"><button type="button" class="eye" onclick="togglePw('ps_nova',this)" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label>
         <button class="btn dark" onclick="trocarSenha()">Alterar senha</button>
         <span class="tiny" id="cfg_psmsg"></span>
       </div>
@@ -653,14 +653,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.115</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.116</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.115 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.116 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -6652,7 +6652,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.115) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.116) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6751,7 +6751,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.115): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.116): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6767,7 +6767,7 @@ function _audFiltradas(){var t=(_aud.q||"").toLowerCase().trim();return (_aud.ro
 function _audFilialNome(id){if(!id)return "";var f=(state.filiais||[]).filter(function(x){return x.id===id;})[0];return f?f.nome:"";}
 function _audHTML(){var arr=_audFiltradas();var temFil=(state.filiais||[]).length>1;
   var h='<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12.5px;color:#065f46">🔒 <b>Histórico protegido</b>: cada ação é gravada no servidor com quem fez e quando, e <b>não pode ser editada nem apagada</b>.'+(isGerente()?' Você vê as ações da sua filial.':' Gerentes veem só a filial deles.')+'</div>'
-   +'<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><input id="aud_q" placeholder="Buscar (pessoa, ação, operador…)" value="'+esc(_aud.q)+'" oninput="_aud.q=this.value;_audPinta()" style="flex:1 1 200px;min-width:0;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:7px">'
+   +'<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><input id="aud_q" type="search" name="aud_busca" autocomplete="off" data-lpignore="true" readonly onpointerdown="this.removeAttribute(\'readonly\')" onfocus="this.removeAttribute(\'readonly\')" placeholder="Buscar (pessoa, ação, operador…)" value="'+esc(_aud.q)+'" oninput="_aud.q=this.value;_audPinta()" style="flex:1 1 200px;min-width:0;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:7px">'
    +'<select onchange="_aud.dias=this.value;_audRecarrega()" style="font:inherit;padding:6px;border:1px solid var(--line2);border-radius:7px">'+[["7","Últimos 7 dias"],["30","Últimos 30 dias"],["90","Últimos 90 dias"],["tudo","Tudo"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===_aud.dias?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>'
    +'<span class="tiny" id="aud_n">'+arr.length+' registro(s)</span><button class="btn dark" style="margin-left:auto" onclick="exportLog()">⬇ Exportar (CSV)</button></div>'
    +'<div class="logwrap"><table class="logtbl"><thead><tr><th>Data/hora</th><th>Operador</th>'+(temFil?'<th>Filial</th>':'')+'<th>Setor</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="aud_tb">'+_audLinhas(arr,temFil)+'</tbody></table></div>';return h;}
@@ -6853,7 +6853,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.115) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.116) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6882,14 +6882,14 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.115) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.116) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
   var cols=ts.map(function(t){return {id:t.id,nome:t.nome};}).concat([{id:"",nome:"Sem time"}]);
   var q=(_tAs.q||"").toLowerCase().trim();var nSel=Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}).length;
   var h='<div class="tiny" style="font-weight:700;margin-bottom:6px">Atribuir pessoas aos times</div>'
-   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><input id="tas_q" placeholder="🔎 Buscar pessoa…" value="'+esc(_tAs.q)+'" oninput="_tAs.q=this.value;_tAsPinta()" style="flex:1 1 180px;min-width:0;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:7px">'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><input id="tas_q" type="search" autocomplete="off" placeholder="🔎 Buscar pessoa…" value="'+esc(_tAs.q)+'" oninput="_tAs.q=this.value;_tAsPinta()" style="flex:1 1 180px;min-width:0;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:7px">'
    +'<span class="tiny" style="color:var(--mut)">Clique nas pessoas para selecionar'+(window.matchMedia&&matchMedia("(pointer:fine)").matches?' ou arraste para outro time':'')+'.</span></div>'
    +'<div id="tas_bar" style="display:'+(nSel?'flex':'none')+';gap:8px;flex-wrap:wrap;align-items:center;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:7px 10px;margin-bottom:8px;position:sticky;top:0;z-index:2"><b id="tas_n" style="color:#3730a3">'+nSel+' selecionada(s)</b><span class="tiny">mover para</span><select id="tas_dest" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">'+cols.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>';}).join("")+'</select><button class="btn primary" style="padding:5px 12px;font-size:13px" onclick="_tAsMover()">Mover</button><button class="btn ghost" style="padding:5px 10px;font-size:13px" onclick="_tAs.sel={};renderTurmas()">Limpar seleção</button></div>'
    +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">';
