@@ -656,14 +656,14 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.107</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.108</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
   <div class="mbox">
     <button class="xbtn" onclick="closeAbout()">Fechar ✕</button>
     <h2>Gera Escalas</h2>
-    <p class="muted">Escalas de plantão, turno e giro · Versão 13.107 · 2026</p>
+    <p class="muted">Escalas de plantão, turno e giro · Versão 13.108 · 2026</p>
 
     <h3>Autoria e direitos autorais</h3>
     <p>© 2026 <b>Gera Escalas</b> — desenvolvido por Luís Cesar. Todos os direitos reservados.</p>
@@ -941,11 +941,65 @@ function facultativosFederais(y){var P=_pascoa(y);return [
   {data:y+"-10-28",nome:"Dia do Servidor Público",tipo:"facultativo"},{data:y+"-12-24",nome:"Véspera de Natal",tipo:"facultativo"},{data:y+"-12-31",nome:"Véspera de Ano-Novo",tipo:"facultativo"}];}
 /* Feriados estaduais e municipais cadastrados (amplie aqui: UF -> {nome, fer:[mês(0-11),dia,nome], cidades:{...}}) */
 var REGIOES_FER={
+  AC:{nome:"Acre",fer:[[0,20,"Dia do Católico"],[0,23,"Dia do Evangélico"],[2,8,"Dia Internacional da Mulher"],[5,15,"Aniversário do Acre"],[8,5,"Dia da Amazônia"],[10,17,"Tratado de Petrópolis"]],
+      cidades:{"Rio Branco":{fer:[[11,28,"Aniversário de Rio Branco"]]}}},
   AL:{nome:"Alagoas",fer:[[5,24,"São João"],[5,29,"São Pedro"],[8,16,"Emancipação Política de Alagoas"],[10,30,"Dia Estadual do Evangélico"]],
-      cidades:{"Maceió":{fer:[[7,27,"Nossa Senhora dos Prazeres"],[11,8,"Nossa Senhora da Conceição"]],moveis:[[60,"Corpus Christi"]],fac:[[-3,"Quinta-feira Santa"]]}}}
+      cidades:{"Maceió":{fer:[[7,27,"Nossa Senhora dos Prazeres"],[11,8,"Nossa Senhora da Conceição"]],moveis:[[60,"Corpus Christi"]],fac:[[-3,"Quinta-feira Santa"]]}}},
+  AP:{nome:"Amapá",fer:[[2,19,"São José"],[4,15,"Dia de Cabralzinho"],[8,13,"Criação do Território Federal do Amapá"]],
+      cidades:{"Macapá":{fer:[[1,4,"Aniversário de Macapá"]]}}},
+  AM:{nome:"Amazonas",fer:[[8,5,"Elevação do Amazonas à categoria de Província"]],
+      cidades:{"Manaus":{fer:[[9,24,"Aniversário de Manaus"],[11,8,"Nossa Senhora da Conceição"]],moveis:[[-47,"Carnaval (terça)"]]}}},
+  BA:{nome:"Bahia",fer:[[6,2,"Independência da Bahia"]],
+      cidades:{"Salvador":{fer:[[5,24,"São João"],[11,8,"Nossa Senhora da Conceição da Praia"]]}}},
+  CE:{nome:"Ceará",fer:[[2,25,"Data Magna do Ceará"]],facFix:[[2,19,"São José"]],
+      cidades:{"Fortaleza":{fer:[[2,19,"São José"],[7,15,"Nossa Senhora da Assunção"]]}}},
+  DF:{nome:"Distrito Federal",fer:[[3,21,"Fundação de Brasília"],[10,30,"Dia do Evangélico"]]},
+  ES:{nome:"Espírito Santo",moveis:[[8,"Nossa Senhora da Penha"]],
+      cidades:{"Vitória":{fer:[[8,8,"Nossa Senhora da Vitória (aniversário de Vitória)"]]}}},
+  GO:{nome:"Goiás",fer:[],
+      cidades:{"Goiânia":{fer:[[4,24,"Nossa Senhora Auxiliadora"],[9,24,"Aniversário de Goiânia"]]}}},
+  MA:{nome:"Maranhão",fer:[[6,28,"Adesão do Maranhão à Independência"]],
+      cidades:{"São Luís":{fer:[[5,29,"São Pedro"],[8,8,"Aniversário de São Luís"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  MT:{nome:"Mato Grosso",fer:[],
+      cidades:{"Cuiabá":{fer:[[3,8,"Aniversário de Cuiabá"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  MS:{nome:"Mato Grosso do Sul",fer:[[9,11,"Criação do Estado de Mato Grosso do Sul"]],
+      cidades:{"Campo Grande":{fer:[[5,13,"Santo Antônio"],[7,26,"Aniversário de Campo Grande"]]}}},
+  MG:{nome:"Minas Gerais",fer:[[3,21,"Data Magna de Minas Gerais"]],
+      cidades:{"Belo Horizonte":{fer:[[7,15,"Assunção de Nossa Senhora"],[11,8,"Imaculada Conceição"]]}}},
+  PA:{nome:"Pará",fer:[[7,15,"Adesão do Pará à Independência"]],
+      cidades:{"Belém":{fer:[[11,8,"Nossa Senhora da Conceição"]]}}},
+  PB:{nome:"Paraíba",fer:[[7,5,"Fundação do Estado da Paraíba"]],
+      cidades:{"João Pessoa":{fer:[[5,24,"São João"],[7,5,"Nossa Senhora das Neves (aniversário da cidade)"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  PR:{nome:"Paraná",fer:[],
+      cidades:{"Curitiba":{fer:[[8,8,"Nossa Senhora da Luz dos Pinhais"]]}}},
+  PE:{nome:"Pernambuco",fer:[[2,6,"Data Magna de Pernambuco"]],
+      cidades:{"Recife":{fer:[[5,24,"São João"],[6,16,"Nossa Senhora do Carmo"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  PI:{nome:"Piauí",fer:[[9,19,"Dia do Piauí"]],
+      cidades:{"Teresina":{fer:[[7,16,"Aniversário de Teresina"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  RJ:{nome:"Rio de Janeiro",fer:[[3,23,"Dia de São Jorge"]],moveis:[[-47,"Carnaval (terça)"],[60,"Corpus Christi"]],extra:function(y){var d=new Date(y,9,1);while(d.getDay()!==1)d=addDays(d,1);return [{data:ymd(addDays(d,14)),nome:"Dia do Comerciário (só para o comércio)",tipo:"facultativo"}];},
+      cidades:{"Rio de Janeiro":{fer:[[0,20,"São Sebastião"]]}}},
+  RN:{nome:"Rio Grande do Norte",fer:[[9,3,"Mártires de Cunhaú e Uruaçu"]],
+      cidades:{"Natal":{fer:[[0,6,"Santos Reis"],[10,21,"Nossa Senhora da Apresentação"]]}}},
+  RS:{nome:"Rio Grande do Sul",fer:[[8,20,"Revolução Farroupilha"]],
+      cidades:{"Porto Alegre":{fer:[[1,2,"Nossa Senhora dos Navegantes"]]}}},
+  RO:{nome:"Rondônia",fer:[[0,4,"Criação do Estado de Rondônia"],[5,18,"Dia do Evangélico"]],
+      cidades:{"Porto Velho":{fer:[[0,24,"Instalação do município"],[4,24,"Nossa Senhora Auxiliadora"],[9,2,"Criação do município"]]}}},
+  RR:{nome:"Roraima",fer:[[9,5,"Criação do Estado de Roraima"]],
+      cidades:{"Boa Vista":{fer:[[0,20,"São Sebastião"],[5,29,"São Pedro"],[6,9,"Aniversário de Boa Vista"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  SC:{nome:"Santa Catarina",fer:[[7,11,"Data Magna de Santa Catarina","dom"]],
+      cidades:{"Florianópolis":{fer:[[2,23,"Aniversário de Florianópolis"]]}}},
+  SP:{nome:"São Paulo",fer:[[6,9,"Revolução Constitucionalista"]],
+      cidades:{"São Paulo":{fer:[[0,25,"Aniversário de São Paulo"]]}}},
+  SE:{nome:"Sergipe",fer:[[6,8,"Emancipação Política de Sergipe"]],
+      cidades:{"Aracaju":{fer:[[2,17,"Aniversário de Aracaju"],[5,24,"São João"],[11,8,"Nossa Senhora da Conceição"]]}}},
+  TO:{nome:"Tocantins",fer:[[7,15,"Senhor do Bonfim"],[8,8,"Nossa Senhora da Natividade"],[9,5,"Criação do Estado do Tocantins"]],
+      cidades:{"Palmas":{fer:[[2,19,"São José"],[4,20,"Aniversário de Palmas"]]}}}
 };
 function feriadosRegiao(y,uf,cidade){var out=[];var R=REGIOES_FER[uf];if(!R)return out;var P=_pascoa(y);var dd=function(m,d){return y+"-"+pad(m+1)+"-"+pad(d);};
-  (R.fer||[]).forEach(function(x){out.push({data:dd(x[0],x[1]),nome:x[2],tipo:"estadual"});});
+  (R.fer||[]).forEach(function(x){var dt=new Date(y,x[0],x[1]);var nm=x[2];if(x[3]==="dom"&&dt.getDay()!==0){while(dt.getDay()!==0)dt=addDays(dt,1);nm+=" (transferido para domingo)";}out.push({data:ymd(dt),nome:nm,tipo:"estadual"});});
+  (R.moveis||[]).forEach(function(x){out.push({data:ymd(addDays(P,x[0])),nome:x[1],tipo:"estadual"});});
+  (R.facFix||[]).forEach(function(x){out.push({data:dd(x[0],x[1]),nome:x[2],tipo:"facultativo"});});
+  if(typeof R.extra==="function"){try{out=out.concat(R.extra(y));}catch(e){}}
   var C=cidade&&R.cidades&&R.cidades[cidade];
   if(C){(C.fer||[]).forEach(function(x){out.push({data:dd(x[0],x[1]),nome:x[2],tipo:"municipal"});});
     (C.moveis||[]).forEach(function(x){out.push({data:ymd(addDays(P,x[0])),nome:x[1],tipo:"municipal"});});
@@ -3033,7 +3087,8 @@ function showErro(msg){document.getElementById("erro").innerHTML=msg?('<div clas
 function showMsg(msg){document.getElementById("erro").innerHTML=msg?('<div class="note">ℹ '+esc(msg)+'</div>'):"";}
 
 /* ===== GERAR ===== */
-function gerar(){if(!isAdmin())return;if(bloqueadoPro())return;_btnLoad("btngerar",_gerarCore);}
+function _ferAutoAno(){try{if(!state.config.ferAuto&&!(state.config.feriados||[]).some(function(f){return f&&f.tipo;}))return;var y=parseInt((document.getElementById("ano")||{}).value,10);if(!(y>2000))return;var tem=(state.config.feriados||[]).some(function(f){return String(f.data||f).slice(0,4)===String(y);});if(!tem){var n=ferAddAno(y,true);if(n&&typeof toast==="function")toast("🗓 Feriados de "+y+" carregados automaticamente ("+n+").");}}catch(e){}}
+function gerar(){if(!isAdmin())return;if(bloqueadoPro())return;_ferAutoAno();_btnLoad("btngerar",_gerarCore);}
 // Confere, ANTES de gerar, se o descanso dominical cabe no efetivo/teto/cota. Devolve {ok} ou {ok:false,msg}.
 function _preflightDomingo(cfg,year,month){
   var N=new Date(year,month+1,0).getDate(),nDom=0;
@@ -4310,30 +4365,35 @@ function addFeriadosNacionais(){var ym=_fatYearMonth();var nac=feriadosNacionais
 function addFeriado(){var inp=document.getElementById("fat_newfer");if(!inp||!inp.value)return;var nome=((document.getElementById("fat_newfernome")||{}).value||"Feriado").trim();var cur=state.config.feriados||[];if(!cur.some(function(f){return (f.data||f)===inp.value;}))cur.push({data:inp.value,nome:nome});state.config.feriados=cur;saveConfig();_fatRecalc();_fatBuild();}
 function removeFeriado(data){state.config.feriados=(state.config.feriados||[]).filter(function(f){return (f.data||f)!==data;});saveConfig();_fatRecalc();_fatBuild();}
 /* ----- Editor GERAL de feriados (todos os tipos de escala) ----- */
-function openFeriados(){if(!isAdmin())return;var old=document.getElementById("ferModal");if(old)old.remove();var mo=document.createElement("div");mo.id="ferModal";mo.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px";mo.innerHTML='<div style="background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0;font-size:16px">\uD83D\uDDD3 Feriados</h3><button class="btn ghost" onclick="(function(){var m=document.getElementById(\'ferModal\');if(m)m.remove();})()">Fechar</button></div><p class="tiny" style="color:var(--mut);margin:0 0 10px">Feriados aparecem nas escalas com \u2605 e pontos facultativos com \u25C7. Escolha o estado e o munic\u00edpio para incluir os feriados locais.</p><div id="ferBody"></div></div>';mo.addEventListener("click",function(e){if(e.target===mo)mo.remove();});document.body.appendChild(mo);_ferBuild();}
+function openFeriados(){if(!isAdmin())return;_ferAnoSel=null;var old=document.getElementById("ferModal");if(old)old.remove();var mo=document.createElement("div");mo.id="ferModal";mo.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px";mo.innerHTML='<div style="background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0;font-size:16px">\uD83D\uDDD3 Feriados</h3><button class="btn ghost" onclick="(function(){var m=document.getElementById(\'ferModal\');if(m)m.remove();})()">Fechar</button></div><p class="tiny" style="color:var(--mut);margin:0 0 10px">Feriados aparecem nas escalas com \u2605 e pontos facultativos com \u25C7. Escolha o estado e o munic\u00edpio para incluir os feriados locais.</p><div id="ferBody"></div></div>';mo.addEventListener("click",function(e){if(e.target===mo)mo.remove();});document.body.appendChild(mo);_ferBuild();}
 var _FER_TIPO={nacional:["Nacional","#1d4ed8","#dbeafe"],estadual:["Estadual","#047857","#d1fae5"],municipal:["Municipal","#7c3aed","#ede9fe"],facultativo:["Ponto facultativo","#92400e","#fef3c7"]};
 function _ferBadge(t){var x=_FER_TIPO[t]||["Feriado","#334155","#e2e8f0"];return '<span style="font-size:11px;font-weight:700;color:'+x[1]+';background:'+x[2]+';border-radius:99px;padding:1px 8px;white-space:nowrap">'+x[0]+'</span>';}
-function _ferBuild(){var el=document.getElementById("ferBody");if(!el)return;var y=(state.schedule&&state.schedule.year)||(new Date().getFullYear());
+function _ferAnoPadrao(){var a=parseInt((document.getElementById("ano")||{}).value,10);if(a>2000&&a<2100)return a;return (state.schedule&&state.schedule.year)||(new Date().getFullYear());}
+var _ferAnoSel=null;function ferSetAno(v){_ferAnoSel=parseInt(v,10)||null;_ferBuild();}
+function _ferBuild(){var el=document.getElementById("ferBody");if(!el)return;var y=_ferAnoSel||_ferAnoPadrao();
   var uf=state.config.ferUF||"",cid=state.config.ferCidade||"";
-  var ufOpts='<option value="">— só nacionais —</option>'+Object.keys(REGIOES_FER).map(function(k){return '<option value="'+k+'"'+(k===uf?' selected':'')+'>'+esc(REGIOES_FER[k].nome)+'</option>';}).join("");
+  var ufOpts='<option value="">— só nacionais —</option>'+Object.keys(REGIOES_FER).sort(function(a,b){return REGIOES_FER[a].nome.localeCompare(REGIOES_FER[b].nome,'pt');}).map(function(k){return '<option value="'+k+'"'+(k===uf?' selected':'')+'>'+esc(REGIOES_FER[k].nome)+' ('+k+')</option>';}).join("");
   var cids=(uf&&REGIOES_FER[uf]&&REGIOES_FER[uf].cidades)?Object.keys(REGIOES_FER[uf].cidades):[];
   var cidOpts='<option value="">— nenhuma —</option>'+cids.map(function(c){return '<option value="'+esc(c)+'"'+(c===cid?' selected':'')+'>'+esc(c)+'</option>';}).join("");
   var sel='font:inherit;padding:5px 7px;border:1px solid var(--line2);border-radius:7px;width:100%';
-  var cur=(state.config.feriados||[]).slice().sort(function(a,b){return (a.data||a)<(b.data||b)?-1:1;});
+  var _all=(state.config.feriados||[]).slice().sort(function(a,b){return (a.data||a)<(b.data||b)?-1:1;});var _anos={};_all.forEach(function(f){var yy=String(f.data||f).slice(0,4);_anos[yy]=(_anos[yy]||0)+1;});
+  var cur=_all.filter(function(f){return String(f.data||f).slice(0,4)===String(y);});
+  var _yOpts=[];for(var _yy=y-2;_yy<=y+3;_yy++)_yOpts.push(_yy);Object.keys(_anos).forEach(function(k){if(_yOpts.indexOf(+k)<0)_yOpts.push(+k);});_yOpts.sort();
+  var _anoSel='<label class="tiny" style="display:flex;align-items:center;gap:6px;font-weight:700">Ano <select id="fer_ano" onchange="ferSetAno(this.value)" style="font:inherit;padding:4px 7px;border:1px solid var(--line2);border-radius:7px">'+_yOpts.map(function(a){return '<option value="'+a+'"'+(a===y?' selected':'')+'>'+a+(_anos[a]?' ('+_anos[a]+')':'')+'</option>';}).join("")+'</select></label>';
   var rows=cur.map(function(f){var d=f.data||f;var dt=parseYmd(d);var fecha=!!(f&&f.fecha);var tp=(f&&f.tipo)||"";var fac=tp==="facultativo";
     var tipoSel='<select onchange="ferSetTipo(\''+d+'\',this.value)" title="Tipo" style="font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line2);border-radius:6px">'+[["","Feriado"],["nacional","Nacional"],["estadual","Estadual"],["municipal","Municipal"],["facultativo","Ponto facultativo"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===tp?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>';
     var chk=fac?('<label class="tiny" style="display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;color:'+(fecha?'#b91c1c':'#92400e')+'"><input type="checkbox" '+(fecha?'checked':'')+' onchange="ferToggleFunciona(\''+d+'\')"> '+(fecha?'empresa vai folgar':'dia normal de trabalho')+'</label>')
       :('<label class="tiny" style="display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;color:'+(fecha?'#b91c1c':'#15803d')+'"><input type="checkbox" '+(fecha?'':'checked')+' onchange="ferToggleFunciona(\''+d+'\')"> '+(fecha?'fechado':'empresa funciona')+'</label>');
-    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px 10px;border-bottom:1px solid var(--line);padding:7px 0;flex-wrap:wrap"><span style="flex:1 1 170px;min-width:0"><b>'+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'/'+dt.getFullYear()+'</b> — '+esc(f.nome||"Feriado")+' '+_ferBadge(tp)+'</span>'+tipoSel+chk+'<button class="btn ghost" style="padding:2px 8px;font-size:12px" onclick="ferRemove(\''+d+'\')">remover</button></div>';}).join("")||'<p class="tiny" style="color:var(--mut)">Nenhum feriado cadastrado.</p>';
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px 10px;border-bottom:1px solid var(--line);padding:7px 0;flex-wrap:wrap"><span style="flex:1 1 170px;min-width:0"><b>'+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'/'+dt.getFullYear()+'</b> — '+esc(f.nome||"Feriado")+' '+_ferBadge(tp)+'</span>'+tipoSel+chk+'<button class="btn ghost" style="padding:2px 8px;font-size:12px" onclick="ferRemove(\''+d+'\')">remover</button></div>';}).join("")||'<p class="tiny" style="color:var(--mut)">Nenhum feriado cadastrado em '+y+'. Clique no botão azul acima para carregar.</p>';
   var nF=cur.filter(function(f){return !(f&&f.tipo==="facultativo");}).length,nP=cur.length-nF;
   el.innerHTML='<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#f8fafc">'
-   +'<div class="tiny" style="font-weight:700;margin-bottom:6px">Onde fica a empresa</div>'
+   +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><span class="tiny" style="font-weight:700">Onde fica a empresa</span>'+_anoSel+'</div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label class="tiny">Estado<select id="fer_uf" onchange="ferSetRegiao()" style="'+sel+'">'+ufOpts+'</select></label><label class="tiny">Município<select id="fer_cid" onchange="ferSetRegiao()" style="'+sel+'"'+(cids.length?'':' disabled')+'>'+cidOpts+'</select></label></div>'
    +'<button class="btn primary" style="padding:7px 12px;font-size:13px;width:100%" onclick="ferAddAno('+y+')">+ Feriados e pontos facultativos de '+y+(uf?' ('+esc(REGIOES_FER[uf].nome)+(cid?' / '+esc(cid):'')+')':' (nacionais)')+'</button>'
    +'<div class="tiny" style="color:var(--mut);margin-top:6px;line-height:1.4">Nacionais, estaduais e municipais entram como <b>feriado</b>. Carnaval, Quarta de Cinzas, Corpus Christi (quando não é feriado local), Dia do Servidor e vésperas de Natal e Ano-Novo entram como <b>ponto facultativo</b>: dia normal de trabalho, a menos que você marque que a empresa vai folgar. Estado ou cidade que não está na lista: adicione as datas abaixo.</div></div>'
    +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><label class="fld" style="flex:1 1 130px;margin:0"><span class="tiny">Data</span><input type="date" id="fer_new"></label><label class="fld" style="flex:2 1 150px;margin:0"><span class="tiny">Nome</span><input type="text" id="fer_newnome" placeholder="Ex.: Padroeira da cidade"></label><label class="fld" style="flex:1 1 120px;margin:0"><span class="tiny">Tipo</span><select id="fer_newtipo" style="'+sel+'"><option value="municipal">Municipal</option><option value="estadual">Estadual</option><option value="nacional">Nacional</option><option value="facultativo">Ponto facultativo</option></select></label><button class="btn ghost" style="padding:8px 12px" onclick="ferAddCustom()">Adicionar</button></div>'
    +'<div style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px"><div class="tiny" style="font-weight:700;margin-bottom:5px">Quando alguém <b>trabalha</b> num feriado (empresa funciona):</div><label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:4px"><input type="checkbox" id="fer_comp" '+((state.config.ferComp)?'checked':'')+' onchange="ferSetOpc()"> dar <b>folga compensatória</b> em outro dia (escala de folga)</label><label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="fer_dobro" '+((state.config.ferDobro)?'checked':'')+' onchange="ferSetOpc()"> marcar <b>pagamento em dobro</b> no resumo (p/ o RH)</label></div>'
-   +'<div class="tiny" style="font-weight:700;margin:4px 0">'+nF+' feriado(s) · '+nP+' ponto(s) facultativo(s)</div><div>'+rows+'</div>';}
+   +'<div class="tiny" style="font-weight:700;margin:4px 0">'+y+': '+nF+' feriado(s) · '+nP+' ponto(s) facultativo(s)'+(Object.keys(_anos).filter(function(k){return k!==String(y);}).length?' <span style="font-weight:400;color:var(--mut)">· outros anos: '+Object.keys(_anos).filter(function(k){return k!==String(y);}).sort().map(function(k){return k+' ('+_anos[k]+')';}).join(', ')+'</span>':'')+'</div><div>'+rows+'</div>';}
 function ferSetRegiao(){var u=document.getElementById("fer_uf"),c=document.getElementById("fer_cid");var nu=u?u.value:"";if(nu!==(state.config.ferUF||""))state.config.ferCidade="";else state.config.ferCidade=c?c.value:"";state.config.ferUF=nu;
   if(nu&&!state.config.ferCidade){var cs=Object.keys((REGIOES_FER[nu]||{}).cidades||{});if(cs.length===1)state.config.ferCidade=cs[0];}saveConfig();_ferBuild();}
 function ferAddAno(y){var lista=feriadosNacionais(y).concat(feriadosRegiao(y,state.config.ferUF||"",state.config.ferCidade||""));
@@ -4341,7 +4401,7 @@ function ferAddAno(y){var lista=feriadosNacionais(y).concat(feriadosRegiao(y,sta
   facultativosFederais(y).forEach(function(f){if(!ehFerLocal[f.data])lista.push(f);});
   var cur=state.config.feriados||[];var byD={};cur.forEach(function(f,i){if(typeof f==="string"){cur[i]={data:f,nome:"Feriado"};f=cur[i];}byD[f.data]=f;});
   var add=0,upd=0;lista.forEach(function(f){var ex=byD[f.data];if(!ex){cur.push(f);byD[f.data]=f;add++;}else if(!ex.tipo||(ex.tipo==="facultativo"&&f.tipo!=="facultativo")){ex.tipo=f.tipo;if(!ex.nome||ex.nome==="Feriado")ex.nome=f.nome;upd++;}});
-  state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
+  state.config.feriados=cur;state.config.ferAuto=true;saveConfig();if(arguments[1])return add;_ferBuild();_ferRefresh();}
 function ferSetTipo(d,t){var cur=state.config.feriados||[];cur.forEach(function(f,i){if((f.data||f)===d){if(typeof f==="string"){cur[i]={data:f,nome:"Feriado"};f=cur[i];}f.tipo=t||undefined;}});state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
 function ferSetOpc(){var c=document.getElementById("fer_comp"),d=document.getElementById("fer_dobro");state.config.ferComp=!!(c&&c.checked);state.config.ferDobro=!!(d&&d.checked);saveConfig();_ferBuild();_ferRefresh();}
 function ferToggleFunciona(d){var cur=state.config.feriados||[];for(var i=0;i<cur.length;i++){var it=cur[i];var dd=(typeof it==="string")?it:it.data;if(dd===d){if(typeof it==="string"){cur[i]={data:it,nome:"Feriado",fecha:true};}else{it.fecha=!it.fecha;}break;}}state.config.feriados=cur;saveConfig();_ferBuild();_ferRefresh();}
