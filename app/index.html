@@ -653,7 +653,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.120</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.121</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -3790,7 +3790,8 @@ function _gradeFolgaTabela(fs,lista){
       var _cbg=_expd?'':_cover?';background:#fef3c7':(_efCob?';background:#fef9c3':'');
       var _covEf=null;if(_cover&&res.cobertura&&res.cobertura[gd2]){var _cbm=res.cobertura[gd2];for(var _ck in _cbm){if(String(_cbm[_ck])===String(m.id)){_covEf=byMil(_ck);break;}}}
       var _tip=_fer?'Férias':(_ate?'Atestado/afastado':(_expd?'Em serviço (expediente)':_cover?(_covEf?('Cobrindo a folga de: '+((_covEf.posto?_covEf.posto+' ':'')+(_covEf.nome||''))):'De reserva (sem folga para cobrir neste dia)'):(_fol?(_efCob?('Folga coberta por: '+((byMil(res.cobertura[gd2][m.id])||{}).nome||'—')):'Folga'):'Em serviço')));
-      var cell=_fer?'<span style="font-size:'+_em+'px">🏖️</span>':(_ate?'<span style="font-size:'+_em+'px">🩹</span>':(_expd?'<b style="color:#16a34a">S</b>':_cover?'<b style="color:#b45309">C</b>':(_fol?'<b style="color:#2563eb">F</b>':'<b style="color:#16a34a">S</b>')));
+      var cell=_fer?'<span style="font-size:'+_em+'px">🏖️</span>':(_ate?'<span style="font-size:'+_em+'px">🩹</span>':(_expd?'<b style="color:#16a34a">S</b>':_cover?'<b style="color:#b45309">C</b>':(_fol?(_ehFC(res,gd2,m.id)?'<b style="color:#0d9488">FC</b>':'<b style="color:#2563eb">F</b>'):'<b style="color:#16a34a">S</b>')));
+      if(_fol&&!_fer&&!_ate&&_ehFC(res,gd2,m.id))_tip='Folga compensatória';
       var _wd2=new Date(year,month,gd2).getDay();
       var _exc=((res.extras&&res.extras[gd2])||[]).filter(function(e){return String(e.id)===String(m.id);});
       var _exh=_exc.reduce(function(a,e){return a+(+e.horas||0);},0);
@@ -3803,7 +3804,7 @@ function _gradeFolgaTabela(fs,lista){
   });
   gh+='</tbody></table></div>';return gh;
 }
-function _gradeFolgaLegenda(){return '<div class="tiny" style="margin-top:6px;color:var(--mut)"><b style="color:#16a34a">S</b> serviço · <b style="color:#2563eb">F</b> folga · '+(_temExpediente()?'<b style="color:#b45309">C</b> cobrindo folga · ':'')+'<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado · <span style="background:#a16207;color:#fff;border-radius:3px;padding:0 4px">\u25C7</span> ponto facultativo · 🏖️ férias · 🩹 atestado · <b style="color:#ea580c">+Xh</b> hora extra'+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra</span>':'')+'</div>';}
+function _gradeFolgaLegenda(){return '<div class="tiny" style="margin-top:6px;color:var(--mut)"><b style="color:#16a34a">S</b> serviço · <b style="color:#2563eb">F</b> folga · '+(_temFC()?'<b style="color:#0d9488">FC</b> folga compensatória · ':'')+(_temExpediente()?'<b style="color:#b45309">C</b> cobrindo folga · ':'')+'<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado · <span style="background:#a16207;color:#fff;border-radius:3px;padding:0 4px">\u25C7</span> ponto facultativo · 🏖️ férias · 🩹 atestado · <b style="color:#ea580c">+Xh</b> hora extra'+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra</span>':'')+'</div>';}
 function setEscView(v){state._escView=v;renderSchedule();}
 function _medById(){var b={};(state.militares||[]).forEach(function(m){b[m.id]=m;});return b;}
 function _sobreArr(res,d){var v=res&&res.sobreaviso&&res.sobreaviso[d];return v==null?[]:(Array.isArray(v)?v:[v]);}
@@ -4044,7 +4045,7 @@ function _maxSeguidos(res,m){var sc=state.schedule;var c=0,mx=0;for(var d=1;d<=r
 function _pisoMin(disp,y,mo){/* Portaria MTE 2.141/2026: mínimo de repousos no mês = dias x 2 / 7, arredondado para cima (28 dias: 8; 29 a 31: 9). Antes de dez/2026: 1 por semana completa. */return (y*12+mo>=2026*12+11)?Math.ceil(2*disp/7):Math.floor(disp/7);}
 function _pisoRepouso(res,m){var sc=state.schedule,y=sc.year,mo=sc.month,disp=0,rep=0;for(var d=1;d<=res.N;d++){var dt=new Date(y,mo,d);if(isUnavailable(m,dt))continue;disp++;var of=(res.folga[d]||[]).some(function(x){return String(x.id)===String(m.id);});if(of&&!isFeriado(dt))rep++;}return {rep:rep,min:_pisoMin(disp,y,mo),disp:disp};}
 function _pisoFalta(res){if(!res||res.tipo!=="folga"||!res.folga||!res.stats)return [];var out=[];res.stats.forEach(function(s){if(!s.ref)return;var p=_pisoRepouso(res,s.ref);if(p.rep<p.min)out.push({m:s.ref,rep:p.rep,min:p.min});});return out;}
-function _seloOuAviso(res){if(state._hideSelo)return "";if(_escalaConforme(res))return _seloMarkup(res);var f=_pisoFalta(res);if(!f.length)return "";var nm=function(m){return esc((m.posto?m.posto+" ":"")+m.nome);};var lista=f.slice(0,12).map(function(x){return nm(x.m)+" ("+x.rep+" de "+x.min+")";}).join(", ")+(f.length>12?" e mais "+(f.length-12):"");return '<div style="margin:14px 0;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:12px 14px;color:#78350f;font-size:13.5px;line-height:1.5"><b>⚠ Folgas semanais abaixo do mínimo do mês</b><br>Pela Portaria MTE 2.141/2026, o mês precisa de pelo menos <b>'+f[0].min+' repousos semanais</b> por pessoa (feriado não conta como repouso semanal). Abaixo do mínimo: '+lista+'.<br><span style="color:#92400e">Dica: dê uma folga extra num dia útil, de preferência em ponto facultativo, ou ajuste o rodízio. O selo de conformidade só aparece quando todos atingem o mínimo.</span></div>';}
+function _seloOuAviso(res){if(state._hideSelo)return "";if(_escalaConforme(res))return _seloMarkup(res);var f=_pisoFalta(res);if(!f.length)return "";var nm=function(m){return esc((m.posto?m.posto+" ":"")+m.nome);};var lista=f.slice(0,12).map(function(x){return nm(x.m)+" ("+x.rep+" de "+x.min+")";}).join(", ")+(f.length>12?" e mais "+(f.length-12):"");return '<div style="margin:14px 0;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:12px 14px;color:#78350f;font-size:13.5px;line-height:1.5"><b>⚠ Folgas semanais abaixo do mínimo do mês</b><br>Pela Portaria MTE 2.141/2026, o mês precisa de pelo menos <b>'+f[0].min+' repousos semanais</b> por pessoa (feriado não conta como repouso semanal). Abaixo do mínimo: '+lista+'.<br><span style="color:#92400e">Insira folgas compensatórias: o Gera Escalas escolhe os dias (de preferência pontos facultativos) e mantém quem é do mesmo time folgando junto. Você também pode clicar numa célula para lançar uma folga compensatória manualmente.</span>'+(isAdmin()?'<div class="noprint" style="margin-top:10px"><button class="btn primary" onclick="fcInserirAuto()">➕ Inserir folgas compensatórias</button></div>':'')+'</div>';}
 function _escalaConforme(res){if(!res||!res.stats||!res.stats.length)return false;if(_pisoFalta(res).length)return false;var ll=limiteLegal(state.schedule.year,state.schedule.month);var clt=res.stats.filter(function(s){return (s.horas||0)>ll.mes||_semAcima(s,res,ll);});if(clt.length)return false;if(res.tipo==="folga"&&res.folga){var _lim=(_acordoOn(res)||(+((res.cfg||{}).trab)>=6))?6:5;if(res.stats.some(function(s){return s.ref&&_maxSeguidos(res,s.ref)>_lim;}))return false;}if(!_mulheresQuinzenal(res).ok)return false;var hDia=durHNet((res.cfg&&res.cfg.hIni)||"18:00",(res.cfg&&res.cfg.hFim)||"23:00",_ivMin(res.cfg));var tr=(res.cfg&&res.cfg.trab)||5;if(hDia*tr>ll.sem+0.1)return false;if(res.cfg&&res.cfg.domingo){if(!res.stats.every(function(s){return s.sunday||s.folgasTotal===0;}))return false;}if(!res.stats.every(function(s){return !((s.banco||0)>0);}))return false;return true;}
 function _seloMarkup(res){var ll=limiteLegal(state.schedule.year,state.schedule.month);var tr=(res.cfg&&res.cfg.trab)||5,fo=(res.cfg&&res.cfg.folga)||2;return '<div class="selo-lei"><div class="selo-ico">\u2713</div><div><div class="selo-t">Escala em conformidade com a nova lei</div><div class="selo-s"><b>EC 141/2026</b> \u00b7 escala <b>'+tr+'\u00d7'+fo+'</b> \u00b7 jornada semanal <b>\u2264 '+ll.sem+'h</b> \u00b7 <b>descanso dominical</b> garantido \u00b7 piso de folgas respeitado</div><div class="selo-by">Certificado por <b>Gera Escalas</b> \u00b7 geraescalas.com.br \u00b7 '+MESES[state.schedule.month]+'/'+state.schedule.year+'</div></div></div>';}
 function _celebrarConformidade(){
@@ -4223,8 +4224,9 @@ function _cellRender(){
   var tabs='<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">'
     +(_showFolg?('<button class="btn ghost" style="padding:6px 13px;font-size:13px'+(tab==="folg"?";background:#b45309;color:#fff":"")+'" onclick="_cellTab(\'folg\')">🔁 Folguista</button>'):"")
     +'<button class="btn ghost" style="padding:6px 13px;font-size:13px'+(tab==="he"?";background:var(--cbm,#4f46e5);color:#fff":"")+'" onclick="_cellTab(\'he\')">➕ Hora extra</button>'
-    +'<button class="btn ghost" style="padding:6px 13px;font-size:13px'+(tab==="perm"?";background:var(--cbm,#4f46e5);color:#fff":"")+'" onclick="_cellTab(\'perm\')">🔁 Permuta</button></div>';
-  var body=(tab==="folg"&&_showFolg)?_cellFolguistaBody(pid,day,res):((tab==="perm")?_cellPermBody(pid,day,isFolga,res):_cellHEBody(pid,day,res));
+    +'<button class="btn ghost" style="padding:6px 13px;font-size:13px'+(tab==="perm"?";background:var(--cbm,#4f46e5);color:#fff":"")+'" onclick="_cellTab(\'perm\')">🔁 Permuta</button>'
+    +'<button class="btn ghost" style="padding:6px 13px;font-size:13px'+(tab==="fc"?";background:#0d9488;color:#fff":"")+'" onclick="_cellTab(\'fc\')">🟩 Folga compensatória</button></div>';
+  var body=(tab==="fc")?_cellFCBody(pid,day,isFolga,res):((tab==="folg"&&_showFolg)?_cellFolguistaBody(pid,day,res):((tab==="perm")?_cellPermBody(pid,day,isFolga,res):_cellHEBody(pid,day,res)));
   document.getElementById("cellPanelBody").innerHTML=head+tabs+body;
 }
 function _cellFolguistaBody(pid,day,res){
@@ -6662,7 +6664,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.120) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.121) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6761,7 +6763,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.120): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.121): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6863,7 +6865,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.120) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.121) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6892,7 +6894,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.120) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.121) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6920,7 +6922,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.120) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.121) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -6993,7 +6995,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.120) */
+/* Período de teste: libera só a escala do mês atual (v13.121) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
@@ -7007,6 +7009,56 @@ function _testeNota(){var box=document.getElementById("contBox");if(!box)return;
   if(!n){n=document.createElement("div");n.id="testeNota";n.className="tiny noprint";n.style.cssText="margin:-4px 0 10px;padding:7px 10px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8";box.parentNode.insertBefore(n,box);}
   n.innerHTML='🎁 <b>Período de teste:</b> você pode gerar a escala de <b>'+MESES[h.getMonth()]+'/'+h.getFullYear()+'</b>. Os outros meses ficam liberados ao assinar.'+(isOwner()?' <a href="#" onclick="irParaAssinatura();return false" style="font-weight:700;color:#1d4ed8">Assinar</a>':'');}
 (function(){var _rb=renderProBanner;renderProBanner=function(){var r=_rb.apply(this,arguments);try{_testeNota();}catch(e){}return r;};try{_testeNota();}catch(e){}})();
+</script>
+
+<script>
+/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.121 ===== */
+function _ehFC(res,d,id){return !!(res&&res.fc&&res.fc[d]&&res.fc[d].some(function(x){return String(x)===String(id);}));}
+function _temFC(){var r=state.schedule&&state.schedule.result;if(!r||!r.fc)return false;return Object.keys(r.fc).some(function(k){return (r.fc[k]||[]).length;});}
+function _fcFolga(res,d,id){return (res.folga[d]||[]).some(function(x){return String(x.id)===String(id);});}
+function _fcGrupo(res,m){/* mesmo time + mesma sequência de folgas = folgam juntos */
+  if(!m.turmaId)return [m];var sig=function(x){var s="";for(var d=1;d<=res.N;d++)s+=_fcFolga(res,d,x.id)?"1":"0";return s;};var me=sig(m);
+  var g=(res.stats||[]).map(function(s){return s.ref;}).filter(function(x){return x&&x.turmaId===m.turmaId&&sig(x)===me;});return g.length?g:[m];}
+function _fcAdd(res,d,grupo){res.folga[d]=res.folga[d]||[];res.fc=res.fc||{};res.fc[d]=res.fc[d]||[];
+  grupo.forEach(function(x){if(!_fcFolga(res,d,x.id))res.folga[d].push(byMil(x.id)||x);if(res.fc[d].map(String).indexOf(String(x.id))<0)res.fc[d].push(x.id);});}
+function _fcDel(res,d,grupo){var ids=grupo.map(function(x){return String(x.id);});
+  res.folga[d]=(res.folga[d]||[]).filter(function(x){return ids.indexOf(String(x.id))<0;});
+  if(res.fc&&res.fc[d])res.fc[d]=res.fc[d].filter(function(x){return ids.indexOf(String(x))<0;});}
+function _fcMelhorDia(res,m){var sc=state.schedule,y=sc.year,mo=sc.month,N=res.N;var tot=(res.stats||[]).length||1;var w1=new Date(y,mo,1).getDay();
+  var run=[],c=0;for(var d=1;d<=N;d++){var o=_fcFolga(res,d,m.id)||isUnavailable(m,new Date(y,mo,d));c=o?0:c+1;run[d]=c;}
+  var runTot=[];for(var d=N;d>=1;d--){runTot[d]=run[d]?((d<N&&run[d+1])?runTot[d+1]:run[d]):0;}
+  var wkF={};for(var d=1;d<=N;d++){var k=Math.floor((d-1+w1)/7);wkF[k]=(wkF[k]||0)+((_fcFolga(res,d,m.id)&&!isFeriado(new Date(y,mo,d)))?1:0);}
+  var best=null,bs=-1e9;
+  for(var d=1;d<=N;d++){var dt=new Date(y,mo,d);if(_fcFolga(res,d,m.id)||isUnavailable(m,dt)||isFeriado(dt))continue;
+    var trab=(res.stats||[]).filter(function(s){return s.ref&&!_fcFolga(res,d,s.ref.id)&&!isUnavailable(s.ref,dt);}).length;
+    var sc2=(pontoFacultativo(dt)?100:0)+(2-Math.min(2,wkF[Math.floor((d-1+w1)/7)]))*25+runTot[d]*4+(trab/tot)*20-(dt.getDay()===6?8:0);
+    if(sc2>bs){bs=sc2;best=d;}}
+  return best;}
+function _fcAviso(t){try{if(typeof toast==="function")toast(t);else _cellMsg(t);}catch(e){}}
+function fcInserirAuto(){if(!isAdmin())return;var res=state.schedule&&state.schedule.result;if(!res||res.tipo!=="folga")return;
+  var falta=_pisoFalta(res);if(!falta.length){_fcAviso("Todos já atingem o mínimo de folgas ✓");return;}
+  var feitos={},add=0,dias=[];
+  falta.forEach(function(f){if(feitos[f.m.id])return;var g=_fcGrupo(res,f.m);g.forEach(function(x){feitos[x.id]=1;});
+    var need=f.min-f.rep,guard=0;while(need>0&&guard++<10){var d=_fcMelhorDia(res,f.m);if(!d)break;_fcAdd(res,d,g);add+=g.length;if(dias.indexOf(d)<0)dias.push(d);need--;}});
+  try{computeStatsFolga(res,state.militares,state.schedule.year,state.schedule.month);}catch(e){}
+  dias.sort(function(a,b){return a-b;});
+  try{log("Folgas compensatórias inseridas",add+" folga(s) · dias "+dias.map(pad).join(", "));}catch(e){}
+  saveSchedule();renderSchedule();
+  var rest=_pisoFalta(res).length;
+  _fcAviso(rest?("Inseridas "+add+" folga(s) compensatória(s). Ainda faltam folgas para "+rest+" pessoa(s): ajuste clicando nas células."):("✓ "+add+" folga(s) compensatória(s) inserida(s) · dias "+dias.map(pad).join(", ")));
+}
+function _cellFCBody(pid,day,isFolga,res){var m=byMil(pid)||{};var dt=new Date(state.schedule.year,state.schedule.month,day);var g=_fcGrupo(res,m);var tm=(g.length>1)?' e mais <b>'+(g.length-1)+'</b> do mesmo time (folgam juntos)':'';
+  var p=_pisoRepouso(res,m);var h='<div class="tiny" style="color:#6b7280;margin-bottom:8px">Repousos semanais no mês: <b style="color:'+(p.rep<p.min?'#b45309':'#047857')+'">'+p.rep+' de '+p.min+'</b> (feriado não conta).</div>';
+  if(_ehFC(res,day,pid))h+='<div style="font-size:13px;margin-bottom:8px">Este dia é uma <b style="color:#0d9488">folga compensatória</b> de <b>'+esc(m.nome||'')+'</b>'+tm+'.</div><button class="btn ghost" onclick="_cellFC(false)">Remover folga compensatória</button>';
+  else if(isFolga)h+='<div style="color:#6b7280;font-size:12.5px">Esta pessoa já está de <b>folga</b> neste dia. Escolha um dia em que ela esteja em serviço.</div>';
+  else if(isFeriado(dt))h+='<div style="color:#6b7280;font-size:12.5px">Dia de feriado: folga em feriado não conta como repouso semanal. Escolha outro dia.</div>';
+  else h+='<div style="font-size:13px;margin-bottom:8px">Dar <b style="color:#0d9488">folga compensatória</b> no dia <b>'+pad(day)+'</b> para <b>'+esc(m.nome||'')+'</b>'+tm+'.'+(pontoFacultativo(dt)?' <span style="color:#a16207">(ponto facultativo)</span>':'')+'</div><button class="btn primary" style="background:#0d9488" onclick="_cellFC(true)">Inserir folga compensatória</button>';
+  return h+'<div id="cp_msg" style="margin-top:8px;font-size:12.5px"></div>';}
+function _cellFC(on){if(!isAdmin())return;var s=state._cellSel;if(!s)return;var res=_multiT()?(_resForPid(s.pid)||state.schedule.result):state.schedule.result;var m=byMil(s.pid);if(!m)return;var g=_fcGrupo(res,m);
+  if(on)_fcAdd(res,s.day,g);else _fcDel(res,s.day,g);
+  computeStatsFolga(res,_cellMils(s.pid),state.schedule.year,state.schedule.month);
+  try{log(on?"Folga compensatória inserida":"Folga compensatória removida","dia "+s.day+" · "+g.map(function(x){return x.nome;}).join(", "));}catch(e){}
+  saveSchedule();renderSchedule();_cellRender();_cellMsg(on?"Folga compensatória inserida ✓":"Folga compensatória removida ✓","#15803d");}
 </script>
 </body>
 </html>
