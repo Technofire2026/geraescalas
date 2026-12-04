@@ -653,7 +653,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.119</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.120</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -4041,7 +4041,11 @@ function _mulheresQuinzenal(res){
 function _acordoOn(res){var c=(res&&res.cfg)||{};var fc=state.config.folgaCfg||{};return !!(c.acordo||fc.acordo);}
 function _semAcima(s,res,ll){if(_acordoOn(res)&&res&&res.N)return ((s.horas||0)*7/res.N)>ll.sem+0.05; /* acordo coletivo: limite semanal apurado na média do mês */return (s.maxSemH||0)>ll.sem;}
 function _maxSeguidos(res,m){var sc=state.schedule;var c=0,mx=0;for(var d=1;d<=res.N;d++){var off=(res.folga[d]||[]).some(function(x){return x.id===m.id;})||isUnavailable(m,new Date(sc.year,sc.month,d));if(off)c=0;else{c++;if(c>mx)mx=c;}}return mx;}
-function _escalaConforme(res){if(!res||!res.stats||!res.stats.length)return false;var ll=limiteLegal(state.schedule.year,state.schedule.month);var clt=res.stats.filter(function(s){return (s.horas||0)>ll.mes||_semAcima(s,res,ll);});if(clt.length)return false;if(res.tipo==="folga"&&res.folga){var _lim=(_acordoOn(res)||(+((res.cfg||{}).trab)>=6))?6:5;if(res.stats.some(function(s){return s.ref&&_maxSeguidos(res,s.ref)>_lim;}))return false;}if(!_mulheresQuinzenal(res).ok)return false;var hDia=durHNet((res.cfg&&res.cfg.hIni)||"18:00",(res.cfg&&res.cfg.hFim)||"23:00",_ivMin(res.cfg));var tr=(res.cfg&&res.cfg.trab)||5;if(hDia*tr>ll.sem+0.1)return false;if(res.cfg&&res.cfg.domingo){if(!res.stats.every(function(s){return s.sunday||s.folgasTotal===0;}))return false;}if(!res.stats.every(function(s){return !((s.banco||0)>0);}))return false;return true;}
+function _pisoMin(disp,y,mo){/* Portaria MTE 2.141/2026: mínimo de repousos no mês = dias x 2 / 7, arredondado para cima (28 dias: 8; 29 a 31: 9). Antes de dez/2026: 1 por semana completa. */return (y*12+mo>=2026*12+11)?Math.ceil(2*disp/7):Math.floor(disp/7);}
+function _pisoRepouso(res,m){var sc=state.schedule,y=sc.year,mo=sc.month,disp=0,rep=0;for(var d=1;d<=res.N;d++){var dt=new Date(y,mo,d);if(isUnavailable(m,dt))continue;disp++;var of=(res.folga[d]||[]).some(function(x){return String(x.id)===String(m.id);});if(of&&!isFeriado(dt))rep++;}return {rep:rep,min:_pisoMin(disp,y,mo),disp:disp};}
+function _pisoFalta(res){if(!res||res.tipo!=="folga"||!res.folga||!res.stats)return [];var out=[];res.stats.forEach(function(s){if(!s.ref)return;var p=_pisoRepouso(res,s.ref);if(p.rep<p.min)out.push({m:s.ref,rep:p.rep,min:p.min});});return out;}
+function _seloOuAviso(res){if(state._hideSelo)return "";if(_escalaConforme(res))return _seloMarkup(res);var f=_pisoFalta(res);if(!f.length)return "";var nm=function(m){return esc((m.posto?m.posto+" ":"")+m.nome);};var lista=f.slice(0,12).map(function(x){return nm(x.m)+" ("+x.rep+" de "+x.min+")";}).join(", ")+(f.length>12?" e mais "+(f.length-12):"");return '<div style="margin:14px 0;border:1.5px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:12px 14px;color:#78350f;font-size:13.5px;line-height:1.5"><b>⚠ Folgas semanais abaixo do mínimo do mês</b><br>Pela Portaria MTE 2.141/2026, o mês precisa de pelo menos <b>'+f[0].min+' repousos semanais</b> por pessoa (feriado não conta como repouso semanal). Abaixo do mínimo: '+lista+'.<br><span style="color:#92400e">Dica: dê uma folga extra num dia útil, de preferência em ponto facultativo, ou ajuste o rodízio. O selo de conformidade só aparece quando todos atingem o mínimo.</span></div>';}
+function _escalaConforme(res){if(!res||!res.stats||!res.stats.length)return false;if(_pisoFalta(res).length)return false;var ll=limiteLegal(state.schedule.year,state.schedule.month);var clt=res.stats.filter(function(s){return (s.horas||0)>ll.mes||_semAcima(s,res,ll);});if(clt.length)return false;if(res.tipo==="folga"&&res.folga){var _lim=(_acordoOn(res)||(+((res.cfg||{}).trab)>=6))?6:5;if(res.stats.some(function(s){return s.ref&&_maxSeguidos(res,s.ref)>_lim;}))return false;}if(!_mulheresQuinzenal(res).ok)return false;var hDia=durHNet((res.cfg&&res.cfg.hIni)||"18:00",(res.cfg&&res.cfg.hFim)||"23:00",_ivMin(res.cfg));var tr=(res.cfg&&res.cfg.trab)||5;if(hDia*tr>ll.sem+0.1)return false;if(res.cfg&&res.cfg.domingo){if(!res.stats.every(function(s){return s.sunday||s.folgasTotal===0;}))return false;}if(!res.stats.every(function(s){return !((s.banco||0)>0);}))return false;return true;}
 function _seloMarkup(res){var ll=limiteLegal(state.schedule.year,state.schedule.month);var tr=(res.cfg&&res.cfg.trab)||5,fo=(res.cfg&&res.cfg.folga)||2;return '<div class="selo-lei"><div class="selo-ico">\u2713</div><div><div class="selo-t">Escala em conformidade com a nova lei</div><div class="selo-s"><b>EC 141/2026</b> \u00b7 escala <b>'+tr+'\u00d7'+fo+'</b> \u00b7 jornada semanal <b>\u2264 '+ll.sem+'h</b> \u00b7 <b>descanso dominical</b> garantido \u00b7 piso de folgas respeitado</div><div class="selo-by">Certificado por <b>Gera Escalas</b> \u00b7 geraescalas.com.br \u00b7 '+MESES[state.schedule.month]+'/'+state.schedule.year+'</div></div></div>';}
 function _celebrarConformidade(){
   try{
@@ -4152,7 +4156,7 @@ function renderFolga(){
   if(_vw==="grade"){
     var gh=_gradeFolgaTabela(12)+_gradeFolgaLegenda();
     var _heTip=isAdmin()?'<div class="noprint" style="display:flex;align-items:center;gap:8px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13px">💡 <span><b>Hora extra & permuta na grade:</b> clique em qualquer dia da grade (na linha da pessoa) para lançar hora extra ou fazer permuta ali.</span></div>':'';
-    document.getElementById("escala").innerHTML=head+av+toggle+_heTip+gh+((!state._hideSelo&&_escalaConforme(res))?_seloMarkup(res):"")+signatureBlockHTML();
+    document.getElementById("escala").innerHTML=head+av+toggle+_heTip+gh+_seloOuAviso(res)+signatureBlockHTML();
     if(!state._hideSelo&&state._justGenerated&&_escalaConforme(res)){state._justGenerated=false;setTimeout(_celebrarConformidade,450);}
     var tlg=document.getElementById("turmasLegend");if(tlg)tlg.style.display="none";
     return;
@@ -4164,7 +4168,7 @@ function renderFolga(){
   for(var d2=1;d2<=res.N;d2++){var dt2=new Date(year,month,d2),wd2=dt2.getDay(),we2=(wd2===0||wd2===6);var nm2=(res.folga[d2]||[]).map(function(m){return esc((m.posto?m.posto+" ":"")+m.nome);}).join(", ")||"—";hc+='<div class="dcard'+(we2?" fds":"")+'"><div class="dcard-h"><span class="dcard-d">'+pad(d2)+'</span><span class="dcard-w">'+DIAS[wd2]+'</span></div><div class="dcard-g"><span class="dcard-lab">Folga(s)</span><span class="dcard-v">'+nm2+'</span></div></div>';}
   hc+='</div>';
   var resumo='<div class="card noprint" style="padding:12px;margin-top:10px"><div class="tiny" style="font-weight:700;margin-bottom:6px">Resumo de folgas no mês</div>'+(res.stats||[]).map(function(s){return '<div style="margin:2px 0">'+esc((s.ref.posto?s.ref.posto+" ":"")+s.ref.nome)+': <b>'+s.folgasTotal+'</b> folga(s) · '+s.trabalhados+' dia(s) trabalhado(s)'+((state.config&&state.config.ferDobro&&s.feriadosTrab)?(' · <span style="color:#b45309">'+s.feriadosTrab+' feriado(s) trab. (dobro)</span>'):"")+(s.sunday?"":' · <span style="color:#b45309">sem folga no domingo</span>')+'</div>';}).join("")+'</div>';
-  document.getElementById("escala").innerHTML=head+av+h+hc+resumo+((!state._hideSelo&&_escalaConforme(res))?_seloMarkup(res):"")+signatureBlockHTML();
+  document.getElementById("escala").innerHTML=head+av+h+hc+resumo+_seloOuAviso(res)+signatureBlockHTML();
   if(!state._hideSelo&&state._justGenerated&&_escalaConforme(res)){state._justGenerated=false;setTimeout(_celebrarConformidade,450);}
   var tl=document.getElementById("turmasLegend");if(tl)tl.style.display="none";
 }
@@ -6658,7 +6662,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.119) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.120) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6696,10 +6700,10 @@ function _confLinhas(grupoNome){
     if(!acordo&&semFalta)prob.push(semFalta+" semana(s) com menos de 2 folgas");
     if(fem&&mulherOn&&domTrab2)prob.push("trabalhou 2 domingos seguidos (art. 386)");
     if(sun.length&&!domFolga&&disp>=7)prob.push("nenhum domingo de folga");
-    var repMin=2*Math.floor(disp/7);if(rep<repMin)aten.push(rep+" repousos semanais no mês (mínimo "+repMin+": 2 por semana completa)");
+    var repMin=_pisoMin(disp,y,mo);if(rep<repMin)prob.push(rep+" repousos semanais no mês (mínimo "+repMin+"; feriado não conta)");
     if(ferTrab&&!state.config.ferComp)aten.push(ferTrab+" feriado(s) trabalhado(s): pagar em dobro ou compensar");
     var sit=prob.length?"fora":(aten.length?"atencao":"ok");
-    return {repMin:2*Math.floor(disp/7),m:m,grupo:grupoNome||(m.turmaId&&ts[m.turmaId])||"",dias:s.trabalhados||0,mx:mx,mxIni:mxIni,mxFim:mxFim,lim:lim,rep:rep,media:media,disp:disp,domFolga:domFolga,nDom:sun.length,fem:fem,domTrab2:domTrab2,ferTrab:ferTrab,hSem:hSem,hMes:hMes,sit:sit,motivos:prob.concat(aten)};
+    return {repMin:repMin,m:m,grupo:grupoNome||(m.turmaId&&ts[m.turmaId])||"",dias:s.trabalhados||0,mx:mx,mxIni:mxIni,mxFim:mxFim,lim:lim,rep:rep,media:media,disp:disp,domFolga:domFolga,nDom:sun.length,fem:fem,domTrab2:domTrab2,ferTrab:ferTrab,hSem:hSem,hMes:hMes,sit:sit,motivos:prob.concat(aten)};
   }).filter(Boolean);
 }
 function _relConformHTML(){
@@ -6730,7 +6734,7 @@ function _relConformHTML(){
       +'<td '+cel+'>'+badge(l.sit)+'</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);font-size:12px;color:#7c2d12;min-width:160px">'+esc(l.motivos.join("; "))+'</td></tr>';}).join("");
   var th=cols.map(function(c,i){return '<th style="padding:7px 8px;background:#1e1b4b;color:#fff;font-size:12px;'+(i===0?'text-align:left':'text-align:center')+';white-space:nowrap">'+esc(c)+'</th>';}).join("");
   var card=function(n,t,cor,bg){return '<div style="flex:1 1 120px;border-radius:10px;background:'+bg+';padding:10px 12px"><div style="font-size:22px;font-weight:800;color:'+cor+'">'+n+'</div><div class="tiny" style="color:'+cor+';font-weight:700">'+t+'</div></div>';};
-  var regras='<div class="tiny" style="color:var(--mut);line-height:1.5;margin:8px 0 10px"><b>Regras conferidas</b> ('+(acordo?'com acordo ou convenção coletiva de compensação':'regra geral, sem acordo coletivo')+'): até <b>'+(linhas[0]?linhas[0].lim:(acordo?6:5))+' dias seguidos</b>'+(acordo?' com folga no 7º':'')+'; '+(acordo?'média de <b>2 repousos por semana</b> no mês (mínimo de 2 por semana completa do mês)':'<b>2 folgas</b> em cada semana completa')+'; '+(acordo?'<b>42h</b> pela média semanal do mês':'até <b>'+ll.sem+'h</b> em cada semana')+' e até <b>'+ll.mes+'h</b> no mês; ao menos <b>1 domingo</b> de folga; mulheres sem <b>2 domingos seguidos</b> de trabalho (CLT art. 386); feriado trabalhado pago em dobro ou compensado (Lei 605/1949). Repouso semanal não inclui feriados. A sequência considera o fim do mês anterior quando a continuidade está ligada.</div>';
+  var regras='<div class="tiny" style="color:var(--mut);line-height:1.5;margin:8px 0 10px"><b>Regras conferidas</b> ('+(acordo?'com acordo ou convenção coletiva de compensação':'regra geral, sem acordo coletivo')+'): até <b>'+(linhas[0]?linhas[0].lim:(acordo?6:5))+' dias seguidos</b>'+(acordo?' com folga no 7º':'')+'; '+(acordo?'média de <b>2 repousos por semana</b> no mês (mínimo de repousos no mês: dias × 2 ÷ 7, arredondado para cima: 8 em meses de 28 dias e 9 nos de 29 a 31, Portaria MTE 2.141/2026)':'<b>2 folgas</b> em cada semana completa')+'; '+(acordo?'<b>42h</b> pela média semanal do mês':'até <b>'+ll.sem+'h</b> em cada semana')+' e até <b>'+ll.mes+'h</b> no mês; ao menos <b>1 domingo</b> de folga; mulheres sem <b>2 domingos seguidos</b> de trabalho (CLT art. 386); feriado trabalhado pago em dobro ou compensado (Lei 605/1949). Repouso semanal não inclui feriados. A sequência considera o fim do mês anterior quando a continuidade está ligada.</div>';
   var aviso=semSexo?'<div style="background:#fdf2f8;border:1px solid #fbcfe8;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:12.5px;color:#9d174d">♀ <b>'+semSexo+' pessoa(s) sem sexo informado</b> no cadastro. A regra da folga dominical das mulheres só é conferida para quem está marcado como <b>feminino</b>. Complete o cadastro para a conferência ficar completa.</div>':'';
   return '<div style="font-weight:800;color:#1e1b4b;font-size:15px;margin-bottom:4px">✅ Conformidade por pessoa — '+MESES[mo]+'/'+y+'</div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">'+card(nOk,"conforme(s)","#047857","#ecfdf5")+card(nAt,"com atenção","#b45309","#fffbeb")+card(nFo,"fora da regra","#b91c1c","#fef2f2")+'</div>'
@@ -6757,7 +6761,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.119): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.120): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6859,7 +6863,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.119) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.120) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6888,7 +6892,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.119) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.120) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6916,7 +6920,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.119) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.120) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -6989,7 +6993,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.119) */
+/* Período de teste: libera só a escala do mês atual (v13.120) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
