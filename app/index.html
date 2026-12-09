@@ -653,7 +653,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.123</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.124</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -6668,7 +6668,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.123) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.124) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6767,7 +6767,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.123): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.124): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6869,7 +6869,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.123) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.124) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6898,7 +6898,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.123) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.124) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6926,7 +6926,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.123) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.124) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -6999,7 +6999,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.123) */
+/* Período de teste: libera só a escala do mês atual (v13.124) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
@@ -7016,7 +7016,7 @@ function _testeNota(){var box=document.getElementById("contBox");if(!box)return;
 </script>
 
 <script>
-/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.123 ===== */
+/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.124 ===== */
 function _ehFC(res,d,id){return !!(res&&res.fc&&res.fc[d]&&res.fc[d].some(function(x){return String(x)===String(id);}));}
 function _temFC(){var r=state.schedule&&state.schedule.result;if(!r||!r.fc)return false;return Object.keys(r.fc).some(function(k){return (r.fc[k]||[]).length;});}
 function _fcFolga(res,d,id){return (res.folga[d]||[]).some(function(x){return String(x.id)===String(id);});}
@@ -7066,7 +7066,7 @@ function _cellFC(on){if(!isAdmin())return;var s=state._cellSel;if(!s)return;var 
 </script>
 
 <script>
-/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.123 ===== */
+/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.124 ===== */
 var _DSL2=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_DSN2=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _tfAtiva(fx){if(!fx)return false;if(fx.modo==="semana")return !!(((fx.sem||[]).length)||fx.ult);return !!(fx.ref&&fx.dias&&fx.dias.length);}
 function _tfUltimo(y,m,w){var N=new Date(y,m+1,0).getDate();for(var d=N;d>=1;d--){if(new Date(y,m,d).getDay()===w)return d;}return 0;}
@@ -7124,7 +7124,7 @@ body.ge-tour #waFab,body.ge-tour #geFab{display:none!important}
 <div id="geSpot"></div>
 <div id="geBubble"><span class="ge-svg"></span><div style="flex:1;min-width:0"><div class="gb-n" id="geNum"></div><div class="gb-t" id="geFalaTour"></div><div class="gb-a"><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" onclick="geSair()">Sair</button><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" id="geVoltar" onclick="gePasso(-1)">◀ Voltar</button><button class="btn primary" style="padding:5px 13px;font-size:12.5px" id="geProx" onclick="gePasso(1)">Próximo ▶</button></div></div></div>
 <script>
-/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.123 ===== */
+/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.124 ===== */
 var GE_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="15" width="46" height="41" rx="11" fill="#4f46e5"/><rect x="9" y="15" width="46" height="13" rx="7" fill="#3730a3"/><rect x="18" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="40" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="15" y="30" width="34" height="21" rx="7" fill="#fff"/><ellipse class="ge-eye" cx="25.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><ellipse class="ge-eye" cx="38.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><path d="M27 44.5q5 4.2 10 0" stroke="#1e1b4b" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="20" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><circle cx="44" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><path d="M55 33q6-2 6-9" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="61" cy="23" r="3" fill="#fbbf24"/></svg>';
 var _geEditor=function(){var p=document.getElementById("cfgEditor");if(p&&(p.style.display==="none"||!p.style.display))toggleCfgEditor();};
 var _geCfgOn=function(){var c=document.getElementById("configcard");if(c&&c.style.display==="none")openConfig();};
@@ -7187,10 +7187,20 @@ async function geEnviar(){var t=(document.getElementById("geTxt").value||"").tri
   try{localStorage.setItem("ge_assist_txt",t);}catch(e){}
   if(!db||!state.user||!state.user.uid){o.innerHTML='<div style="color:#b45309;font-size:13px">Entre na sua conta para eu poder entender o seu texto. Enquanto isso, escolha um caso pronto aqui embaixo.</div>';return;}
   b.disabled=true;b.textContent="⏳ Pensando…";fala.innerHTML="Hmm, deixa eu ler com calma e conferir com a lei… 🤔";o.innerHTML="";
-  var r;try{r=await db.functions.invoke("assistente-escala",{body:{texto:t,contexto:_geCtx(),formato:"tour"}});}catch(e){r={error:e};}
+  var r,data,det="";
+  for(var tent=1;tent<=2;tent++){
+    try{await db.auth.getSession();}catch(e){}
+    try{r=await db.functions.invoke("assistente-escala",{body:{texto:t,contexto:_geCtx(),formato:"tour"}});}catch(e){r={error:e};}
+    data=r&&r.data;det="";
+    if(r&&r.error){var er=r.error,ctx=er.context;det=(er.name||"Erro")+(ctx&&ctx.status?(" "+ctx.status):"")+": "+String(er.message||er).slice(0,120);
+      try{if(ctx&&ctx.clone){var tx=await ctx.clone().text();try{data=JSON.parse(tx);}catch(e2){det+=" · "+tx.slice(0,160);}}}catch(e){}}
+    if(typeof data==="string"){try{data=JSON.parse(data);}catch(e){det+=" · resposta: "+data.slice(0,160);data=null;}}
+    if(data&&!data.texto&&!data.erro&&(data.message||data.msg)){det+=" · "+String(data.message||data.msg).slice(0,140);}
+    if(data&&(data.texto||data.erro))break;
+    if(tent===1){fala.innerHTML="Só um instante, estou acordando… ⏳";await new Promise(function(rs){setTimeout(rs,2500);});}
+  }
   b.disabled=false;b.textContent="✨ Me mostre como fazer";
-  var data=r&&r.data;if(r&&r.error){try{var ctx=r.error.context;if(ctx&&ctx.json)data=await ctx.json();}catch(e){}}
-  if(!data||data.erro||!data.texto){fala.innerHTML="Ops, não consegui agora. 😕";o.innerHTML='<div style="color:#b91c1c;font-size:13px">'+esc((data&&data.erro)||"Tente de novo em instantes ou escolha um caso pronto.")+'</div>';return;}
+  if(!data||data.erro||!data.texto){fala.innerHTML="Ops, não consegui agora. 😕";o.innerHTML='<div style="color:#b91c1c;font-size:13px">'+esc((data&&data.erro)||"Tente de novo em instantes ou escolha um caso pronto.")+'</div>'+(det&&!(data&&data.erro)?'<div class="tiny" style="color:var(--mut);margin-top:4px">Detalhe técnico: '+esc(det)+'</div>':'');return;}
   if(data.limite)inf.textContent="Uso de hoje: "+data.usos+" de "+data.limite;
   var j=_geParse(data.texto);
   if(!j){fala.innerHTML="Montei o passo a passo em texto:";o.innerHTML='<div style="white-space:pre-wrap;font-size:13.5px;line-height:1.5;border:1px solid #c7d2fe;border-radius:12px;padding:10px 12px">'+esc(data.texto)+'</div>';return;}
