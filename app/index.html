@@ -653,7 +653,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.127</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.128</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -1183,7 +1183,7 @@ function applyPerms(){var admin=isAdmin();var cc=document.getElementById("config
 function _syncCadastroUI(){var admin=(typeof isAdmin==="function")&&isAdmin();var aa=document.getElementById("addActions");var fw=document.getElementById("addFormWrap");var aberto=!!(state&&state._cadAberto)&&admin;if(fw)fw.style.display=aberto?"":"none";if(aa)aa.style.display=(admin&&!aberto)?"":"none";}
 function abrirCadastro(){if(typeof isAdmin==="function"&&!isAdmin())return;state._cadAberto=true;_syncCadastroUI();var i=document.getElementById("nome");if(i)setTimeout(function(){try{i.focus();}catch(e){}},30);}
 function fecharCadastro(){state._cadAberto=false;_syncCadastroUI();}
-function renderUserbar(){var u=state.user;if(!u)return;var admin=(u.role==="admin"||u.role==="owner");var tag=(u.role==="gerente")?(' <span class="rotag" style="background:rgba(52,211,153,.22);color:#a7f3d0">Gerente'+((typeof _filialObj==="function"&&_filialObj())?(" · "+esc(_filialObj().nome)):"")+'</span>'):(u.role==="owner")?' <span class="rotag" style="background:rgba(231,199,102,.25);color:#ffe9a8">Proprietário</span>':(admin?'':(u.role==="membro"?' <span class="rotag">Funcionário</span>':' <span class="rotag">somente leitura</span>'));document.getElementById("userbar").innerHTML='<span class="who">'+esc((u.posto?u.posto+" ":"")+u.nome)+tag+'</span>'+'<button class="ubtn" title="Manual de uso" aria-label="Manual" onclick="openHelp()">📖 Manual</button><button class="ubtn" title="O Gê mostra na tela como montar a sua escala" aria-label="Ajuda do Gê" onclick="geAbrir()">🙋 Ajuda do Gê</button>'+'<button class="ubtn" title="Avisos" onclick="openNotif()">🔔'+(state.notifCount?(' <b style="color:#b91c1c">'+state.notifCount+'</b>'):'')+'</button>'+'<button class="ubtn" title="Permutas de serviço" onclick="openPermuta()">🔁 Permutas</button>'+(admin?'<button class="ubtn" title="Controle de ponto (quiosque facial)" onclick="openPonto()">🕒 Ponto</button>':'')+((isPlatformAdmin()&&admin)?'<button class="ubtn" title="Painel de clientes (dono)" onclick="openClientes()">👥 Clientes</button>':'')+((admin||u.role==="gerente")?'<button class="ubtn ico-only" title="Configurações" aria-label="Configurações" onclick="openConfig()">⚙</button>':'')+'<button class="ubtn ico-only" title="Sair" aria-label="Sair" onclick="logout()">⎋</button>';}
+function renderUserbar(){var u=state.user;if(!u)return;var admin=(u.role==="admin"||u.role==="owner");var tag=(u.role==="gerente")?(' <span class="rotag" style="background:rgba(52,211,153,.22);color:#a7f3d0">Gerente'+((typeof _filialObj==="function"&&_filialObj())?(" · "+esc(_filialObj().nome)):"")+'</span>'):(u.role==="owner")?' <span class="rotag" style="background:rgba(231,199,102,.25);color:#ffe9a8">Proprietário</span>':(admin?'':(u.role==="membro"?' <span class="rotag">Funcionário</span>':' <span class="rotag">somente leitura</span>'));document.getElementById("userbar").innerHTML='<span class="who">'+esc((u.posto?u.posto+" ":"")+u.nome)+tag+'</span>'+'<button class="ubtn" title="Manual de uso" aria-label="Manual" onclick="openHelp()">📖 Manual</button><button class="ubtn" title="O Gê mostra na tela como fazer o que você precisa" aria-label="Ajuda do Gê" onclick="geAbrir()">🙋 Ajuda do Gê</button>'+'<button class="ubtn" title="Avisos" onclick="openNotif()">🔔'+(state.notifCount?(' <b style="color:#b91c1c">'+state.notifCount+'</b>'):'')+'</button>'+'<button class="ubtn" title="Permutas de serviço" onclick="openPermuta()">🔁 Permutas</button>'+(admin?'<button class="ubtn" title="Controle de ponto (quiosque facial)" onclick="openPonto()">🕒 Ponto</button>':'')+((isPlatformAdmin()&&admin)?'<button class="ubtn" title="Painel de clientes (dono)" onclick="openClientes()">👥 Clientes</button>':'')+((admin||u.role==="gerente")?'<button class="ubtn ico-only" title="Configurações" aria-label="Configurações" onclick="openConfig()">⚙</button>':'')+'<button class="ubtn ico-only" title="Sair" aria-label="Sair" onclick="logout()">⎋</button>';}
 
 /* ===== REGISTRO / AUDITORIA ===== */
 function loadLog(){try{var l=localStorage.getItem("ciops:log");state.logArr=l?JSON.parse(l):[];}catch(e){state.logArr=[];}}
@@ -6668,7 +6668,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.127) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.128) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6767,7 +6767,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.127): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.128): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6869,7 +6869,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.127) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.128) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6898,7 +6898,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.127) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.128) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6926,7 +6926,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.127) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.128) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -6999,7 +6999,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.127) */
+/* Período de teste: libera só a escala do mês atual (v13.128) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
@@ -7016,7 +7016,7 @@ function _testeNota(){var box=document.getElementById("contBox");if(!box)return;
 </script>
 
 <script>
-/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.127 ===== */
+/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.128 ===== */
 function _ehFC(res,d,id){return !!(res&&res.fc&&res.fc[d]&&res.fc[d].some(function(x){return String(x)===String(id);}));}
 function _temFC(){var r=state.schedule&&state.schedule.result;if(!r||!r.fc)return false;return Object.keys(r.fc).some(function(k){return (r.fc[k]||[]).length;});}
 function _fcFolga(res,d,id){return (res.folga[d]||[]).some(function(x){return String(x.id)===String(id);});}
@@ -7066,7 +7066,7 @@ function _cellFC(on){if(!isAdmin())return;var s=state._cellSel;if(!s)return;var 
 </script>
 
 <script>
-/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.127 ===== */
+/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.128 ===== */
 var _DSL2=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_DSN2=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _tfAtiva(fx){if(!fx)return false;if(fx.modo==="semana")return !!(((fx.sem||[]).length)||fx.ult);return !!(fx.ref&&fx.dias&&fx.dias.length);}
 function _tfUltimo(y,m,w){var N=new Date(y,m+1,0).getDate();for(var d=N;d>=1;d--){if(new Date(y,m,d).getDay()===w)return d;}return 0;}
@@ -7110,6 +7110,7 @@ function turmaFixaUltDia(id,w){var t=_turmaById(id);if(!t||!t.fixa)return;t.fixa
 #geBubble .gb-n{font:800 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6366f1;margin-bottom:3px}
 #geBubble .gb-a{display:flex;gap:6px;justify-content:flex-end;margin-top:9px;flex-wrap:wrap}
 body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!important}
+@media (max-width:700px){table.gradef tr>td:first-child,table.gradef tr>th:first-child{white-space:normal!important;max-width:32vw;min-width:84px;width:32vw;line-height:1.15;font-size:.82em;overflow-wrap:normal;word-break:normal;hyphens:none;padding-top:4px;padding-bottom:4px;box-shadow:2px 0 4px rgba(15,23,42,.08)}}
 #geDica{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 60px);z-index:9001;display:none;align-items:flex-start;gap:6px;max-width:min(250px,calc(100vw - 28px));background:#fff;color:#1e1b4b;border:2px solid #c7d2fe;border-radius:14px;padding:9px 8px 9px 12px;font:600 13px/1.35 Inter,system-ui,sans-serif;box-shadow:0 10px 26px rgba(30,27,75,.22);cursor:pointer;animation:geDicaIn .45s ease-out}
 #geDica:after{content:"";position:absolute;left:22px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #c7d2fe;border-bottom:2px solid #c7d2fe;transform:rotate(45deg)}
 #geDica b{color:#4f46e5}
@@ -7118,11 +7119,11 @@ body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!import
 @media print{#geFab,#geDica,#gePanel,#geSpot,#geBubble{display:none!important}}
 </style>
 <button id="geFab" onclick="geAbrir()" title="Ajuda do Gê"><span id="geFabSvg"></span>Ajuda</button>
-<div id="geDica" role="button" tabindex="0" onclick="geAbrir()"><span>Oi! Eu ajudo você a <b>configurar sua escala</b> 😉</span><button type="button" aria-label="Fechar" onclick="event.stopPropagation();geDicaFechar(true)">✕</button></div>
+<div id="geDica" role="button" tabindex="0" onclick="geAbrir()"><span>Oi! Eu ajudo você com <b>a sua escala</b>: configurar, permutas, hora extra… 😉</span><button type="button" aria-label="Fechar" onclick="event.stopPropagation();geDicaFechar(true)">✕</button></div>
 <div id="gePanel" onclick="if(event.target===this)geFechar()"><div class="gp">
   <div style="display:flex;justify-content:flex-end"><button class="xbtn" style="position:static" onclick="geFechar()">Fechar ✕</button></div>
-  <div class="ge-head"><span class="ge-svg"></span><div class="ge-fala" id="geFala">Oi! Eu sou o <b>Gê</b>, o ajudante do Gera Escalas. Me conta, do seu jeito, como você quer a escala que eu te mostro <b>na tela</b>, passo a passo, onde clicar. 😉</div></div>
-  <textarea id="geTxt" rows="4" maxlength="2000" placeholder="Ex.: Tenho um restaurante com 10 funcionários. Todos folgam segunda e terça e no último domingo do mês. Horário das 15h às 23h50." style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;resize:vertical;margin-top:12px"></textarea>
+  <div class="ge-head"><span class="ge-svg"></span><div class="ge-fala" id="geFala">Oi! Eu sou o <b>Gê</b>, o ajudante do Gera Escalas. Me conta, do seu jeito, <b>o que você quer fazer</b>: montar a escala, fazer uma permuta, lançar hora extra, férias, imprimir… que eu te mostro <b>na tela</b> onde clicar. 😉</div></div>
+  <textarea id="geTxt" rows="4" maxlength="2000" placeholder="Ex.: Quero trocar a folga da Ana do dia 12 com o Bruno · Como lanço 2 horas extras para o João no sábado? · Todos folgam segunda e terça e no último domingo do mês." style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;resize:vertical;margin-top:12px"></textarea>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button class="btn primary" id="geBtn" onclick="geEnviar()">✨ Me mostre como fazer</button><span class="tiny" id="geInfo" style="color:var(--mut)"></span></div>
   <div id="geOut" style="margin-top:10px"></div>
   <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><div class="tiny" style="font-weight:700;color:var(--mut);margin-bottom:6px">Ou escolha um caso pronto (não usa a IA):</div><div id="geCasos" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
@@ -7130,11 +7131,14 @@ body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!import
 <div id="geSpot"></div>
 <div id="geBubble"><span class="ge-svg"></span><div style="flex:1;min-width:0"><div class="gb-n" id="geNum"></div><div class="gb-t" id="geFalaTour"></div><div class="gb-a"><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" onclick="geSair()">Sair</button><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" id="geVoltar" onclick="gePasso(-1)">◀ Voltar</button><button class="btn primary" style="padding:5px 13px;font-size:12.5px" id="geProx" onclick="gePasso(1)">Próximo ▶</button></div></div></div>
 <script>
-/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.127 ===== */
+/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.128 ===== */
 var GE_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="15" width="46" height="41" rx="11" fill="#4f46e5"/><rect x="9" y="15" width="46" height="13" rx="7" fill="#3730a3"/><rect x="18" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="40" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="15" y="30" width="34" height="21" rx="7" fill="#fff"/><ellipse class="ge-eye" cx="25.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><ellipse class="ge-eye" cx="38.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><path d="M27 44.5q5 4.2 10 0" stroke="#1e1b4b" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="20" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><circle cx="44" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><path d="M55 33q6-2 6-9" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="61" cy="23" r="3" fill="#fbbf24"/></svg>';
 var _geEditor=function(){var p=document.getElementById("cfgEditor");if(p&&(p.style.display==="none"||!p.style.display))toggleCfgEditor();};
 var _geCfgOn=function(){var c=document.getElementById("configcard");if(c&&c.style.display==="none")openConfig();};
 var _geCfgOff=function(){try{closeConfig();}catch(e){}};
+var _geEsc=function(){_geCfgOff();try{showTab("escala");}catch(e){}};
+var _geGrade=function(){_geEsc();try{var r=state.schedule&&state.schedule.result;if(!r)return;if(r.tipo==="folga"){if(state._folgaView!=="grade")setFolgaView("grade");}else if(state._escView!=="grade")setEscView("grade");}catch(e){}};
+var _geEquipe=function(det){_geCfgOff();try{showTab("equipe");}catch(e){}if(det){try{var m=(state.militares||[]).filter(function(x){return !x.folguista;})[0]||(state.militares||[])[0];if(m){var e=document.getElementById("mil_dados_"+m.id);if(e&&e.style.display!=="block")toggleMil(m.id);}}catch(e){}}};
 var _geFld=function(id){return function(){var e=document.getElementById(id);return e?(e.closest("label")||e.parentElement):null;};};
 var GE_ALVOS={
  filial:{d:"Passo 1 · Filial e setor",el:function(){return document.getElementById("config");},prep:_geCfgOff},
@@ -7165,13 +7169,37 @@ var GE_ALVOS={
  aba_escala:{d:"aba 📅 Escala",el:function(){return document.getElementById("tab-escala");},prep:_geCfgOff},
  aba_equipe:{d:"aba 👥 Equipe (editar pessoa, sexo)",el:function(){return document.getElementById("tab-equipe");},prep:_geCfgOff},
  folga_compensatoria:{d:"botão ➕ Inserir folgas compensatórias (aparece depois de gerar)",el:function(){return document.querySelector('button[onclick="fcInserirAuto()"]')||document.getElementById("tab-escala");},prep:function(){_geCfgOff();try{if(state.schedule)showTab("escala");}catch(e){}}},
- relatorios:{d:"botão 📄 Relatórios (conformidade por pessoa)",el:function(){return document.getElementById("tab-rel");},prep:_geCfgOff}
+ relatorios:{d:"botão 📄 Relatórios (conformidade por pessoa)",el:function(){return document.getElementById("tab-rel");},prep:_geCfgOff},
+ grade_mensal:{d:"visão Grade mensal da escala",el:function(){return document.querySelector('button[onclick="setFolgaView(\'grade\')"],button[onclick="setEscView(\'grade\')"]');},prep:_geEsc},
+ celula_grade:{d:"um dia na linha da pessoa, na grade (abre hora extra, permuta, folga compensatória, folguista)",el:function(){var c=[].slice.call(document.querySelectorAll("#escala td.gcell")).filter(function(x){return x.getClientRects().length;});return c[Math.min(3,c.length-1)]||document.getElementById("tab-escala");},prep:_geGrade},
+ visualizar:{d:"botão 🔍 Visualizar (grade em tela cheia)",el:function(){return document.querySelector('button[onclick="abrirGradeFull()"]');},prep:_geGrade},
+ permuta:{d:"botão 🔁 Permuta / Substituição",el:function(){return document.querySelector('button[onclick="openTroca()"]');},prep:_geEsc},
+ hora_extra:{d:"botão ➕ Hora extra",el:function(){return document.querySelector('button[onclick="openHoraExtra()"]');},prep:_geEsc},
+ imprimir:{d:"botão 🖨 Imprimir da escala",el:function(){return document.querySelector('button[onclick="imprimir()"]');},prep:_geEsc},
+ exportar_csv:{d:"botão ⬇ CSV da escala",el:function(){return document.querySelector('button[onclick="exportCSV()"]');},prep:_geEsc},
+ conformidade:{d:"botão ✅ Conformidade por pessoa",el:function(){return document.querySelector('button[onclick="abrirConformidade()"]');},prep:_geEsc},
+ pedidos_permuta:{d:"botão 🔁 Permutas do topo (pedidos da equipe para aprovar)",el:function(){return document.querySelector('button[onclick="openPermuta()"]');},prep:_geCfgOff},
+ avisos:{d:"sininho 🔔 Avisos",el:function(){return document.querySelector('button[onclick="openNotif()"]');},prep:_geCfgOff},
+ ponto:{d:"botão 🕒 Ponto",el:function(){return document.querySelector('button[onclick="openPonto()"]');},prep:_geCfgOff},
+ editar_pessoa:{d:"botão ✎ editar pessoa na aba Equipe (nome, cargo, sexo, time)",el:function(){return document.querySelector('#roster button[onclick^="editMilitar"],button[onclick^="editMilitar"]');},prep:function(){_geEquipe(false);}},
+ ferias:{d:"botão ＋ período (férias) nos dados da pessoa",el:function(){return document.querySelector('button[onclick^="addPeriodo"]');},prep:function(){_geEquipe(true);}},
+ atestado:{d:"botão ＋ atestado nos dados da pessoa",el:function(){return document.querySelector('button[onclick^="addAtestado"]');},prep:function(){_geEquipe(true);}},
+ dados_pessoa:{d:"botão ⓘ dados da pessoa (férias, atestados, disponibilidade)",el:function(){return document.querySelector('button[onclick^="toggleMil"]')||document.querySelector('button[onclick^="addPeriodo"]')||document.querySelector('button[onclick^="editMilitar"]');},prep:function(){_geEquipe(false);}},
+ enviar_acesso:{d:"botão ✉ acesso (manda o login para o funcionário ver a escala no celular)",el:function(){return document.querySelector('button[onclick^="enviarAcessoFunc"]')||document.querySelector('button[onclick^="editMilitar"]');},prep:function(){_geEquipe(false);}},
+ nova_filial:{d:"botão ＋ Nova filial",el:function(){return document.querySelector('button[onclick="toggleNovaFilial()"]');},prep:_geCfgOff},
+ novo_setor:{d:"botão ＋ Novo setor",el:function(){return document.querySelector('button[onclick="toggleNovoSetor()"]');},prep:_geCfgOff},
+ operadores:{d:"Configurações → Operadores (gerentes de filial)",el:function(){var b=document.querySelector('button[onclick="criarOperador()"]');return b?(b.closest("details,section,div[id]")||b):null;},prep:_geCfgOn},
+ backup:{d:"Configurações → 💾 Fazer backup agora",el:function(){return document.querySelector('button[onclick="bkAgora()"]');},prep:_geCfgOn}
 };
 var GE_CASOS=[
  {t:"Todos folgam nos mesmos dias",p:[["rodizio_time","Primeiro, abra as regras e marque 👥 Rodízio por time: assim todo mundo do mesmo time folga junto."],["config","Agora toque na engrenagem ⚙ para abrir as Configurações."],["times","Crie um time só, por exemplo \"Todos\", e toque em Adicionar time."],["folga_fixa_time","No time, toque em 📅 Folga fixa, escolha 📆 Dias da semana e marque os dias de folga (ex.: Seg e Ter). Se quiser, marque também o último domingo do mês."],["cadastrar","Cadastre a equipe e escolha o time \"Todos\" para cada pessoa."],["periodo","Escolha o mês e o ano."],["gerar","Pronto: toque em Gerar escala. Eu aplico os dias de folga para todos e aviso se algo passar da lei."]]},
  {t:"5x2 com rodízio de folgas",p:[["tipo","Escolha ★ Folga rotativa 5×2 (nova lei)."],["editar_regras","Toque em ✏️ Editar regras para ajustar os detalhes."],["ritmo","Use o atalho 5×2: cada pessoa trabalha 5 dias e folga 2 por semana."],["domingo","Defina quantos domingos de folga cada pessoa tem no mês."],["horario","Coloque o horário de início, fim e a refeição."],["cadastrar","Cadastre a equipe."],["gerar","Escolha o mês e toque em Gerar escala."]]},
  {t:"Times com folga fixa alternada",p:[["rodizio_time","Marque 👥 Rodízio por time."],["config","Abra as Configurações na engrenagem ⚙."],["times","Crie os times (ex.: Time Alfa e Time Bravo)."],["folga_fixa_time","Em cada time, toque em 📅 Folga fixa, escolha 🔄 Ciclo de 14 dias e marque as folgas das 2 primeiras semanas (ex.: sáb+dom e depois dom+seg)."],["atribuir_times","Coloque cada pessoa no seu time."],["acordo","Se a empresa tem acordo coletivo, marque aqui: permite até 6 dias seguidos."],["gerar","Escolha o mês e toque em Gerar escala."]]},
  {t:"12x36 ou plantões",p:[["tipo","Escolha Ciclo individual (12h/24h × descanso) para 12x36 por pessoa, ou Ciclo por times para plantões em grupo."],["cadastrar","Cadastre a equipe."],["periodo","Escolha o mês e o ano."],["gerar","Toque em Gerar escala. Lembre: a 12x36 precisa de acordo ou convenção coletiva."]]},
+ {t:"Fazer uma permuta",p:[["grade_mensal","Abra a escala na Grade mensal."],["celula_grade","Toque no dia da pessoa que vai trocar. Na janela que abre, use a aba 🔁 Permuta e escolha com quem ela troca."],["permuta","Outra forma: toque em 🔁 Permuta / Substituição, escolha as duas pessoas e os dias. Eu confiro se a troca respeita a lei."],["pedidos_permuta","Quando o próprio funcionário pede a permuta pelo celular, o pedido aparece aqui em 🔁 Permutas para você aprovar."]]},
+ {t:"Lançar hora extra",p:[["grade_mensal","Abra a escala na Grade mensal."],["celula_grade","Toque no dia da pessoa e use a aba de hora extra: informe as horas e salve. Na grade aparece +Xh."],["hora_extra","Ou toque em ➕ Hora extra para lançar escolhendo a pessoa e o dia."],["relatorios","As horas extras entram nos relatórios do mês."]]},
+ {t:"Férias e atestado",p:[["aba_equipe","Vá para a aba 👥 Equipe."],["dados_pessoa","Toque em ⓘ na pessoa para abrir os dados dela."],["ferias","Em ＋ período, informe o início das férias. Durante as férias ela não entra na escala."],["atestado","Em ＋ atestado, lance o afastamento com as datas."],["gerar","Depois gere a escala de novo para eu redistribuir os dias."]]},
+ {t:"Imprimir e enviar a escala",p:[["visualizar","Toque em 🔍 Visualizar para ver a grade em tela cheia."],["imprimir","Toque em 🖨 Imprimir para imprimir ou salvar em PDF."],["enviar_acesso","Na aba Equipe, o botão ✉ acesso manda o login para o funcionário ver a escala e assinar a ciência pelo celular."],["conformidade","Em ✅ Conformidade por pessoa você confere se cada um está dentro da lei."]]},
  {t:"Folga compensatória e conformidade",p:[["gerar","Gere a escala do mês."],["folga_compensatoria","Se alguém ficar abaixo do mínimo de folgas do mês, toque em ➕ Inserir folgas compensatórias: eu escolho os dias pra você."],["relatorios","Em 📄 Relatórios, veja a conformidade de cada pessoa com a lei."]]}
 ];
 var _ge={passos:[],i:0,atencao:[],titulo:""};
