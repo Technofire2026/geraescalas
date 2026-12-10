@@ -428,6 +428,7 @@
         <div id="maisdados" style="display:none">
           <div class="two"><input id="email" placeholder="E-mail (para dar acesso ao app)" type="email" onkeydown="if(event.key==='Enter')addMilitar()"><input id="tel" placeholder="Telefone (opcional)" inputmode="tel"></div>
           <div class="two"><input id="cpf" placeholder="CPF (opcional)" inputmode="numeric"><input id="endereco" placeholder="Endereço (opcional)"></div>
+          <div class="two"><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)">🎂 Nascimento <input id="nasc" type="date" title="Data de nascimento: o Gê lembra do aniversário" style="flex:1"></label></div>
         </div>
         <button class="btn primary" style="width:100%;justify-content:center;margin-top:6px" onclick="addMilitarComAcesso()">✉️ Adicionar e enviar por e-mail</button>
         <div class="tiny" style="color:var(--mut);margin-top:4px">Cadastra a pessoa e já envia o e-mail de login (acesso de <b>Funcionário</b>: vê a escala, pede e recebe permuta). Precisa do e-mail preenchido e de estar logado na nuvem.</div>
@@ -653,7 +654,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.132</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.133</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -3054,12 +3055,12 @@ function addMilitar(){if(!isAdmin())return null;if(bloqueadoPro())return null;
   if(!nome){showErro("Informe o nome da pessoa.");return null;}
   showMsg("");
   const posto=val("posto").trim();const fer=val("fer");
-  const cpf=(val("cpf")||"").trim(),email=(val("email")||"").trim(),tel=(val("tel")||"").trim(),endereco=(val("endereco")||"").trim();
+  const cpf=(val("cpf")||"").trim(),email=(val("email")||"").trim(),tel=(val("tel")||"").trim(),endereco=(val("endereco")||"").trim(),nasc=(val("nasc")||"").trim();
   const _tid=((document.getElementById("add_time")||{}).value)||null;
   const _turno=((document.getElementById("add_turno")||{}).value)||"";
   var nid=uid();
-  state.militares.push({id:nid,nome:nome,posto:posto,cpf:cpf,email:email,tel:tel,end:endereco,turmaId:_tid,turno:_turno,ferias:fer?[{id:uid(),start:fer}]:[],atestados:[]});
-  ["nome","posto","fer","cpf","email","tel","endereco"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});var _md=document.getElementById("maisdados");if(_md)_md.style.display="none";var _mt=document.getElementById("maisdados_tgl");if(_mt)_mt.textContent="＋ mais dados (e-mail, telefone, CPF, endereço)";
+  state.militares.push({id:nid,nome:nome,posto:posto,cpf:cpf,email:email,tel:tel,end:endereco,nasc:nasc||undefined,turmaId:_tid,turno:_turno,ferias:fer?[{id:uid(),start:fer}]:[],atestados:[]});
+  ["nome","posto","fer","cpf","email","tel","endereco","nasc"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});var _md=document.getElementById("maisdados");if(_md)_md.style.display="none";var _mt=document.getElementById("maisdados_tgl");if(_mt)_mt.textContent="＋ mais dados (e-mail, telefone, CPF, endereço)";
   saveMil();renderRoster();log("Cadastro de pessoa",(posto?posto+" ":"")+nome+(fer?" (férias em "+fer+")":""));document.getElementById("nome").focus();
   return nid;
 }
@@ -3091,7 +3092,7 @@ function saveEdit(id){
   const m=byMil(id);if(!m)return;
   const nome=val("edit_nome_"+id).trim(),posto=val("edit_posto_"+id).trim();
   if(!nome){var el=document.getElementById("edit_nome_"+id);if(el)el.focus();return;}
-  const antes=(m.posto?m.posto+" ":"")+m.nome;m.nome=nome;m.posto=posto;var _g=function(k){var e=document.getElementById("edit_"+k+"_"+id);return e?e.value.trim():(m[k]||"");};m.cpf=_g("cpf");m.email=_g("email");m.tel=_g("tel");m.end=_g("end");m.sexo=_g("sexo");const depois=(m.posto?m.posto+" ":"")+m.nome;
+  const antes=(m.posto?m.posto+" ":"")+m.nome;m.nome=nome;m.posto=posto;var _g=function(k){var e=document.getElementById("edit_"+k+"_"+id);return e?e.value.trim():(m[k]||"");};m.cpf=_g("cpf");m.email=_g("email");m.tel=_g("tel");m.end=_g("end");m.sexo=_g("sexo");m.nasc=_g("nasc")||undefined;const depois=(m.posto?m.posto+" ":"")+m.nome;
   state.editing=null;saveMil();renderRoster();if(state.schedule)renderSchedule();
   log("Edição de pessoa",antes+" → "+depois);
 }
@@ -3623,7 +3624,7 @@ function renderRoster(){
       '<button onclick="'+(_grp?('moveMilTurno('+m.id+',1)'):('move('+i+',1)'))+'" '+((!_grp&&i===state.militares.length-1)?'disabled':'')+'>▼</button></div>'+
       '<div style="flex:1;min-width:0">';
     if(state.editing===m.id){
-      h+='<div class="editrow"><input id="edit_nome_'+m.id+'" value="'+esc(m.nome)+'" placeholder="Nome" style="flex:1;min-width:110px"><input id="edit_posto_'+m.id+'" value="'+esc(m.posto||"")+'" placeholder="Cargo/função" style="width:120px"><select id="edit_sexo_'+m.id+'" title="Sexo — usado para a folga dominical quinzenal das mulheres (CLT art. 386)" style="width:120px;font:inherit;padding:3px 5px;border:1px solid var(--line2);border-radius:6px"><option value="">Sexo…</option><option value="F"'+(m.sexo==="F"?" selected":"")+'>Feminino</option><option value="M"'+(m.sexo==="M"?" selected":"")+'>Masculino</option></select></div>'+
+      h+='<div class="editrow"><input id="edit_nome_'+m.id+'" value="'+esc(m.nome)+'" placeholder="Nome" style="flex:1;min-width:110px"><input id="edit_posto_'+m.id+'" value="'+esc(m.posto||"")+'" placeholder="Cargo/função" style="width:120px"><select id="edit_sexo_'+m.id+'" title="Sexo — usado para a folga dominical quinzenal das mulheres (CLT art. 386)" style="width:120px;font:inherit;padding:3px 5px;border:1px solid var(--line2);border-radius:6px"><option value="">Sexo…</option><option value="F"'+(m.sexo==="F"?" selected":"")+'>Feminino</option><option value="M"'+(m.sexo==="M"?" selected":"")+'>Masculino</option></select><input id="edit_nasc_'+m.id+'" type="date" value="'+esc(m.nasc||"")+'" title="Data de nascimento: o Gê lembra do aniversário" style="width:150px"></div>'+
         '<div class="editrow"><input id="edit_cpf_'+m.id+'" value="'+esc(m.cpf||"")+'" placeholder="CPF" style="width:120px"><input id="edit_tel_'+m.id+'" value="'+esc(m.tel||"")+'" placeholder="Telefone" style="width:130px"></div>'+
         '<div class="editrow"><input id="edit_email_'+m.id+'" value="'+esc(m.email||"")+'" placeholder="E-mail" style="flex:1;min-width:140px"><input id="edit_end_'+m.id+'" value="'+esc(m.end||"")+'" placeholder="Endereço" style="flex:1;min-width:140px"></div>'+
         '<div style="margin-bottom:4px"><button class="addper" onclick="saveEdit('+m.id+')">✓ salvar</button> &nbsp; <button class="addper" style="color:var(--mut)" onclick="cancelEdit()">cancelar</button></div>';
@@ -6669,7 +6670,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.132) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.133) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6768,7 +6769,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.132): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.133): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6870,7 +6871,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.132) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.133) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6899,7 +6900,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.132) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.133) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6927,7 +6928,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.132) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.133) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -7000,7 +7001,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.132) */
+/* Período de teste: libera só a escala do mês atual (v13.133) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
@@ -7017,7 +7018,7 @@ function _testeNota(){var box=document.getElementById("contBox");if(!box)return;
 </script>
 
 <script>
-/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.132 ===== */
+/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.133 ===== */
 function _ehFC(res,d,id){return !!(res&&res.fc&&res.fc[d]&&res.fc[d].some(function(x){return String(x)===String(id);}));}
 function _temFC(){var r=state.schedule&&state.schedule.result;if(!r||!r.fc)return false;return Object.keys(r.fc).some(function(k){return (r.fc[k]||[]).length;});}
 function _fcFolga(res,d,id){return (res.folga[d]||[]).some(function(x){return String(x.id)===String(id);});}
@@ -7067,7 +7068,7 @@ function _cellFC(on){if(!isAdmin())return;var s=state._cellSel;if(!s)return;var 
 </script>
 
 <script>
-/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.132 ===== */
+/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.133 ===== */
 var _DSL2=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_DSN2=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _tfAtiva(fx){if(!fx)return false;if(fx.modo==="semana")return !!(((fx.sem||[]).length)||fx.ult);return !!(fx.ref&&fx.dias&&fx.dias.length);}
 function _tfUltimo(y,m,w){var N=new Date(y,m+1,0).getDate();for(var d=N;d>=1;d--){if(new Date(y,m,d).getDay()===w)return d;}return 0;}
@@ -7096,7 +7097,7 @@ function turmaFixaUltDia(id,w){var t=_turmaById(id);if(!t||!t.fixa)return;t.fixa
 @keyframes geBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes geBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .ge-eye{transform-box:fill-box;transform-origin:center;animation:geBlink 4s infinite}
-#gePanel{position:fixed;inset:0;z-index:9500;display:none;background:rgba(15,23,42,.45);align-items:flex-end;justify-content:center}
+#gePanel{position:fixed;inset:0;z-index:10050;display:none;background:rgba(15,23,42,.45);align-items:flex-end;justify-content:center}
 #gePanel .gp{background:#fff;width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 18px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 @media(min-width:700px){#gePanel{align-items:center}#gePanel .gp{border-radius:20px}}
 .ge-head{display:flex;gap:12px;align-items:flex-start}
@@ -7115,12 +7116,19 @@ body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!import
 #geDica{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px) + 62px);z-index:9001;display:none;align-items:flex-start;gap:6px;max-width:min(250px,calc(100vw - 28px));background:#fff;color:#1e1b4b;border:2px solid #c7d2fe;border-radius:14px;padding:9px 8px 9px 12px;font:600 13px/1.35 Inter,system-ui,sans-serif;box-shadow:0 10px 26px rgba(30,27,75,.22);cursor:pointer;animation:geDicaIn .45s ease-out}
 #geDica:after{content:"";position:absolute;left:22px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #c7d2fe;border-bottom:2px solid #c7d2fe;transform:rotate(45deg)}
 #geDica b{color:#4f46e5}
+#geDica.alerta{border-color:#fbbf24;background:#fffbeb}#geDica.alerta:after{background:#fffbeb;border-color:#fbbf24}
+#geDica.festa{border-color:#f9a8d4;background:#fdf2f8}#geDica.festa:after{background:#fdf2f8;border-color:#f9a8d4}
+#geDica.lei{border-color:#93c5fd;background:#eff6ff}#geDica.lei:after{background:#eff6ff;border-color:#93c5fd}
+#geDica .gd-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+#geDica .gd-acts span{font:700 12px Inter,sans-serif;border-radius:999px;padding:5px 10px;background:#4f46e5;color:#fff;cursor:pointer}
+#geDica .gd-acts span.sec{background:#fff;color:#3730a3;border:1px solid #c7d2fe}
+#geDica{max-width:min(300px,calc(100vw - 28px))}
 #geDica button{flex:none;border:none;background:transparent;color:#94a3b8;font-size:13px;line-height:1;cursor:pointer;padding:2px 3px;margin-top:-1px}
 @keyframes geDicaIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 @media print{#geFab,#geDica,#gePanel,#geSpot,#geBubble{display:none!important}}
 </style>
 <button id="geFab" onclick="geAbrir()" title="Ajuda do Gê"><span id="geFabSvg"></span>Ajuda</button>
-<div id="geDica" role="button" tabindex="0" onclick="geAbrir()"><span>Oi! Eu ajudo você com <b>a sua escala</b>: configurar, permutas, hora extra… 😉</span><button type="button" aria-label="Fechar" onclick="event.stopPropagation();geDicaFechar(true)">✕</button></div>
+<div id="geDica" role="button" tabindex="0" onclick="geDicaClique()"><span id="geDicaTxt">Oi! Eu ajudo você com <b>a sua escala</b>: configurar, permutas, hora extra… 😉</span><button type="button" aria-label="Fechar" onclick="event.stopPropagation();geDicaFechar(true)">✕</button></div>
 <div id="gePanel" onclick="if(event.target===this)geFechar()"><div class="gp">
   <div style="display:flex;justify-content:flex-end"><button class="xbtn" style="position:static" onclick="geFechar()">Fechar ✕</button></div>
   <div class="ge-head"><span class="ge-svg"></span><div class="ge-fala" id="geFala">Oi! Eu sou o <b>Gê</b>, o ajudante do Gera Escalas. Me conta, do seu jeito, <b>o que você quer fazer</b>: montar a escala, fazer uma permuta, lançar hora extra, férias, imprimir… que eu te mostro <b>na tela</b> onde clicar. 😉</div></div>
@@ -7132,7 +7140,7 @@ body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!import
 <div id="geSpot"></div>
 <div id="geBubble"><span class="ge-svg"></span><div style="flex:1;min-width:0"><div class="gb-n" id="geNum"></div><div class="gb-t" id="geFalaTour"></div><div class="gb-a"><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" onclick="geSair()">Sair</button><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" id="geVoltar" onclick="gePasso(-1)">◀ Voltar</button><button class="btn primary" style="padding:5px 13px;font-size:12.5px" id="geProx" onclick="gePasso(1)">Próximo ▶</button></div></div></div>
 <script>
-/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.132 ===== */
+/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.133 ===== */
 var GE_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="15" width="46" height="41" rx="11" fill="#4f46e5"/><rect x="9" y="15" width="46" height="13" rx="7" fill="#3730a3"/><rect x="18" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="40" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="15" y="30" width="34" height="21" rx="7" fill="#fff"/><ellipse class="ge-eye" cx="25.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><ellipse class="ge-eye" cx="38.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><path d="M27 44.5q5 4.2 10 0" stroke="#1e1b4b" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="20" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><circle cx="44" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><path d="M55 33q6-2 6-9" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="61" cy="23" r="3" fill="#fbbf24"/></svg>';
 var _geEditor=function(){var p=document.getElementById("cfgEditor");if(p&&(p.style.display==="none"||!p.style.display))toggleCfgEditor();};
 var _geCfgOn=function(){var c=document.getElementById("configcard");if(c&&c.style.display==="none")openConfig();};
@@ -7279,7 +7287,7 @@ document.addEventListener("keydown",function(e){if(document.getElementById("geBu
 </script>
 
 <script>
-/* ===== Avisos de domingo sempre conferidos com a escala que está na tela — v13.132 ===== */
+/* ===== Avisos de domingo sempre conferidos com a escala que está na tela — v13.133 ===== */
 function _domRecalc(res,y,mo){if(!res||res.tipo!=="folga"||!res.folga)return;var N=res.N||new Date(y,mo+1,0).getDate();var su=[];for(var d=1;d<=N;d++){if(new Date(y,mo,d).getDay()===0)su.push(d);}
   var cfg=res.cfg||state.config.folgaCfg||{};var alvo=Math.max(1,parseInt(cfg.domFolgas||1,10));var alvoF=Math.max(alvo,Math.ceil(su.length/2));var mul=(cfg.mulherDom!==false);
   var info={};(res.stats||[]).forEach(function(s){var m=s.ref;if(!m)return;var disp=su.filter(function(d){return !isUnavailable(m,new Date(y,mo,d));});
@@ -7291,7 +7299,7 @@ function _domRecalc(res,y,mo){if(!res||res.tipo!=="folga"||!res.folga)return;var
 </script>
 
 <script>
-/* ===== Gê configura a escala para o cliente (etapa 1) — v13.132 ===== */
+/* ===== Gê configura a escala para o cliente (etapa 1) — v13.133 ===== */
 var _GE_DN=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_GE_DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _geHora(v){return (typeof v==="string"&&/^([01]?\d|2[0-3]):[0-5]\d$/.test(v.trim()))?v.trim().padStart(5,"0"):null;}
 function _geDiasArr(a){if(!Array.isArray(a))return null;var o=[];a.forEach(function(x){x=parseInt(x,10);if(x>=0&&x<=6&&o.indexOf(x)<0)o.push(x);});return o;}
@@ -7364,6 +7372,127 @@ function geAplicarCfg(){if(!isAdmin())return;var c=window._geCfg;if(!c)return;
 function geDesfazerCfg(){if(!isAdmin()||!window._geUndo)return;try{var u=JSON.parse(window._geUndo);state.config.tipo=u.tipo;state.config.folgaCfg=u.folgaCfg;state.config.turmas=u.turmas;var mp={};u.mt.forEach(function(x){mp[x[0]]=x[1];});(state.militares||[]).forEach(function(m){if(m.id in mp){if(mp[m.id])m.turmaId=mp[m.id];else delete m.turmaId;}});
   saveConfig();try{saveMil();}catch(e){}var sel=document.getElementById("tipo");if(sel)sel.value=u.tipo||"giro";try{setTipo();}catch(e){}try{renderTurmas();}catch(e){}try{renderRoster();}catch(e){}try{renderCfgResumo();}catch(e){}
   window._geUndo=null;var o=document.getElementById("geOut"),fala=document.getElementById("geFala");if(fala)fala.innerHTML="Desfiz. Voltou tudo como estava. 👍";if(o)o.innerHTML="";try{log("Gê desfez a configuração","");}catch(e){}}catch(e){}}
+</script>
+
+<script>
+/* ===== Gê — etapas 2 e 3: avisos com conserto, primeiros passos e recados — v13.133 ===== */
+var _geRec=[];          // recados ativos (prioridade, mais alto primeiro)
+function _geVistos(){try{return JSON.parse(localStorage.getItem("ge_vistos")||"{}");}catch(e){return {};}}
+function _geVisto(id){var v=_geVistos();v[id]=Date.now();try{var ks=Object.keys(v);if(ks.length>300){ks.sort(function(a,b){return v[a]-v[b];}).slice(0,100).forEach(function(k){delete v[k];});}localStorage.setItem("ge_vistos",JSON.stringify(v));}catch(e){}}
+function _geJaVisto(id){return !!_geVistos()[id];}
+function _hojeYmd(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function _geRecPut(r){_geRec=_geRec.filter(function(x){return x.id!==r.id;});if(!r.sempre&&_geJaVisto(r.id))return;_geRec.push(r);_geRec.sort(function(a,b){return (b.pri||0)-(a.pri||0);});_geDicaRender();}
+function _geRecTira(pref){_geRec=_geRec.filter(function(x){return x.id.indexOf(pref)!==0;});_geDicaRender();}
+function _geDicaRender(){var d=document.getElementById("geDica"),t=document.getElementById("geDicaTxt");if(!d||!t)return;var r=_geRec[0];
+  d.className=r?(r.cls||""):"";
+  if(!r){var ob=_geOnbEstado();t.innerHTML=(ob&&!ob.fim)?('Vamos montar sua escala? 🚀 <b>'+ob.feitos+' de '+ob.total+'</b> passos feitos.<div class="gd-acts"><span>Ver os passos</span></div>'):'Oi! Eu ajudo você com <b>a sua escala</b>: configurar, permutas, hora extra… 😉';return;}
+  t.innerHTML=r.html+((r.acts&&r.acts.length)?'<div class="gd-acts">'+r.acts.map(function(a,i){return '<span class="'+(i?"sec":"")+'" data-i="'+i+'">'+esc(a.l)+'</span>';}).join("")+'</div>':'');
+  t.querySelectorAll(".gd-acts span[data-i]").forEach(function(sp){sp.onclick=function(ev){ev.stopPropagation();var a=r.acts[+sp.getAttribute("data-i")];if(a.fecha!==false){_geVisto(r.id);_geRec=_geRec.filter(function(x){return x!==r;});_geDicaRender();}try{a.fn();}catch(e){}};});}
+function geDicaClique(){var r=_geRec[0];if(r&&r.abrir){try{r.abrir();}catch(e){}return;}geAbrir();}
+(function(){var _f=window.geDicaFechar;window.geDicaFechar=function(sem){var r=_geRec[0];if(r){_geVisto(r.id);_geRec.shift();_geDicaRender();if(_geRec.length){window._geDicaFechada=false;return;}}return _f.apply(this,arguments);};})();
+
+/* ---------- ETAPA 2a: aviso proativo depois de gerar/abrir a escala ---------- */
+function _geProblemas(res){if(!res)return [];var P=[];
+  try{var pf=_pisoFalta(res);if(pf.length)P.push({k:"piso",t:pf.length+" pessoa(s) abaixo do mínimo de folgas do mês",acts:[{l:"➕ Inserir folgas compensatórias",fn:function(){fcInserirAuto();}}]});}catch(e){}
+  try{_domRecalc(res,state.schedule.year,state.schedule.month);}catch(e){}
+  if(res.semDomingo&&res.semDomingo.length)P.push({k:"dom",t:res.semDomingo.length+" pessoa(s) sem nenhum domingo de folga"});
+  else if(res.domShort&&res.domShort.length)P.push({k:"doms",t:res.domShort.length+" pessoa(s) com menos domingos de folga que o exigido"});
+  if(res.estourou)P.push({k:"seg",t:"alguém passou do limite de dias seguidos de trabalho"});
+  if(res.excedeuMax)P.push({k:"max",t:"algum dia ficou com mais gente de folga que o máximo"});
+  return P;}
+function _geAvisoEscala(){var sc=state.schedule;if(!sc||!sc.result||!isAdmin())return;var res=sc.result;_geRecTira("alerta:");
+  var P=_geProblemas(res);if(!P.length)return;
+  var setor=(state.config&&state.config.setorAtual)||"";var id="alerta:"+setor+":"+sc.year+"-"+sc.month+":"+P.map(function(x){return x.k;}).join(",");
+  var acts=[];P.forEach(function(x){(x.acts||[]).forEach(function(a){acts.push(a);});});
+  acts.push({l:"Ver na escala",fecha:false,fn:function(){try{showTab("escala");}catch(e){}var el=[].slice.call(document.querySelectorAll("#escala div")).find(function(d){return /⚠/.test(d.textContent)&&d.getBoundingClientRect().height<500&&/#fef2f2|#fffbeb|rgb\(254, 242, 242\)|rgb\(255, 251, 235\)/.test(d.getAttribute("style")||"");});(el||document.getElementById("escala")).scrollIntoView({behavior:"smooth",block:"center"});}});
+  acts.push({l:"Me explique",fecha:false,fn:function(){geAbrir();var f=document.getElementById("geFala");if(f)f.innerHTML=_geExplica(P);}});
+  _geRecPut({id:id,pri:100,cls:"alerta",sempre:true,html:'⚠ <b>Encontrei '+(P.length>1?P.length+' pontos':'um ponto')+' para ajustar na escala:</b> '+P.map(function(x){return esc(x.t);}).join("; ")+'.',acts:acts});
+  window._geDicaFechada=false;}
+function _geExplica(P){var m={piso:"<b>Mínimo de folgas do mês:</b> pela Portaria MTE 2.141, cada pessoa precisa de pelo menos 8 repousos semanais em meses de 28 dias e 9 nos meses de 29 a 31 (feriado não conta). O botão ➕ Inserir folgas compensatórias resolve sozinho.",
+  dom:"<b>Domingo de folga:</b> cada pessoa precisa folgar pelo menos um domingo (no comércio, a cada 3 semanas; mulheres, a cada 15 dias). Normalmente resolve liberando mais dias para folga, aumentando quantos podem folgar por dia ou incluindo mais gente.",
+  doms:"<b>Domingos por pessoa:</b> alguém ficou com menos domingos do que você configurou (ou do que a lei pede para as mulheres). Veja as sugestões no aviso da escala.",
+  seg:"<b>Dias seguidos:</b> sem acordo coletivo, o limite é 5 dias seguidos; com acordo, 6. Se a folga fixa de um time causa isso, ajuste os dias da folga fixa.",
+  max:"<b>Máximo por dia:</b> algum dia ficou com mais folgas que o limite configurado. Aumente o limite em Editar regras ou libere mais dias para folga."};
+  return '<b>Vou te explicar:</b><ul style="margin:6px 0 0 18px;padding:0">'+P.map(function(x){return '<li style="margin:4px 0">'+(m[x.k]||esc(x.t))+'</li>';}).join("")+'</ul>';}
+(function(){var _r=window.renderSchedule;if(_r)window.renderSchedule=function(){var o=_r.apply(this,arguments);try{setTimeout(_geAvisoEscala,300);}catch(e){}return o;};})();
+
+/* ---------- ETAPA 2b: primeiros passos ---------- */
+function _geOnbFlag(k){try{var o=state.config.geOnb||(state.config.geOnb={});if(!o[k]){o[k]=1;saveConfig();}}catch(e){}}
+function _geOnbEstado(){try{if(!isAdmin())return null;var o=state.config.geOnb||{};if(o.ocultar)return null;
+  var ms=state.militares||[];var itens=[
+   {k:"cfg",t:"Configurar a escala",ok:!!(o.cfg||state.schedule),tour:[{alvo:"tipo",fala:"Escolha o tipo de escala. Se preferir, me conte como é a sua escala que eu configuro para você."},{alvo:"editar_regras",fala:"Em ✏️ Editar regras você ajusta folgas, domingos e horário."}]},
+   {k:"eq",t:"Cadastrar a equipe",ok:ms.length>=2,tour:[{alvo:"cadastrar",fala:"Cadastre cada pessoa aqui."},{alvo:"importar",fala:"Ou importe todos de uma vez por planilha (CSV)."}]},
+   {k:"ger",t:"Gerar a primeira escala",ok:!!(o.ger||state.schedule),tour:[{alvo:"periodo",fala:"Escolha o mês."},{alvo:"gerar",fala:"Toque em Gerar escala."}]},
+   {k:"ace",t:"Dar acesso aos funcionários",ok:!!o.ace||ms.some(function(m){return !!m.email;}),tour:[{alvo:"enviar_acesso",fala:"Com o ✉ acesso, cada funcionário vê a escala no celular e assina a ciência."}]},
+   {k:"conf",t:"Conferir a conformidade",ok:!!o.conf,tour:[{alvo:"conformidade",fala:"Aqui você confere se cada pessoa está dentro da lei."}]}];
+  var f=itens.filter(function(x){return x.ok;}).length;return {itens:itens,feitos:f,total:itens.length,fim:f===itens.length};}catch(e){return null;}}
+function _geOnbHTML(){var ob=_geOnbEstado();if(!ob||ob.fim)return "";
+  return '<div style="border:1px solid #c7d2fe;background:#f8faff;border-radius:14px;padding:10px 12px;margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="color:#3730a3">🚀 Primeiros passos · '+ob.feitos+' de '+ob.total+'</b><span class="tiny" style="cursor:pointer;color:var(--mut)" onclick="_geOnbOcultar()">ocultar</span></div><div style="height:6px;background:#e0e7ff;border-radius:99px;margin:7px 0 8px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(ob.feitos/ob.total*100)+'%;background:#4f46e5"></i></div>'
+   +ob.itens.map(function(x,i){return '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13.5px"><span style="width:20px;text-align:center">'+(x.ok?'✅':'⬜')+'</span><span style="flex:1;'+(x.ok?'color:var(--mut);text-decoration:line-through':'font-weight:600')+'">'+x.t+'</span>'+(x.ok?'':'<button class="btn ghost" style="padding:3px 10px;font-size:12px" onclick="_geOnbIr('+i+')">Mostrar</button>')+'</div>';}).join("")+'</div>';}
+function _geOnbIr(i){var ob=_geOnbEstado();if(!ob)return;var x=ob.itens[i];geIniciar(x.tour,[],x.t);}
+function _geOnbOcultar(){try{var o=state.config.geOnb||(state.config.geOnb={});o.ocultar=1;saveConfig();}catch(e){}var b=document.getElementById("geOnbBox");if(b)b.innerHTML="";_geDicaRender();}
+(function(){var g=function(n,k){var f=window[n];if(typeof f!=="function")return;window[n]=function(){var r=f.apply(this,arguments);try{_geOnbFlag(k);}catch(e){}try{_geDicaRender();}catch(e){}return r;};};
+  g("setFolgaCfg","cfg");g("geAplicarCfg","cfg");g("abrirConformidade","conf");g("enviarAcessoFunc","ace");g("_gerarCore","ger");
+  var a=window.geAbrir;window.geAbrir=function(){var r=a.apply(this,arguments);try{var pn=document.querySelector("#gePanel .gp");var b=document.getElementById("geOnbBox");if(!b&&pn){b=document.createElement("div");b.id="geOnbBox";var ref=pn.querySelector("textarea");pn.insertBefore(b,ref);}if(b)b.innerHTML=_geOnbHTML();_geRecPainel();}catch(e){}return r;};})();
+
+/* ---------- ETAPA 3: recados ---------- */
+function _geRecPainel(){var pn=document.querySelector("#gePanel .gp");if(!pn)return;var b=document.getElementById("geRecBox");if(!b){b=document.createElement("div");b.id="geRecBox";pn.insertBefore(b,document.getElementById("geOnbBox")||pn.querySelector("textarea"));}
+  var lista=(window._geLei||[]).slice(0,3);var h="";
+  if(lista.length)h+='<div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:10px 12px;margin-top:12px"><b style="color:#1d4ed8">📢 Novidades da lei e do app</b>'+lista.map(function(r){return '<div style="margin-top:7px;font-size:13.5px;line-height:1.45"><b>'+esc(r.titulo)+'</b> <span class="tiny" style="color:var(--mut)">'+esc(String(r.publicado_em||"").slice(0,10).split("-").reverse().join("/"))+'</span><div>'+esc(r.texto)+'</div>'+(r.link?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener" class="tiny">Saiba mais ↗</a>':'')+'</div>';}).join("")+'</div>';
+  if(isPlatformAdmin())h+='<details style="margin-top:10px;border:1px dashed #93c5fd;border-radius:12px;padding:8px 12px"><summary style="cursor:pointer;font-weight:700;color:#1d4ed8">📢 Publicar recado para todos os clientes (admin)</summary><input id="geRecTit" maxlength="120" placeholder="Título (ex.: Saiu a Portaria MTE 2.141)" style="width:100%;margin-top:8px;font:inherit;padding:8px 10px;border:1px solid var(--line2);border-radius:8px"><textarea id="geRecTxt" rows="3" maxlength="800" placeholder="O que muda para o cliente, em poucas linhas" style="width:100%;margin-top:6px;font:inherit;padding:8px 10px;border:1px solid var(--line2);border-radius:8px"></textarea><input id="geRecLink" placeholder="Link (opcional)" style="width:100%;margin-top:6px;font:inherit;padding:8px 10px;border:1px solid var(--line2);border-radius:8px"><select id="geRecTipo" style="margin-top:6px;font:inherit;padding:6px;border:1px solid var(--line2);border-radius:8px"><option value="lei">Mudança na lei</option><option value="app">Novidade do app</option></select> <button class="btn primary" style="margin-top:6px" onclick="geRecPublicar()">Publicar</button><div id="geRecMsg" class="tiny" style="margin-top:6px"></div></details>';
+  b.innerHTML=h;}
+async function geRecPublicar(){if(!isPlatformAdmin()||!db)return;var t=(val("geRecTit")||"").trim(),x=(val("geRecTxt")||"").trim(),l=(val("geRecLink")||"").trim(),tp=val("geRecTipo")||"lei";var m=document.getElementById("geRecMsg");
+  if(t.length<5||x.length<10){m.textContent="Preencha título e texto.";return;}
+  var r=await db.from("ge_recados").insert({titulo:t,texto:x,link:l||null,tipo:tp,autor:state.user.login});
+  if(r.error){m.textContent="Erro: "+r.error.message+" (rodou o SQL dos recados?)";return;}
+  m.textContent="✓ Publicado. Os clientes verão no Gê ao abrir o app.";["geRecTit","geRecTxt","geRecLink"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});_geLeiCarregar();}
+async function _geLeiCarregar(){if(!db||!state.user||!state.user.uid)return;try{var desde=new Date(Date.now()-90*86400000).toISOString();
+  var r=await db.from("ge_recados").select("id,titulo,texto,link,tipo,publicado_em").eq("ativo",true).gte("publicado_em",desde).order("publicado_em",{ascending:false}).limit(10);
+  if(r.error)return;window._geLei=r.data||[];
+  if(isAdmin())(r.data||[]).slice().reverse().forEach(function(x){_geRecPut({id:"lei:"+x.id,pri:60,cls:"lei",html:(x.tipo==="app"?"✨ <b>Novidade no app:</b> ":"📢 <b>Mudou a lei:</b> ")+esc(x.titulo),abrir:function(){_geVisto("lei:"+x.id);_geRecTira("lei:"+x.id);geAbrir();},acts:[{l:"Ler",fn:function(){geAbrir();}},{l:"Depois",fn:function(){}}]});});}catch(e){}}
+function _geFeriados(){var lst=state.config.feriados||[];var hoje=new Date();hoje.setHours(0,0,0,0);var out=[];
+  for(var i=0;i<=7;i++){var d=new Date(hoje.getTime()+i*86400000);var s0=ymd(d);var f=lst.find(function(x){return x&&(x.data||x)===s0;});if(f)out.push({d:d,i:i,nome:f.nome||"Feriado",tipo:f.tipo||"",fecha:!!f.fecha});}
+  out.slice(0,2).forEach(function(f){var quando=f.i===0?"Hoje":(f.i===1?"Amanhã":("No dia "+pad(f.d.getDate())+"/"+pad(f.d.getMonth()+1)+" ("+["domingo","segunda","terça","quarta","quinta","sexta","sábado"][f.d.getDay()]+")"));
+    var tp=f.tipo==="facultativo"?"ponto facultativo":(f.tipo?"feriado "+f.tipo:"feriado");
+    _geRecPut({id:"fer:"+ymd(f.d),pri:40,cls:"",html:'🗓 <b>'+quando+'</b> é '+tp+': <b>'+esc(f.nome)+'</b>. '+(f.fecha?"A empresa está marcada como fechada.":"Confira se a empresa abre e se a escala está certa."),acts:[{l:"Ver feriados",fn:function(){try{openFeriados();}catch(e){}}},{l:"Ok",fn:function(){}}]});});}
+function _geAniversarios(){var h=new Date(),md=pad(h.getMonth()+1)+"-"+pad(h.getDate());var emp=(state.config.empresa||{});var nomeEmp=emp.fantasia||emp.razao||(state.user&&state.user.orgNome)||"sua empresa";
+  var ani=(state.militares||[]).filter(function(m){return m.nasc&&String(m.nasc).slice(5)===md;});
+  if(ani.length){var nomes=ani.map(function(m){return m.nome.split(" ")[0];});var msg=function(m){return "Feliz aniversário, "+m.nome.split(" ")[0]+"! 🎉 Toda a equipe da "+nomeEmp+" deseja um dia muito especial e um novo ano cheio de conquistas.";};
+    var acts=[{l:"📋 Copiar parabéns",fecha:false,fn:function(){try{navigator.clipboard.writeText(ani.map(msg).join("\n\n"));toast("Mensagem copiada ✓");}catch(e){}}}];
+    var comTel=ani.filter(function(m){return (m.tel||"").replace(/\D/g,"").length>=10;});
+    comTel.slice(0,2).forEach(function(m){acts.push({l:"WhatsApp "+m.nome.split(" ")[0],fecha:false,fn:function(){var n=(m.tel||"").replace(/\D/g,"");if(n.length<=11)n="55"+n;window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg(m)),"_blank","noopener");}});});
+    _geRecPut({id:"aniv:"+_hojeYmd()+":"+ani.map(function(m){return m.id;}).join(","),pri:80,cls:"festa",html:'🎂 Hoje é aniversário de <b>'+esc(nomes.join(", ").replace(/, ([^,]*)$/," e $1"))+'</b>! Que tal dar os parabéns?',acts:acts});}
+  if(emp.fundacao&&String(emp.fundacao).slice(5)===md){var anos=h.getFullYear()-parseInt(String(emp.fundacao).slice(0,4),10);
+    _geRecPut({id:"fund:"+h.getFullYear(),pri:85,cls:"festa",html:'🎉 Hoje a <b>'+esc(nomeEmp)+'</b> completa <b>'+anos+' ano'+(anos===1?'':'s')+'</b>! Parabéns a você e a toda a equipe. O Gera Escalas tem orgulho de fazer parte dessa história. 💜',acts:[{l:"Obrigado!",fn:function(){}}]});}
+  if(md==="09-15")_geRecPut({id:"diacli:"+h.getFullYear(),pri:85,cls:"festa",html:'💜 <b>Feliz Dia do Cliente!</b> Obrigado por confiar no Gera Escalas para cuidar das escalas da sua equipe.',acts:[{l:"💜",fn:function(){}}]});}
+/* funcionário: parabéns na própria tela */
+function _geParabensFunc(){try{if(!state.user||isAdmin())return;var h=new Date(),md=pad(h.getMonth()+1)+"-"+pad(h.getDate());var eu=(state.user.login||"").toLowerCase();
+  var m=(state.militares||[]).find(function(x){return (x.email||"").toLowerCase()===eu;});var emp=state.config.empresa||{};var msgs=[];
+  if(m&&m.nasc&&String(m.nasc).slice(5)===md)msgs.push("🎂 <b>Feliz aniversário, "+esc(m.nome.split(" ")[0])+"!</b> A equipe deseja um dia muito especial. 🎉");
+  if(emp.fundacao&&String(emp.fundacao).slice(5)===md)msgs.push("🎉 Hoje a <b>"+esc(emp.fantasia||emp.razao||state.user.orgNome||"empresa")+"</b> faz aniversário! Parabéns a toda a equipe.");
+  if(!msgs.length)return;var id="func:"+_hojeYmd();if(_geJaVisto(id))return;
+  var b=document.createElement("div");b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:99990;width:min(520px,calc(100vw - 24px));background:#fdf2f8;border:2px solid #f9a8d4;color:#831843;border-radius:16px;padding:12px 40px 12px 14px;font:600 14px/1.45 Inter,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.2)";
+  b.innerHTML=msgs.join("<br>")+'<button aria-label="Fechar" style="position:absolute;right:8px;top:8px;border:none;background:transparent;font-size:16px;cursor:pointer;color:#9d174d">✕</button>';b.querySelector("button").onclick=function(){_geVisto(id);b.remove();};document.body.appendChild(b);}catch(e){}}
+/* dados da empresa (fundação) nas Configurações, com busca pelo CNPJ */
+function _geEmpBox(){var cc=document.getElementById("configcard");if(!cc||!isOwner())return;var b=document.getElementById("geEmpBox");if(!b){b=document.createElement("div");b.id="geEmpBox";var tt=document.getElementById("turmas_list");var host=tt?(tt.closest("details,section,.card,div[id]")||tt.parentElement):null;cc.insertBefore(b,cc.children[1]||null);}
+  var e=state.config.empresa||{};var cnpj=e.cnpj||((state.config.rep||{}).cnpj)||(state.user&&state.user.orgCnpj)||"";
+  b.innerHTML='<details style="border:1px solid #f9a8d4;background:#fdf2f8;border-radius:12px;padding:9px 12px;margin:10px 0"'+(e.fundacao?'':' open')+'><summary style="cursor:pointer;font-weight:700;color:#9d174d">🎉 Datas especiais (o Gê dá os parabéns)</summary>'
+   +'<div class="tiny" style="margin:6px 0 8px;color:#831843">Com a data de fundação, o Gê dá os parabéns à empresa no aniversário. O aniversário de cada funcionário fica no cadastro dele (campo 🎂 Nascimento).</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="tiny" style="flex:1 1 170px">CNPJ<input id="ge_emp_cnpj" value="'+esc(cnpj)+'" inputmode="numeric" placeholder="00.000.000/0000-00" style="width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line2);border-radius:8px"></label><button class="btn ghost" onclick="geEmpBuscar()">🔎 Buscar pelo CNPJ</button>'
+   +'<label class="tiny" style="flex:1 1 150px">Data de fundação<input id="ge_emp_fund" type="date" value="'+esc(e.fundacao||"")+'" style="width:100%;font:inherit;padding:6px 9px;border:1px solid var(--line2);border-radius:8px"></label><button class="btn primary" onclick="geEmpSalvar()">Salvar</button></div>'
+   +'<div id="ge_emp_msg" class="tiny" style="margin-top:6px;color:#831843">'+(e.razao?esc(e.razao)+(e.fundacao?' · fundada em '+e.fundacao.split("-").reverse().join("/"):''):'')+'</div></details>';}
+async function geEmpBuscar(){var c=(val("ge_emp_cnpj")||"").replace(/\D/g,"");var m=document.getElementById("ge_emp_msg");if(c.length!==14){m.textContent="Digite os 14 números do CNPJ.";return;}
+  m.textContent="Buscando na Receita Federal (BrasilAPI)…";try{var r=await fetch("https://brasilapi.com.br/api/cnpj/v1/"+c);var j=await r.json();
+    if(!r.ok){m.textContent="Não encontrei esse CNPJ"+(j&&j.message?": "+j.message:".")+" Você pode digitar a data de fundação.";return;}
+    var f=j.data_inicio_atividade||"";if(f)document.getElementById("ge_emp_fund").value=f;window._geEmpTmp={cnpj:c,razao:j.razao_social||"",fantasia:j.nome_fantasia||"",cidade:j.municipio||"",uf:j.uf||""};
+    m.innerHTML="✓ <b>"+esc(j.razao_social||"")+"</b>"+(j.nome_fantasia?" ("+esc(j.nome_fantasia)+")":"")+(f?" · início das atividades em <b>"+f.split("-").reverse().join("/")+"</b>":"")+". Confira e toque em Salvar.";}catch(e){m.textContent="Não consegui consultar agora. Digite a data de fundação e salve.";}}
+function geEmpSalvar(){if(!isOwner())return;var e=state.config.empresa||{};var t=window._geEmpTmp||{};var c=(val("ge_emp_cnpj")||"").replace(/\D/g,"");
+  state.config.empresa=Object.assign({},e,t.cnpj===c?t:{},{cnpj:c||e.cnpj||"",fundacao:val("ge_emp_fund")||""});saveConfig();try{log("Datas especiais","fundação: "+(state.config.empresa.fundacao||"—"));}catch(x){}_geEmpBox();var m=document.getElementById("ge_emp_msg");if(m)m.textContent="✓ Salvo. "+(m.textContent||"");_geAniversarios();}
+(function(){var o=window.openConfig;if(o)window.openConfig=function(){var r=o.apply(this,arguments);try{_geEmpBox();}catch(e){}return r;};})();
+/* inicia os recados quando o app estiver pronto */
+(function(){var feito=false;var tick=function(){if(feito)return;try{if(state.user&&document.getElementById("app")&&document.getElementById("app").style.display!=="none"){feito=true;
+    if(isAdmin()){_geFeriados();_geAniversarios();_geLeiCarregar();if(state.schedule&&state.schedule.result)_geAvisoEscala();_geDicaRender();}else{_geParabensFunc();}}}catch(e){}};
+  setInterval(tick,2000);setTimeout(tick,1200);})();
 </script>
 </body>
 </html>
