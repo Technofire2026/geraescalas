@@ -654,7 +654,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.138</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.139</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -4825,7 +4825,9 @@ async function _pontoRegistrar(pid){
   var m=byMil(isNaN(+pid)?pid:+pid)||{nome:pid,id:pid};
   var st=document.getElementById("ponto_kstatus");if(st)st.textContent="Identificado: "+((m.posto?m.posto+" ":"")+m.nome)+"…";
   var tipo="entrada";
-  try{var hoje=new Date();hoje.setHours(0,0,0,0);
+  try{/* olha para trás a duração do turno + 4h (turno noturno que vira o dia e plantão de 24h) */
+    var durMin=12*60;try{var _r0=_resForPid(m.id)||(state.schedule&&state.schedule.result);var _ag=new Date();var _ts=_r0?_fTurnos(_r0,m,_ag.getDate()):[];if(!_ts.length&&_r0)_ts=_fTurnos(_r0,m,Math.max(1,_ag.getDate()-1));if(_ts.length)durMin=Math.max.apply(null,_ts.map(function(t){return t.dur;}));}catch(e){}
+    var hoje=new Date(Date.now()-Math.min(28*60,durMin+240)*60000);
     var q=await db.from("pontos").select("tipo").eq("org_id",state.user.orgId).eq("pessoa_id",String(pid)).gte("marcado_em",hoje.toISOString()).order("marcado_em",{ascending:false}).limit(1);
     if(q.data&&q.data[0]&&q.data[0].tipo==="entrada")tipo="saida";
   }catch(e){}
@@ -6670,7 +6672,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.138) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.139) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6769,7 +6771,7 @@ var _oc=openConfig;openConfig=function(){_oc.apply(this,arguments);try{var g=isG
   var bk=document.getElementById("bkfile");var lb=bk&&bk.closest("label");if(lb)lb.style.display=g?"none":"";if(lb){var w=lb.parentElement&&lb.parentElement.nextElementSibling;if(w&&/Ao importar/.test(w.textContent))w.style.display=g?"none":"";}
 }catch(e){}};})();</script>
 <script>
-/* ===== Maturidade operacional (v13.138): histórico protegido, backups na nuvem, aviso automático de escala ===== */
+/* ===== Maturidade operacional (v13.139): histórico protegido, backups na nuvem, aviso automático de escala ===== */
 function _uuidOk(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||""));}
 function _filialUuid(){try{var f=isGerente()?(state.user.filialId||filialAtiva()):filialAtiva();return _uuidOk(f)?f:null;}catch(e){return null;}}
 /* --- 1) Histórico de alterações no servidor (só inclusão) --- */
@@ -6871,7 +6873,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.138) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.139) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6900,7 +6902,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.138) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.139) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -6928,7 +6930,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.138) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.139) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -7001,7 +7003,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.138) */
+/* Período de teste: libera só a escala do mês atual (v13.139) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
@@ -7018,7 +7020,7 @@ function _testeNota(){var box=document.getElementById("contBox");if(!box)return;
 </script>
 
 <script>
-/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.138 ===== */
+/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.139 ===== */
 function _ehFC(res,d,id){return !!(res&&res.fc&&res.fc[d]&&res.fc[d].some(function(x){return String(x)===String(id);}));}
 function _temFC(){var r=state.schedule&&state.schedule.result;if(!r||!r.fc)return false;return Object.keys(r.fc).some(function(k){return (r.fc[k]||[]).length;});}
 function _fcFolga(res,d,id){return (res.folga[d]||[]).some(function(x){return String(x.id)===String(id);});}
@@ -7069,7 +7071,7 @@ function _cellFC(on){if(!isAdmin())return;var s=state._cellSel;if(!s)return;var 
 </script>
 
 <script>
-/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.138 ===== */
+/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.139 ===== */
 var _DSL2=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_DSN2=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _tfAtiva(fx){if(!fx)return false;if(fx.modo==="semana")return !!(((fx.sem||[]).length)||fx.ult);return !!(fx.ref&&fx.dias&&fx.dias.length);}
 function _tfUltimo(y,m,w){var N=new Date(y,m+1,0).getDate();for(var d=N;d>=1;d--){if(new Date(y,m,d).getDay()===w)return d;}return 0;}
@@ -7141,7 +7143,7 @@ body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!import
 <div id="geSpot"></div>
 <div id="geBubble"><span class="ge-svg"></span><div style="flex:1;min-width:0"><div class="gb-n" id="geNum"></div><div class="gb-t" id="geFalaTour"></div><div class="gb-a"><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" onclick="geSair()">Sair</button><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" id="geVoltar" onclick="gePasso(-1)">◀ Voltar</button><button class="btn primary" style="padding:5px 13px;font-size:12.5px" id="geProx" onclick="gePasso(1)">Próximo ▶</button></div></div></div>
 <script>
-/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.138 ===== */
+/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.139 ===== */
 var GE_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="15" width="46" height="41" rx="11" fill="#4f46e5"/><rect x="9" y="15" width="46" height="13" rx="7" fill="#3730a3"/><rect x="18" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="40" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="15" y="30" width="34" height="21" rx="7" fill="#fff"/><ellipse class="ge-eye" cx="25.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><ellipse class="ge-eye" cx="38.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><path d="M27 44.5q5 4.2 10 0" stroke="#1e1b4b" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="20" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><circle cx="44" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><path d="M55 33q6-2 6-9" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="61" cy="23" r="3" fill="#fbbf24"/></svg>';
 var _geEditor=function(){var p=document.getElementById("cfgEditor");if(p&&(p.style.display==="none"||!p.style.display))toggleCfgEditor();};
 var _geCfgOn=function(){var c=document.getElementById("configcard");if(c&&c.style.display==="none")openConfig();};
@@ -7288,7 +7290,7 @@ document.addEventListener("keydown",function(e){if(document.getElementById("geBu
 </script>
 
 <script>
-/* ===== Avisos de domingo sempre conferidos com a escala que está na tela — v13.138 ===== */
+/* ===== Avisos de domingo sempre conferidos com a escala que está na tela — v13.139 ===== */
 function _domRecalc(res,y,mo){if(!res||res.tipo!=="folga"||!res.folga)return;var N=res.N||new Date(y,mo+1,0).getDate();var su=[];for(var d=1;d<=N;d++){if(new Date(y,mo,d).getDay()===0)su.push(d);}
   var cfg=res.cfg||state.config.folgaCfg||{};var alvo=Math.max(1,parseInt(cfg.domFolgas||1,10));var alvoF=Math.max(alvo,Math.ceil(su.length/2));var mul=(cfg.mulherDom!==false);
   var info={};(res.stats||[]).forEach(function(s){var m=s.ref;if(!m)return;var disp=su.filter(function(d){return !isUnavailable(m,new Date(y,mo,d));});
@@ -7300,7 +7302,7 @@ function _domRecalc(res,y,mo){if(!res||res.tipo!=="folga"||!res.folga)return;var
 </script>
 
 <script>
-/* ===== Gê configura a escala para o cliente (etapa 1) — v13.138 ===== */
+/* ===== Gê configura a escala para o cliente (etapa 1) — v13.139 ===== */
 var _GE_DN=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_GE_DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _geHora(v){return (typeof v==="string"&&/^([01]?\d|2[0-3]):[0-5]\d$/.test(v.trim()))?v.trim().padStart(5,"0"):null;}
 function _geDiasArr(a){if(!Array.isArray(a))return null;var o=[];a.forEach(function(x){x=parseInt(x,10);if(x>=0&&x<=6&&o.indexOf(x)<0)o.push(x);});return o;}
@@ -7376,7 +7378,7 @@ function geDesfazerCfg(){if(!isAdmin()||!window._geUndo)return;try{var u=JSON.pa
 </script>
 
 <script>
-/* ===== Gê — etapas 2 e 3: avisos com conserto, primeiros passos e recados — v13.138 ===== */
+/* ===== Gê — etapas 2 e 3: avisos com conserto, primeiros passos e recados — v13.139 ===== */
 var _geRec=[];          // recados ativos (prioridade, mais alto primeiro)
 function _geVistos(){try{return JSON.parse(localStorage.getItem("ge_vistos")||"{}");}catch(e){return {};}}
 function _geVisto(id){var v=_geVistos();v[id]=Date.now();try{var ks=Object.keys(v);if(ks.length>300){ks.sort(function(a,b){return v[a]-v[b];}).slice(0,100).forEach(function(k){delete v[k];});}localStorage.setItem("ge_vistos",JSON.stringify(v));}catch(e){}}
@@ -7497,7 +7499,7 @@ function geEmpSalvar(){if(!isOwner())return;var e=state.config.empresa||{};var t
 </script>
 
 <script>
-/* ===== Folga compensatória: o cliente escolhe os dias preferidos — v13.138 ===== */
+/* ===== Folga compensatória: o cliente escolhe os dias preferidos — v13.139 ===== */
 var _FC_DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _fcPrefParse(t){var o={sem:[],datas:[]};t=" "+(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")+" ";
   [["domingo",0],["segunda",1],["terca",2],["quarta",3],["quinta",4],["sexta",5],["sabado",6]].forEach(function(x){if(new RegExp("\\b"+x[0]+"s?\\b").test(t))o.sem.push(x[1]);});
@@ -7544,7 +7546,7 @@ function _fcPrefAplicar(auto){var S=window._fcSel;var pref=auto?{pf:true}:{sem:S
   </div>
 </div>
 <script>
-/* ===== Fase 1 — Fechamento para a folha: apuração, De-Para de rubricas, exportação e trava da competência — v13.138 ===== */
+/* ===== Fase 1 — Fechamento para a folha: apuração, De-Para de rubricas, exportação e trava da competência — v13.139 ===== */
 var FOLHA_ITENS=[
  {k:"dias",d:"Dias trabalhados",u:"dias"},{k:"hnorm",d:"Horas trabalhadas",u:"horas"},{k:"hnot",d:"Horas noturnas (reduzidas)",u:"horas"},
  {k:"he50",d:"Hora extra 50%",u:"horas"},{k:"he100",d:"Hora extra 100%",u:"horas"},{k:"fertrab",d:"Feriados trabalhados",u:"dias"},
@@ -7618,7 +7620,7 @@ function folhaReabrir(){if(!isAdmin())return;var sc=state.schedule;var k=sc.year
 </style>
 <div id="contArea"></div>
 <script>
-/* ===== Perfil Contador + Enviar ao contador — v13.138 ===== */
+/* ===== Perfil Contador + Enviar ao contador — v13.139 ===== */
 function isContador(){return !!(state.user&&state.user.role==="contador");}
 var _MESES_F=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function _compTxt(c){var p=String(c||"").split("-");return (_MESES_F[(+p[1]||1)-1]||"")+"/"+p[0];}
@@ -7680,7 +7682,7 @@ async function contBaixar(i,tipo){var x=_contEnvios[i];if(!x)return;var P=(x.dad
 (function(){var feito=false;setInterval(function(){try{if(feito||!isContador()||!db||!state.user.orgId)return;feito=true;contRender();}catch(e){}},700);})();
 </script>
 <script>
-/* ===== Holerites: contador devolve, funcionário assina — v13.138 ===== */
+/* ===== Holerites: contador devolve, funcionário assina — v13.139 ===== */
 var HOL_PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 var HOL_PDFJS_W="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 var HOL_PDFLIB="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js";
@@ -7876,6 +7878,75 @@ async function holAssinar(){var m=document.getElementById("hol_msg");function sa
   try{log("Holerite assinado",_compTxt(c.x.competencia)+" · código "+c.hash.slice(0,8).toUpperCase());}catch(e){}_holBar();}
 (function(){var _rs=renderSchedule;renderSchedule=function(){var r=_rs.apply(this,arguments);try{if(state.user&&state.user.role==="membro")_holBar();}catch(e){}return r;};
   var feito=false;setInterval(function(){try{if(feito||!state.user||state.user.role!=="membro"||!db||!state.user.orgId)return;feito=true;_holBar();}catch(e){}},900);})();
+</script>
+
+<script>
+/* ===== Fechamento: apuração pelo ponto facial (faltas, atrasos, horas reais) — v13.139 ===== */
+FOLHA_ITENS.splice(FOLHA_ITENS.findIndex(function(it){return it.k==="faltas";})+1,0,{k:"atr",d:"Atrasos e saídas antecipadas",u:"horas"});
+(function(){var _ap=window._folhaApurar;window._folhaApurar=function(){var rows=_ap.apply(this,arguments);var k=_folhaKey();var A=(state.config.folhaAtrasos||{})[k]||{};rows.forEach(function(r){r.atr=(+A[r.m.id]||0)/60;});return rows;};})();
+var _PTOL=5,_PTOLDIA=10;
+function _pHM(min){min=Math.round(min);var s=min<0?"-":"";min=Math.abs(min);return s+Math.floor(min/60)+"h"+pad(min%60);}
+/* apura um mês: recebe marcações [{pessoa_id,tipo,marcado_em}] e devolve por pessoa */
+function _pontoApurar(marcs){var sc=state.schedule,y=sc.year,mo=sc.month,main=sc.result;var agora=new Date();var k=_folhaKey();var abono=((state.config.pontoAbono||{})[k])||{};
+  var porP={};marcs.forEach(function(x){var t=new Date(x.marcado_em);(porP[String(x.pessoa_id)]=porP[String(x.pessoa_id)]||[]).push({t:t,tipo:x.tipo,usada:false});});
+  Object.keys(porP).forEach(function(id){porP[id].sort(function(a,b){return a.t-b.t;});});
+  var out=[];
+  (state.militares||[]).forEach(function(m){var res=main;try{if(_multiT())res=_resForPid(m.id)||main;}catch(e){}if(!res)return;var N=res.N||new Date(y,mo+1,0).getDate();
+    var M=porP[String(m.id)]||[];var r={m:m,serv:0,pres:0,faltas:[],abonadas:[],atrasos:[],incomp:[],naFolga:[],prevMin:0,realMin:0,atrMin:0,extraMin:0,dias:{}};
+    var naLista=res.tipo!=="folga"||(res.stats||[]).some(function(s){return s.ref&&String(s.ref.id)===String(m.id);});
+    for(var d=1;d<=N;d++){var dt=new Date(y,mo,d);if(onVacation(m,dt)||onAtestado(m,dt))continue;
+      var sv=false;try{sv=naLista&&_servicoNoDia(res,d,m.id);}catch(e){}if(!sv)continue;
+      _fTurnos(res,m,d).forEach(function(t){var ini=new Date(y,mo,d,0,t.ini),fim=new Date(ini.getTime()+t.dur*60000);if(ini>agora)return;
+        r.serv++;var esp=t.dur-t.iv;var w0=ini.getTime()-180*60000,w1=fim.getTime()+360*60000;
+        var mk=M.filter(function(x){return !x.usada&&x.t.getTime()>=w0&&x.t.getTime()<=w1;});mk.forEach(function(x){x.usada=true;});
+        var terminou=fim<=agora;
+        if(!mk.length){if(!terminou)return;if((abono[m.id]||[]).indexOf(d)>=0){r.abonadas.push(d);return;}r.faltas.push(d);r.prevMin+=esp;r.dias[d]={st:"falta"};return;}
+        r.pres++;r.prevMin+=esp;
+        /* pares na ordem das marcações (não depende do tipo gravado, que pode vir trocado na virada do dia) */
+        var trab=0,pares=0;for(var i=0;i+1<mk.length;i+=2){trab+=(mk[i+1].t-mk[i].t)/60000;pares++;}
+        var impar=mk.length%2===1;if(impar&&terminou)r.incomp.push(d);
+        if(pares===1&&t.iv>0)trab-=t.iv;  /* só entrada e saída: intervalo pré-assinalado */
+        var late=Math.max(0,(mk[0].t-ini)/60000),early=(!impar&&mk.length>=2)?Math.max(0,(fim-mk[mk.length-1].t)/60000):0;
+        var atr=(late<=_PTOL&&early<=_PTOL&&late+early<=_PTOLDIA)?0:Math.round(late+early);
+        if(atr){r.atrasos.push({d:d,min:atr,late:Math.round(late),early:Math.round(early)});r.atrMin+=atr;}
+        if(!impar){r.realMin+=Math.max(0,trab);var ex=trab-esp;if(ex>_PTOLDIA)r.extraMin+=ex;}
+        r.dias[d]={st:impar?"incompleta":(atr?"atraso":"ok"),ent:mk[0].t,sai:impar?null:mk[mk.length-1].t};});}
+    var corte=new Date(y,mo,1,12);M.forEach(function(x){if(!x.usada&&x.t>=corte){var dd=x.t.getDate();if(x.t.getMonth()===mo&&r.naFolga.indexOf(dd)<0)r.naFolga.push(dd);}});
+    if(r.serv||M.length)out.push(r);});
+  return out;}
+var _pontoAp=null;
+async function pontoConferir(){var box=document.getElementById("pontoBox");if(!box)return;var sc=state.schedule,y=sc.year,mo=sc.month;
+  box.innerHTML=_pontoCab()+'<div class="tiny" style="margin-top:8px">Lendo as marcações do ponto…</div>';
+  var ini=new Date(y,mo,1),fim=new Date(y,mo+1,1,12);ini=new Date(ini.getTime()-6*3600e3);
+  var r;try{r=await db.from("pontos").select("pessoa_id,pessoa_nome,tipo,marcado_em,setor").eq("org_id",state.user.orgId).gte("marcado_em",ini.toISOString()).lte("marcado_em",fim.toISOString()).order("marcado_em",{ascending:true}).limit(20000);}catch(e){r={error:e};}
+  if(r.error){box.innerHTML=_pontoCab()+'<div class="tiny" style="color:#b91c1c;margin-top:8px">Não foi possível ler o ponto: '+esc(r.error.message||r.error)+'</div>';return;}
+  var setor=(typeof setorNome==="function"?setorNome():"")||"";var marcs=(r.data||[]).filter(function(x){return !x.setor||!setor||x.setor===setor;});
+  _pontoAp=_pontoApurar(marcs);_pontoAp.total=marcs.length;_pontoRender();}
+function _pontoCab(){return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="color:#0f766e;flex:1 1 260px">🕒 Conferir com o ponto facial</b><button class="btn ghost" style="padding:5px 12px;font-size:12.5px;border-color:#99f6e4;color:#0f766e" onclick="pontoConferir()">'+(_pontoAp?'↻ Ler de novo':'🕒 Ler o ponto do mês')+'</button></div><div class="tiny" style="color:var(--mut);margin-top:4px">Cruza as marcações do ponto com a escala: <b>faltas</b>, <b>atrasos</b> e <b>saídas antecipadas</b> (tolerância de 5 min por marcação e 10 min por dia, art. 58 da CLT), <b>marcações incompletas</b>, quem <b>bateu ponto na folga</b> e as horas realmente trabalhadas.</div>';}
+function _pDias(ds,cor){return ds.map(function(d){return '<span style="display:inline-block;border-radius:6px;padding:1px 6px;margin:1px;background:'+cor[0]+';color:'+cor[1]+';font-weight:700">'+pad(d)+'</span>';}).join("");}
+function _pontoRender(){var box=document.getElementById("pontoBox");if(!box||!_pontoAp)return;var A=_pontoAp;var fech=_folhaFechada(state.schedule.year,state.schedule.month);
+  if(!A.total){box.innerHTML=_pontoCab()+'<div class="tiny" style="margin-top:8px;color:#b45309">Nenhuma marcação de ponto neste mês'+(setorNome()?' no setor '+esc(setorNome()):'')+'. Se a empresa não usa o ponto facial do app, lance as faltas direto na tabela.</div>';return;}
+  var tf=0,ta=0,ti=0,tn=0;A.forEach(function(r){tf+=r.faltas.length;ta+=r.atrMin;ti+=r.incomp.length;tn+=r.naFolga.length;});
+  var h=_pontoCab()+'<div style="font-size:13px;margin-top:8px">'+A.total+' marcação(ões) lida(s) · <b style="color:#b91c1c">'+tf+' falta(s)</b> · <b style="color:#b45309">'+_pHM(ta)+' de atrasos/saídas</b>'+(ti?' · <b style="color:#7c3aed">'+ti+' marcação(ões) incompleta(s)</b>':'')+(tn?' · <b style="color:#0369a1">'+tn+' ponto(s) em dia de folga</b>':'')+'</div>';
+  h+='<div style="overflow:auto;max-height:40vh;margin-top:6px;border:1px solid #ccfbf1;border-radius:10px;background:#fff"><table style="font-size:12px;width:100%;border-collapse:collapse;color:#0f172a"><thead style="position:sticky;top:0;background:#f0fdfa"><tr><th style="text-align:left;padding:6px">Pessoa</th><th>Presenças</th><th style="text-align:left">Faltas <span class="tiny" style="font-weight:400">(toque para abonar)</span></th><th style="text-align:left">Atrasos / saídas</th><th style="text-align:left">Incompletas</th><th style="text-align:left">Ponto na folga</th><th>Horas previstas</th><th>Horas no ponto</th></tr></thead><tbody>'
+   +A.map(function(r){var id=JSON.stringify(String(r.m.id)).replace(/"/g,"&quot;");
+     var fal=r.faltas.map(function(d){return '<span onclick="'+(fech?'':'pontoAbonar('+id+','+d+',true)')+'" title="Abonar (atestado, declaração, etc.)" style="cursor:'+(fech?'default':'pointer')+';display:inline-block;border-radius:6px;padding:1px 6px;margin:1px;background:#fee2e2;color:#991b1b;font-weight:700">'+pad(d)+'</span>';}).join("")
+       +r.abonadas.map(function(d){return '<span onclick="'+(fech?'':'pontoAbonar('+id+','+d+',false)')+'" title="Abonada — toque para desfazer" style="cursor:pointer;display:inline-block;border-radius:6px;padding:1px 6px;margin:1px;background:#f1f5f9;color:#64748b;text-decoration:line-through">'+pad(d)+'</span>';}).join("");
+     var atr=r.atrasos.map(function(a){return '<span title="'+(a.late?'chegou '+a.late+' min depois':'')+(a.late&&a.early?' · ':'')+(a.early?'saiu '+a.early+' min antes':'')+'" style="display:inline-block;border-radius:6px;padding:1px 6px;margin:1px;background:#fef3c7;color:#92400e">'+pad(a.d)+': '+a.min+'min</span>';}).join("");
+     return '<tr style="border-top:1px solid #f1f5f9"><td style="text-align:left;padding:5px 6px"><b>'+esc(r.m.nome)+'</b></td><td style="text-align:center">'+r.pres+'/'+r.serv+'</td><td>'+(fal||'<span style="color:#cbd5e1">—</span>')+'</td><td>'+(atr||'<span style="color:#cbd5e1">—</span>')+'</td><td>'+(_pDias(r.incomp,["#ede9fe","#5b21b6"])||'<span style="color:#cbd5e1">—</span>')+'</td><td>'+(_pDias(r.naFolga,["#e0f2fe","#075985"])||'<span style="color:#cbd5e1">—</span>')+'</td><td style="text-align:center">'+_pHM(r.prevMin)+'</td><td style="text-align:center">'+_pHM(r.realMin)+(r.extraMin?'<div class="tiny" style="color:#0369a1">+'+_pHM(r.extraMin)+' além do turno</div>':'')+'</td></tr>';}).join("")+'</tbody></table></div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">'+(fech?'<span class="tiny" style="color:#b91c1c">Competência fechada: reabra para aplicar.</span>':'<button class="btn primary" style="background:#0f766e;border-color:#0f766e" onclick="pontoAplicar()">✓ Levar faltas e atrasos para o fechamento</button>')+'<span id="pontoMsg" class="tiny"></span></div>';
+  h+='<div class="tiny" style="color:var(--mut);margin-top:6px;line-height:1.45">Marcação <b>incompleta</b> (só entrada ou só saída) não conta horas: ajuste o ponto ou combine com a pessoa. <b>Ponto na folga</b> e <b>horas além do turno</b> não viram hora extra sozinhos: lance a hora extra na escala quando ela for autorizada. Faltas abonadas não são descontadas.</div>';
+  box.innerHTML=h;}
+function pontoAbonar(id,d,on){var k=_folhaKey();var A=state.config.pontoAbono||(state.config.pontoAbono={});A[k]=A[k]||{};var l=A[k][id]=A[k][id]||[];var i=l.indexOf(d);if(on&&i<0)l.push(d);if(!on&&i>=0)l.splice(i,1);if(!l.length)delete A[k][id];saveConfig();
+  var m=byMil(isNaN(+id)?id:+id);try{log(on?"Falta abonada":"Abono desfeito",(m?m.nome:id)+" · dia "+pad(d)+"/"+k.slice(5));}catch(e){}
+  if(_pontoAp){_pontoAp.forEach(function(r){if(String(r.m.id)!==String(id))return;if(on){r.faltas=r.faltas.filter(function(x){return x!==d;});r.abonadas.push(d);}else{r.abonadas=r.abonadas.filter(function(x){return x!==d;});r.faltas.push(d);r.faltas.sort(function(a,b){return a-b;});}});}_pontoRender();}
+function pontoAplicar(){if(!isAdmin()||!_pontoAp)return;var k=_folhaKey();var F=state.config.folhaFaltas||(state.config.folhaFaltas={});var T=state.config.folhaAtrasos||(state.config.folhaAtrasos={});F[k]=F[k]||{};T[k]=T[k]||{};var nf=0,na=0;
+  _pontoAp.forEach(function(r){var id=r.m.id;if(r.faltas.length){F[k][id]=r.faltas.length;nf+=r.faltas.length;}else delete F[k][id];if(r.atrMin){T[k][id]=r.atrMin;na+=r.atrMin;}else delete T[k][id];});
+  saveConfig();try{log("Faltas e atrasos trazidos do ponto",k+" · "+nf+" falta(s) · "+_pHM(na)+" de atrasos");}catch(e){}
+  var keep=_pontoAp;_folhaRender();_pontoAp=keep;_pontoRender();var m=document.getElementById("pontoMsg");if(m){m.style.color="#047857";m.textContent="✓ Levado para o fechamento: "+nf+" falta(s) e "+_pHM(na)+" de atrasos/saídas.";}}
+(function(){var _rd=window._folhaRender;window._folhaRender=function(){_rd.apply(this,arguments);try{var b=document.getElementById("folhaBody");if(!b||!db||!state.user||!state.user.orgId)return;var x=document.createElement("div");x.id="pontoBox";x.style.cssText="margin:0 0 12px;border:2px solid #99f6e4;background:#f0fdfa;border-radius:14px;padding:10px 14px";b.insertBefore(x,b.firstChild);if(_pontoAp&&_pontoAp.k===_folhaKey())_pontoRender();else{_pontoAp=null;x.innerHTML=_pontoCab();}
+  [].forEach.call(b.querySelectorAll(".tiny"),function(el){if(el.innerHTML.indexOf("o app ainda não lê o ponto")>=0)el.innerHTML=el.innerHTML.replace("Faltas: informe aqui (o app ainda não lê o ponto).","Faltas e atrasos: informe aqui ou traga do ponto facial (🕒 no alto).");});}catch(e){}};
+  var _pa=window._pontoApurar;window._pontoApurar=function(){var r=_pa.apply(this,arguments);r.k=_folhaKey();return r;};})();
 </script>
 
 </body>
