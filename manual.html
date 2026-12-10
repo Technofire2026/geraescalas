@@ -46,6 +46,8 @@
   .tiny{font-size:13px}
   figure.tela{margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.06);break-inside:avoid}
   figure.tela img{display:block;width:100%;height:auto;border-radius:8px}
+  figure.tela.estreita{max-width:420px;margin-left:auto;margin-right:auto}
+  figure.tela.media{max-width:640px;margin-left:auto;margin-right:auto}
   figure.tela figcaption{font-size:12.5px;color:var(--mut);text-align:center;padding:6px 4px 2px}
   figure.cel{max-width:380px;margin-left:auto;margin-right:auto}
   .duo{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:center}.duo figure.cel{flex:1 1 240px;margin:12px 0 16px}
@@ -92,6 +94,9 @@
       <li><a href="#ponto">21. Controle de ponto</a></li>
       <li><a href="#rep">22. AFD, assinatura digital e termo</a></li>
       <li><a href="#medico">23. Plantão médico (hospital)</a></li>
+      <li><a href="#folha">24. Fechamento para a folha</a></li>
+      <li><a href="#contador">25. Contador e holerites</a></li>
+      <li><a href="#ge">26. Gê, o assistente</a></li>
       <li><a href="#faq">Dúvidas frequentes</a></li>
     </ol>
   </nav>
@@ -205,6 +210,9 @@
         <li>O app repete esse ciclo de 14 dias em todos os meses seguintes. <b>Sem folga fixa</b> desfaz.</li>
       </ul>
       <figure class="tela"><img src="manual-telas/08_times_folga_fixa.jpg" alt="Folga fixa do Time Alfa: os dias em azul são as folgas das duas primeiras semanas do ciclo." loading="lazy"><figcaption>Folga fixa do Time Alfa: os dias em azul são as folgas das duas primeiras semanas do ciclo.</figcaption></figure>
+      <h3>Folga fixa por dias da semana <span class="new">novo</span></h3>
+      <p>Para quem fecha ou folga sempre nos mesmos dias (ex.: <b>todo mundo folga segunda e terça</b>), no <b>📅 Folga fixa</b> do time escolha <b>📆 Dias da semana</b> e marque os dias. A opção <b>Também folgar no último [domingo] do mês</b> acrescenta, por exemplo, o último domingo para cumprir o descanso dominical. Para todos folgarem juntos, crie um time único (ex.: “Todos”) e ligue <b>👥 Rodízio por time</b>.</p>
+      <figure class="tela media"><img src="manual-telas/19_folga_fixa_semana.jpg" alt="Folga fixa por dias da semana: segunda e terça, mais o último domingo do mês." loading="lazy"><figcaption>Folga fixa por dias da semana: segunda e terça, mais o último domingo do mês.</figcaption></figure>
       <div class="warn">Se o ciclo passar de 5 dias seguidos de trabalho, ele só vale com <b>acordo coletivo de compensação</b>. Sem o acordo marcado, o app mantém o ciclo, avisa em vermelho e não dá o selo de conformidade.</div>
       <p>Na grade mensal, cada time aparece em um bloco separado, com o nome, o nº de pessoas e a folga fixa.</p>
     </section>
@@ -279,6 +287,15 @@
       </ul>
       <p>Cada pessoa fica <b>✔ Conforme</b>, <b>⚠ Atenção</b> ou <b>✖ Fora</b>, com o motivo escrito. O relatório sai em PDF e CSV, com as regras conferidas no cabeçalho.</p>
       <figure class="tela"><img src="manual-telas/06_conformidade.jpg" alt="Relatório de conformidade por pessoa, com o resumo e as regras conferidas." loading="lazy"><figcaption>Relatório de conformidade por pessoa, com o resumo e as regras conferidas.</figcaption></figure>
+      <h3>Mínimo de folgas no mês e folga compensatória <span class="new">novo</span></h3>
+      <p>Pela <b>Portaria MTE 2.141/2026</b>, com acordo de compensação, cada pessoa precisa de pelo menos <b>8 repousos</b> no mês de 28 dias e <b>9</b> nos meses de 29 a 31 dias. <b>Feriado não conta</b> como repouso semanal. Se alguém ficar abaixo, aparece um aviso com o botão <b>➕ Inserir folgas compensatórias</b>:</p>
+      <ul>
+        <li>Descreva do seu jeito (ex.: “prefiro nas quartas e no dia 16”), toque nos <b>dias da semana</b> ou nas <b>datas</b> do calendário.</li>
+        <li><b>Dar preferência aos pontos facultativos</b> (ex.: véspera de Natal) e, se quiser, <b>usar somente</b> os dias escolhidos.</li>
+        <li>Ou toque em <b>🤖 Deixar o Gê escolher</b>. Quem é do mesmo time folga junto.</li>
+        <li>Na grade, a folga compensatória aparece em verde (<b>FC</b>). Também dá para lançar uma a uma, tocando no dia da pessoa (aba <b>🟩 Folga compensatória</b>).</li>
+      </ul>
+      <figure class="tela estreita"><img src="manual-telas/20_folga_compensatoria.jpg" alt="Escolha dos dias das folgas compensatórias." loading="lazy"><figcaption>Escolha dos dias das folgas compensatórias.</figcaption></figure>
       <div class="tip">Se aparecer “pessoas sem sexo informado”, complete o cadastro. A regra dos domingos das mulheres só é conferida para quem está marcado como feminino.</div>
     </section>
 
@@ -294,8 +311,9 @@
         <tr><th>Acesso</th><th>O que pode</th></tr>
         <tr><td><b>Proprietário</b></td><td>Tudo: assinatura, filiais, operadores, backups da empresa toda.</td></tr>
         <tr><td><b>Administrador</b></td><td>Monta e altera escalas de todas as filiais. Não mexe em assinatura nem em operadores.</td></tr>
-        <tr><td><b>Gerente de filial</b> <span class="new">novo</span></td><td>Monta e altera escalas <b>só da filial dele</b>. Tem as Configurações do dia a dia (times, horários, assinaturas, cabeçalho, histórico, trocar senha). Não vê assinatura, filiais nem operadores.</td></tr>
-        <tr><td><b>Funcionário</b></td><td>Vê a própria escala e a do setor, pede permuta, recebe avisos e <b>assina a ciência</b> da escala.</td></tr>
+        <tr><td><b>Gerente de filial</b> <span class="new">novo</span></td><td>Monta e altera escalas <b>só da filial dele</b>. Tem as Configurações do dia a dia (times, horários, assinaturas, cabeçalho, histórico, trocar senha). Não vê assinatura, filiais nem operadores. No <b>Fechamento para a folha</b>, só confere.</td></tr>
+        <tr><td><b>Contador (folha)</b> <span class="new">novo</span></td><td>Entra direto na <b>Área do contador</b>: recebe os fechamentos, baixa os arquivos, informa os códigos das rubricas, pede o fechamento ao RH e devolve os holerites. <b>Não vê nem altera a escala.</b> Um mesmo contador pode atender várias empresas. Veja a seção 25.</td></tr>
+        <tr><td><b>Funcionário</b></td><td>Vê a própria escala e a do setor, pede permuta, recebe avisos, <b>assina a ciência</b> da escala, vê e <b>assina o holerite</b> e acompanha o próprio <b>banco de horas</b>.</td></tr>
         <tr><td><b>Visualização</b></td><td>Só consulta, sem alterar nada.</td></tr>
       </table>
       <h3>Cadastrar um operador</h3>
@@ -434,7 +452,7 @@
         <li><b>📷 Modo quiosque:</b> o tablet reconhece o rosto e registra entrada ou saída, mostrando um comprovante.</li>
         <li><b>Espelho de ponto:</b> nos Relatórios, por dia e por pessoa.</li>
       </ul>
-      <div class="tip">Os registros são gravados em sequência e encadeados (cada um “tranca” o anterior), para não serem alterados.</div>
+      <div class="tip">Os registros são gravados em sequência e encadeados (cada um “tranca” o anterior), para não serem alterados. Correções são feitas como <b>ajuste do RH</b>, à parte (seção 24). Em turno que passa da meia-noite, a saída de madrugada é reconhecida como saída do turno.</div>
     </section>
 
     <section id="rep">
@@ -482,6 +500,93 @@
       <p>Em <b>💰 Valores e faturamento</b>, defina o valor de cada tipo de plantão (dia, noite, 24h, feriado, sobreaviso e diarista) e veja o total por médico e do mês, com exportação em CSV.</p>
     </section>
 
+    <section id="folha">
+      <h2>24. Fechamento para a folha <span class="new">novo</span></h2>
+      <p class="lead">No fim do mês, o app junta a escala, o ponto, as faltas, as horas extras e o banco de horas e entrega tudo pronto para o sistema de folha do contador.</p>
+      <p>Abra pelo botão <b>💼 Fechamento p/ folha</b>, na barra da escala (ao lado de ➕ Hora extra). Precisa ter a escala do mês gerada.</p>
+      <h3>Conferir com o ponto facial</h3>
+      <p>Toque em <b>🕒 Ler o ponto do mês</b>. O app cruza as marcações com a escala de cada pessoa e mostra:</p>
+      <ul>
+        <li><b>Faltas:</b> dia de serviço sem nenhuma marcação. Toque no dia para <b>abonar</b> (atestado, declaração). O abono fica no histórico.</li>
+        <li><b>Atrasos e saídas antecipadas</b>, com a tolerância da CLT (art. 58): 5 minutos por marcação e 10 por dia. Passou disso, conta tudo.</li>
+        <li><b>Marcações incompletas</b> (só entrada ou só saída) e <b>ponto em dia de folga</b>.</li>
+        <li><b>Horas previstas</b> e <b>horas no ponto</b>, e quanto passou do turno.</li>
+      </ul>
+      <p>Toque em <b>✓ Levar faltas e atrasos para o fechamento</b> para preencher a tabela.</p>
+      <figure class="tela"><img src="manual-telas/22_fechamento_ponto.jpg" alt="Fechamento para a folha: conferência com o ponto e a tabela por pessoa." loading="lazy"><figcaption>Conferência com o ponto e a tabela por pessoa.</figcaption></figure>
+      <h3>Ajustar o ponto</h3>
+      <p>Em cada pessoa há o botão <b>✎ ajustar ponto</b> (ou toque num dia de “Incompleta”). Dá para <b>incluir uma marcação esquecida</b> ou <b>desconsiderar</b> uma duplicada, sempre com motivo. A marcação original <b>nunca é alterada</b> (Portaria 671): o ajuste fica registrado à parte, com quem fez e quando, e pode ser desfeito. Os ajustes valem no fechamento e no espelho de ponto.</p>
+      <figure class="tela media"><img src="manual-telas/23_ajuste_ponto.jpg" alt="Ajuste de ponto: marcação incluída pelo RH com motivo." loading="lazy"><figcaption>Ajuste de ponto: a saída esquecida foi incluída pelo RH, com o motivo.</figcaption></figure>
+      <h3>Banco de horas</h3>
+      <p>Toque em <b>Ativar banco de horas</b> e escolha em <b>⚙ Regras</b>:</p>
+      <ul>
+        <li><b>Tipo:</b> mensal (compensa no mesmo mês, art. 59 §6), semestral (acordo individual escrito, §5) ou anual (acordo coletivo, §2).</li>
+        <li><b>Mês em que o ciclo começa</b>, o que fazer com <b>saldo negativo</b> no fim (zerar ou descontar) e se os <b>atrasos debitam do banco</b>.</li>
+      </ul>
+      <p>As horas a mais do ponto (além do turno ou trabalho na folga) só entram com o <b>✓ do RH</b>. Dias com mais de 2h a mais aparecem com ⚠. Use <b>± lançar</b> para uma folga tirada com o banco ou um crédito combinado, e <b>extrato</b> para ver cada lançamento. No <b>último mês do ciclo</b>, o saldo positivo vai para a tabela como hora extra 50% e o ciclo seguinte começa zerado. O funcionário vê o próprio saldo e o extrato no celular.</p>
+      <figure class="tela"><img src="manual-telas/24_banco_horas.jpg" alt="Banco de horas: horas do ponto para aprovar e saldo por pessoa." loading="lazy"><figcaption>Banco de horas: horas do ponto para aprovar e saldo de cada pessoa.</figcaption></figure>
+      <h3>A tabela do fechamento</h3>
+      <p>Por pessoa: dias e horas trabalhadas, <b>horas noturnas</b> (22h às 5h, hora reduzida), <b>hora extra 50% e 100%</b> (100% em feriado ou folga), feriados trabalhados, férias, atestados, faltas, atrasos, repousos e banco de horas. Informe a <b>matrícula</b> de cada pessoa e, uma vez, os <b>códigos das rubricas (De-Para)</b> do sistema do contador.</p>
+      <ul>
+        <li><b>⬇ Exportar (CSV por rubrica)</b>: uma linha por pessoa e rubrica, para importar no sistema de folha.</li>
+        <li><b>⬇ Resumo por pessoa (CSV)</b>.</li>
+        <li><b>🔒 Fechar competência</b>: trava a escala do mês. Reabrir fica no histórico.</li>
+      </ul>
+      <div class="tip">O app organiza os dados da jornada. Valores, descontos (INSS, IRRF, FGTS) e eSocial são calculados pelo sistema de folha do contador.</div>
+      <h3>Quem faz o quê no fechamento</h3>
+      <table class="t">
+        <tr><th>Acesso</th><th>No fechamento</th></tr>
+        <tr><td><b>Proprietário e administrador</b></td><td>Tudo: lançar e abonar faltas, ajustar ponto, banco de horas, fechar a competência, enviar ao contador e subir holerites.</td></tr>
+        <tr><td><b>Gerente de filial</b></td><td>Só confere a filial dele: vê tudo, lê o ponto e baixa os relatórios.</td></tr>
+        <tr><td><b>Contador</b></td><td>Recebe pela Área do contador (seção 25).</td></tr>
+        <tr><td><b>Funcionário</b></td><td>Não vê o fechamento. Vê o próprio holerite e o banco de horas.</td></tr>
+      </table>
+    </section>
+
+    <section id="contador">
+      <h2>25. Contador e holerites <span class="new">novo</span></h2>
+      <p class="lead">O RH envia o fechamento pelo app, o escritório contábil processa a folha no sistema dele e devolve os holerites, que cada funcionário confere e assina no celular. Sem planilha, sem e-mail e sem papel.</p>
+      <h3>1. Cadastrar o contador</h3>
+      <p>Em <b>⚙ Configurações → Operadores</b>, escolha o acesso <b>Contador (folha)</b> e informe nome, e-mail e senha inicial. Se ele já tem conta no Gera Escalas (atende outra empresa), deixe a senha em branco: a conta é vinculada e ele escolhe a empresa em <b>🔄 Trocar empresa</b>.</p>
+      <h3>2. Enviar ao contador (RH)</h3>
+      <p>No <b>💼 Fechamento p/ folha</b>, toque em <b>📤 Enviar ao contador</b>. A competência <b>fecha sozinha</b>. Aparecem os botões <b>📋 Copiar aviso</b> e <b>WhatsApp</b>, com a mensagem pronta, e o histórico mostra quando o contador baixou.</p>
+      <h3>3. Área do contador</h3>
+      <ul>
+        <li><b>📥 Fechamentos recebidos:</b> baixe o <b>CSV por rubrica</b> ou o <b>Resumo</b>, ou toque em <b>Ver</b>. Ao baixar, o RH vê “baixado pelo contador”.</li>
+        <li><b>🔢 Códigos das rubricas (De-Para):</b> o contador informa uma vez, e vale para os próximos arquivos da empresa.</li>
+        <li><b>📨 Pedir o fechamento ao RH:</b> escolha a competência, o setor e um recado. O dono e os administradores recebem o aviso no sininho, e o pedido fica <b>atendido</b> quando o RH envia.</li>
+      </ul>
+      <figure class="tela"><img src="manual-telas/27_pedido_contador.jpg" alt="Pedido de fechamento feito pelo contador." loading="lazy"><figcaption>O contador pede o fechamento ao RH.</figcaption></figure>
+      <h3>4. Devolver os holerites</h3>
+      <p>Em <b>📄 Devolver holerites</b>, o contador escolhe o fechamento e sobe <b>um PDF com todos</b> ou <b>um PDF por pessoa</b>. O app lê cada página e identifica a pessoa pelo <b>CPF</b> ou pelo <b>nome</b>. Antes de enviar, cada página aparece com uma cor:</p>
+      <ul>
+        <li>🟢 <b>CPF confere:</b> vai direto, com as páginas de continuação.</li>
+        <li>🟡 <b>Achado só pelo nome:</b> só é enviado depois de marcado como conferido.</li>
+        <li>🔴 <b>Duas pessoas ou dois CPFs na mesma página:</b> bloqueado até separar.</li>
+        <li>🟠 <b>Sem dono</b> (pessoa fora da equipe ou PDF escaneado): só vai se alguém for escolhido à mão.</li>
+      </ul>
+      <figure class="tela"><img src="manual-telas/25_holerites_conferencia.jpg" alt="Conferência dos holerites antes do envio, com as cores de cada página." loading="lazy"><figcaption>Conferência dos holerites antes do envio.</figcaption></figure>
+      <div class="tip">Mantenha o <b>CPF</b> de todos no cadastro. O app avisa quem está sem CPF válido, porque o holerite dessas pessoas só pode ser achado pelo nome. O RH também pode subir os holerites (<b>📤 Subir holerites eu mesmo</b>), se o contador mandar os PDFs por e-mail.</div>
+      <h3>5. O funcionário assina no celular</h3>
+      <p>Ele recebe o aviso no sininho e uma faixa no app. Abre o holerite na própria tela (com <b>Baixar PDF</b> e <b>Tela cheia</b>), marca “Declaro que recebi” e confirma com a senha. A assinatura registra data e hora, IP, aparelho e um código do arquivo exato que ele viu.</p>
+      <figure class="tela estreita"><img src="manual-telas/26_holerite_celular.jpg" alt="Funcionário confere e assina o holerite no celular." loading="lazy"><figcaption>O funcionário confere e assina o holerite no celular.</figcaption></figure>
+      <h3>6. O RH acompanha</h3>
+      <p>No quadro <b>📄 Holerites</b> do fechamento: quantos assinaram, a situação de cada um (assinado, visto ou aguardando), <b>Ver</b>, o <b>relatório de assinaturas (CSV)</b> e o lembrete por WhatsApp para quem falta.</p>
+      <figure class="tela"><img src="manual-telas/28_holerites_rh.jpg" alt="Quadro de holerites do RH com a situação de cada assinatura." loading="lazy"><figcaption>O RH acompanha quem já assinou.</figcaption></figure>
+      <div class="warn">Os holerites ficam numa <b>pasta privada</b>: só a própria pessoa, o RH e o contador abrem. Holerite assinado não pode ser trocado nem apagado. A assinatura confirma o <b>recebimento</b>; dúvidas sobre valores são tratadas com o RH.</div>
+    </section>
+
+    <section id="ge">
+      <h2>26. Gê, o assistente <span class="new">novo</span></h2>
+      <p>O <b>Gê</b> é o bonequinho no canto da tela, ao lado do botão de suporte. Toque nele para:</p>
+      <ul>
+        <li><b>Descrever a escala do seu jeito</b> (ex.: “restaurante com 10 funcionários, todos folgam segunda e terça e no último domingo do mês, das 15h às 23h50”). Ele mostra na tela, passo a passo, onde clicar e, se for uma folga rotativa, pode <b>configurar tudo para você</b> com um toque (e desfazer).</li>
+        <li><b>Escolher um caso pronto</b>: todos folgam juntos, 5×2, times, 12×36, permuta, hora extra, férias e atestado, imprimir, folga compensatória e fechamento para a folha.</li>
+        <li><b>Avisos e lembretes</b>: problemas na escala com a solução em um toque, primeiros passos para quem está começando, novidades da lei e do app, <b>feriados</b> da semana, <b>aniversário</b> dos funcionários e da <b>fundação da empresa</b> (dá para buscar a data pelo CNPJ em Configurações → 🎉 Datas especiais) e o <b>Dia do Cliente</b>.</li>
+      </ul>
+      <figure class="tela estreita"><img src="manual-telas/21_ge.jpg" alt="Painel do Gê: descreva a escala ou escolha um caso pronto." loading="lazy"><figcaption>Descreva a escala ou escolha um caso pronto.</figcaption></figure>
+    </section>
+
     <section id="faq">
       <h2>Dúvidas frequentes</h2>
       <h3>O app segue a nova lei (fim da 6x1)?</h3>
@@ -494,6 +599,14 @@
       <p>Pela Lei 605/1949 e a Súmula 146 do TST, o dia é pago em dobro ou compensado com outra folga. Quem trabalhou aparece na coluna <b>Feriados 2×</b> da Estatística (com “pagamento em dobro” ligado em 🗓 Feriados) e no relatório <b>✅ Conformidade por pessoa</b>.</p>
       <h3>A escala continua de um mês para o outro?</h3>
       <p>Sim, com a opção de <b>continuidade</b> ligada no passo 5. Os times com folga fixa seguem o ciclo automaticamente.</p>
+      <h3>Meu contador precisa assinar o Gera Escalas?</h3>
+      <p>Não. Ele entra como um acesso da sua empresa (<b>Contador (folha)</b>), em <b>⚙ Configurações → Operadores</b>, e só vê a Área do contador.</p>
+      <h3>O app calcula a folha de pagamento?</h3>
+      <p>Não. Ele apura a jornada (dias, horas, noturno, extras, faltas, atrasos, banco de horas) e entrega no formato do sistema de folha. Salário, descontos e eSocial continuam com o contador.</p>
+      <h3>O funcionário não vê o holerite.</h3>
+      <p>Confira se ele tem acesso de <b>Funcionário</b> com a <b>pessoa na escala</b> escrita exatamente igual ao nome do holerite enviado, e se o setor está certo.</p>
+      <h3>Alguém esqueceu de bater o ponto.</h3>
+      <p>No fechamento, toque em <b>✎ ajustar ponto</b> na pessoa, inclua a marcação com o motivo. A marcação original continua guardada.</p>
       <h3>Alguém mudou a escala sem avisar. Como descubro?</h3>
       <p>Em <b>⚙ Configurações → Auditoria</b>: cada ação mostra quem fez, quando e o que mudou.</p>
       <h3>Apaguei algo por engano. Dá para voltar?</h3>
