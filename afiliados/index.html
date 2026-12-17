@@ -182,7 +182,7 @@
       <div class="appitem">🧑‍💼 <b>RH completo</b> nos planos RH: ponto facial (REP-P), banco de horas, fechamento para o contador, holerites assinados, admissão digital e dossiê.</div>
     </div>
     <p class="muted" style="font-size:13px;margin:10px 0 0"><b>Para quem vender:</b> bares, restaurantes, pizzarias, <b>hospitais, clínicas e UTIs</b>, segurança e portaria, plantões em geral — qualquer operação que monta escala.</p>
-    <p class="muted" style="font-size:13px;margin:6px 0 0"><b>Argumentos fortes:</b> 14 dias grátis · funciona no celular e no computador, sem instalar nada · planos a partir de R$ 99/mês.</p>
+    <p class="muted" style="font-size:13px;margin:6px 0 0"><b>Argumentos fortes:</b> demonstração por vídeo com a escala da própria empresa · funciona no celular e no computador, sem instalar nada · planos a partir de R$ 99/mês.</p>
   </div>
 
 
@@ -200,7 +200,7 @@
       <p><b>3. Como e quando recebe.</b> A comissão é paga por <b>PIX</b> na chave que você cadastrou, depois que o pagamento do cliente é <b>confirmado</b>. Para cobrir o prazo de arrependimento do cliente e eventuais estornos, pode haver um <b>prazo de carência</b> antes de a comissão ser liberada, e os pagamentos podem ser feitos <b>em lotes</b>. Pode haver um <b>valor mínimo</b> por pagamento; abaixo dele, o saldo acumula para o lote seguinte. O prazo de carência e o valor mínimo em vigor aparecem no seu painel. Mantenha sua chave PIX correta e ativa.</p>
       <p><b>4. Estornos e cancelamentos.</b> Se o pagamento do cliente for estornado, contestado (chargeback) ou cancelado antes de a comissão ser paga, a comissão é cancelada. Se já tiver sido paga, o valor poderá ser compensado em comissões futuras.</p>
       <p><b>5. Tributos.</b> Quando a lei exigir, a Technofire fará a <b>retenção dos tributos na fonte</b> e pagará o valor líquido, informando os valores retidos: para <b>pessoa física</b>, a contribuição ao INSS como contribuinte individual e o imposto de renda pela tabela em vigor; para <b>pessoa jurídica</b>, o imposto de renda sobre comissões, quando aplicável. Pessoa jurídica deverá emitir a nota fiscal de serviço quando solicitada. Cada afiliado é responsável pelos tributos e declarações que lhe cabem sobre o que recebe.</p>
-      <p><b>6. Atribuição.</b> O cliente é vinculado a você quando <b>cria a conta</b> pelo seu link. Vale mesmo que ele assine depois do período de teste.</p>
+      <p><b>6. Atribuição.</b> O cliente é vinculado a você quando <b>cria a conta</b> pelo seu link. Vale mesmo que ele assine depois, após a demonstração ou a proposta da equipe.</p>
       <p><b>7. Regras de conduta.</b> É proibido: autoindicação (assinar para si mesmo ou para empresa sua), spam, anúncios pagos usando a marca Gera Escalas sem autorização, cadastros falsos e qualquer promessa que o aplicativo não cumpra. A violação leva ao cancelamento das comissões envolvidas e do cadastro.</p>
       <p><b>8. Relação entre as partes.</b> A participação é uma parceria comercial autônoma: não cria vínculo de emprego, exclusividade, subordinação nem obrigação de metas. Você não pode assumir compromissos em nome da Technofire.</p>
       <p><b>9. Seus dados (LGPD).</b></p>
@@ -326,8 +326,8 @@ async function boot(){
   // aprovado → link + métricas
   var codigo=af.codigo||"";
   var link=SITE+"/?ref="+encodeURIComponent(codigo);
-  var msgWa=encodeURIComponent("📋 A nova lei trabalhista mudou as escalas (fim da 6x1).\n\nO Gera Escalas monta a escala 5x2 — e também plantões, turnos e giros — em minutos, pronta e dentro da lei. Teste 14 dias grátis:\n"+link);
-  var mailBody=encodeURIComponent("Olá!\n\nCom a nova lei trabalhista (fim da 6x1), a escala 5x2 virou necessidade. O Gera Escalas monta essa e outras escalas (plantões, turnos, giros) em minutos, prontas e dentro da lei.\n\nComece com 14 dias grátis:\n"+link+"\n\nAbraço!");
+  var msgWa=encodeURIComponent("📋 A nova lei trabalhista mudou as escalas (fim da 6x1).\n\nO Gera Escalas monta a escala 5x2 — e também plantões, turnos e giros — em minutos, pronta e dentro da lei. Conheça os planos ou peça uma demonstração:\n"+link);
+  var mailBody=encodeURIComponent("Olá!\n\nCom a nova lei trabalhista (fim da 6x1), a escala 5x2 virou necessidade. O Gera Escalas monta essa e outras escalas (plantões, turnos, giros) em minutos, prontas e dentro da lei.\n\nConheça os planos ou peça uma demonstração com a escala da sua empresa:\n"+link+"\n\nAbraço!");
   var corpo=''
     +'<div style="display:flex;align-items:center;gap:12px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:14px 16px">'
       +'<span class="logoimg" style="flex:0 0 auto;width:40px;height:40px"></span>'
@@ -336,7 +336,7 @@ async function boot(){
     +'<h3 style="margin-top:18px">Seu link de divulgação</h3>'
     +'<div class="linkbox"><input id="p_link" readonly value="'+esc(link)+'" onclick="this.select()">'
     +'<button class="btn dark" onclick="copiarLink()">📋 Copiar</button></div>'
-    +'<div style="font-size:12.5px;color:var(--mut);margin-top:6px">Ao compartilhar, aparece a prévia do Gera Escalas com a <b>chamada da nova lei 5x2</b>. Ao clicar, o cliente abre a landing e pode testar grátis.</div>'
+    +'<div style="font-size:12.5px;color:var(--mut);margin-top:6px">Ao compartilhar, aparece a prévia do Gera Escalas com a <b>chamada da nova lei 5x2</b>. Ao clicar, o cliente abre a página, cria a conta e escolhe um plano ou fala com a equipe.</div>'
     +'<div class="two" style="margin-top:12px">'
     +'<a class="btn wa block" href="https://wa.me/?text='+msgWa+'" target="_blank" rel="noopener">🟢 Enviar no WhatsApp</a>'
     +'<a class="btn ghost block" href="mailto:?subject='+encodeURIComponent("Nova lei: escala 5x2 pronta em minutos")+'&body='+mailBody+'">✉️ Enviar por e-mail</a>'
@@ -380,7 +380,7 @@ function _afComsLista(L){var box=$("p_coms");if(!box||!L.length)return;var ag=Da
   var sit=function(x){if(x.status==="cancelada")return ["cancelada","#f1f5f9","#64748b"];if(x.status==="paga")return ["paga em "+_dtb(x.paid_at),"#dcfce7","#166534"];if(x.confirmado_em===undefined)return ["a receber","#ede9fe","#5b21b6"];if(!x.confirmado_em)return ["aguardando o cliente pagar","#fef3c7","#92400e"];if(x.libera_em&&new Date(x.libera_em).getTime()>ag)return ["em carência até "+_dtb(x.libera_em),"#e0f2fe","#075985"];return ["liberada: entra no próximo pagamento","#ede9fe","#5b21b6"];};
   box.innerHTML='<h3 style="margin-top:16px">Suas comissões</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="text-align:left;color:#64748b"><th style="padding:6px 4px">Data</th><th>Plano</th><th>Valor</th><th>Recebido</th><th>Situação</th></tr></thead><tbody>'+L.map(function(x){var s=sit(x);var ret=(+x.inss||0)+(+x.irrf||0);return '<tr style="border-top:1px solid #eef0f6"><td style="padding:6px 4px">'+_dtb(x.created_at)+'</td><td>'+esc(x.plano||"")+'</td><td>R$ '+(+x.valor).toFixed(2).replace(".",",")+'</td><td>'+(x.status==="paga"?'R$ '+(x.valor_liquido!=null?+x.valor_liquido:+x.valor).toFixed(2).replace(".",",")+(ret?'<div style="font-size:11px;color:#64748b">retido R$ '+ret.toFixed(2).replace(".",",")+'</div>':''):'—')+'</td><td><span style="display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;background:'+s[1]+';color:'+s[2]+'">'+esc(s[0])+'</span></td></tr>';}).join("")+'</tbody></table></div>';}
 function copiarLink(){ var i=$("p_link"); if(!i)return; i.select(); _copy(i.value,"p_cmsg"); }
-function copiarMsg(link){ var t="Conheça o Gera Escalas — monte escalas de serviço (plantões, folgas 5x2, turnos) em minutos. Comece com 14 dias grátis: "+link; _copy(t,"p_cmsg"); }
+function copiarMsg(link){ var t="Conheça o Gera Escalas — monte escalas de serviço (plantões, folgas 5x2, turnos) em minutos. Conheça os planos ou peça uma demonstração: "+link; _copy(t,"p_cmsg"); }
 function _copy(txt,msgId){
   function ok(){ setMsg(msgId,"✓ Copiado! Agora é só colar e divulgar.","var(--ok)"); setTimeout(function(){setMsg(msgId,"");},2500); }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok).catch(function(){ _fallback(txt); ok(); }); }
