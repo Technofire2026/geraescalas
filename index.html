@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* links antigos do aplicativo (convites, admissão, recuperação de senha, etc.) seguem para /app */
-(function(){try{var q=new URLSearchParams(location.search),hs=location.hash||"";var outros=[];q.forEach(function(v,k){if(k!=="ref"&&k.indexOf("utm_")!==0&&k!=="fbclid"&&k!=="gclid")outros.push(k);});
-  if(outros.length||/access_token|refresh_token|type=recovery|type=signup|type=invite|error_description/.test(hs)){location.replace("/app/"+location.search+hs);}}catch(e){}})();
+/* só links do aplicativo (admissão digital, recuperação de senha, convite) seguem para /app; links do Instagram, WhatsApp e afiliados ficam na landing */
+(function(){try{var q=new URLSearchParams(location.search),hs=location.hash||"";
+  if(q.get("admissao")||/access_token=|refresh_token=|type=recovery|type=signup|type=invite|type=magiclink|error_description=/.test(hs)){location.replace("/app/"+location.search+hs);}}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gera Escalas · O RH de quem trabalha em escala</title>
