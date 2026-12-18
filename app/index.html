@@ -660,7 +660,7 @@
     </div>
   </section>
 
-  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.200</span></span></footer>
+  <footer><span class="noprint">Confira a escala antes de publicar.<br>© 2026 <b>Gera Escalas</b> · <span class="lnk" onclick="openAbout()">Sobre &amp; Política de Privacidade</span> · <span style="color:var(--mut2)">v13.201</span></span></footer>
 </main>
 
 <div id="aboutmodal" class="modal" style="display:none" onclick="if(event.target===this)closeAbout()">
@@ -3878,7 +3878,7 @@ function _gradeMedicoTabela(fs){
       if(_papel==="diarista"){if(!_weC&&!isFeriado(dt))marca={t:"R",c:"#0ea5e9",ti:"Diarista (rotina diurna)"};}
       else if(_papel==="sobreaviso"){if(_sobreArr(res,d).map(String).indexOf(String(m.id))>=0)marca={t:"A",c:"#d97706",ti:"Sobreaviso (prontidão)"};}
       else{for(var si=0;si<res.shifts.length;si++){var s=res.shifts[si];var arr=(res.slots[s]&&res.slots[s][d])||[];if(arr.map(String).indexOf(String(m.id))>=0){marca={t:tagOf[s],c:"#16a34a",ti:"Plantão"};break;}}}
-      var cell=_fer?'<span title="Férias" style="font-size:'+_em+'px">🏖️</span>':(_ate?'<span title="Atestado" style="font-size:'+_em+'px">🩹</span>':(marca?'<b title="'+marca.ti+'" style="color:'+marca.c+'">'+marca.t+'</b>':'<span title="Folga" style="color:#2563eb">·</span>'));
+      var cell=_fer?'<span title="Férias" style="font-size:'+_em+'px">🏖️</span>':(_ate?'<span title="Atestado" style="font-size:'+_em+'px">🩹</span>':(marca?'<b title="'+marca.ti+'" style="color:'+marca.c+'">'+marca.t+'</b>':'<span title="Folga" style="color:#2563eb;font-weight:700">F</span>'));
       var _wd2=dt.getDay(),_bg=((_wd2===0||_wd2===6)?';background:#eef2ff':'');
       var _exh=((res.extras&&res.extras[d])||[]).filter(function(e){return String(e.id)===String(m.id);}).reduce(function(a,e){return a+(+e.horas||0);},0);
       var _mk=_exh>0?'<br><span style="font-size:'+Math.max(7,Math.round(_fs*0.6))+'px;color:#ea580c;font-weight:700">+'+_exh+'h</span>':'';
@@ -3893,7 +3893,7 @@ function _medLegenda(res){
   var t=[];if(res.turno==="12h"){t.push('<b style="color:#16a34a">D</b> plantão dia');t.push('<b style="color:#16a34a">N</b> plantão noite');}else t.push('<b style="color:#16a34a">P</b> plantão 24h');
   if(res.temDiarista)t.push('<b style="color:#0ea5e9">R</b> diarista (rotina)');
   if(res.temSobre)t.push('<b style="color:#d97706">A</b> sobreaviso');
-  t.push('<b style="color:#2563eb">·</b> folga');t.push('🏖️ férias');t.push('🩹 atestado');t.push('<b style="color:#ea580c">+Xh</b> hora extra');
+  t.push('<b style="color:#2563eb">F</b> folga');t.push('🏖️ férias');t.push('🩹 atestado');t.push('<b style="color:#ea580c">+Xh</b> hora extra');
   return '<div class="tiny" style="margin-top:6px;color:var(--mut)">'+t.join(" · ")+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra</span>':'')+'</div>';
 }
 function _diaMedicoTabela(){
@@ -3958,7 +3958,7 @@ function _gradeServicoTabela(fs){
       var _dt=new Date(year,month,gd2);
       var _fer=!isCiclo&&onVacation(m,_dt),_ate=!isCiclo&&onAtestado(m,_dt);
       var colIdx=-1;for(var ci=0;ci<cols.length;ci++){var x=_celAtual(gd2,ci);if(x&&String(x.id)===String(m.id)){colIdx=ci;break;}}
-      var cell=_fer?'<span title="Férias" style="font-size:'+_em+'px">🏖️</span>':(_ate?'<span title="Atestado/afastado" style="font-size:'+_em+'px">🩹</span>':(colIdx>=0?_tagServ(colTag(colIdx),cols[colIdx].lab):'<span title="Folga" style="color:#2563eb">·</span>'));
+      var cell=_fer?'<span title="Férias" style="font-size:'+_em+'px">🏖️</span>':(_ate?'<span title="Atestado/afastado" style="font-size:'+_em+'px">🩹</span>':(colIdx>=0?_tagServ(colTag(colIdx),cols[colIdx].lab):'<span title="Folga" style="color:#2563eb;font-weight:700">F</span>'));
       var _wd2=_dt.getDay();
       var _exc=((res.extras&&res.extras[gd2])||[]).filter(function(e){return String(e.id)===String(m.id);});
       var _exh=_exc.reduce(function(a,e){return a+(+e.horas||0);},0);
@@ -3976,7 +3976,7 @@ function _gradeServicoLegenda(res){
   var cols=_colsOf(res),parts=[];
   if(cols.length===1)parts.push('<b style="color:#16a34a">S</b> em serviço');
   else cols.forEach(function(c,i){parts.push(_tagServ(_gradeTag(cols,i),c.lab)+' '+esc(String(c.lab||'').replace(/\s*\(turma\)/i,''))+(c.hhmm?' <b>'+esc(c.hhmm)+'</b>':''));});
-  parts.push('<b style="color:#2563eb">·</b> folga');parts.push('<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado');parts.push('<span style="background:#a16207;color:#fff;border-radius:3px;padding:0 4px">\u25C7</span> ponto facultativo');parts.push('🏖️ férias');parts.push('🩹 atestado');parts.push('<b style="color:#ea580c">+Xh</b> hora extra');
+  parts.push('<b style="color:#2563eb">F</b> folga');parts.push('<span style="background:#b45309;color:#fff;border-radius:3px;padding:0 4px">\u2605</span> feriado');parts.push('<span style="background:#a16207;color:#fff;border-radius:3px;padding:0 4px">\u25C7</span> ponto facultativo');parts.push('🏖️ férias');parts.push('🩹 atestado');parts.push('<b style="color:#ea580c">+Xh</b> hora extra');
   return '<div class="tiny" style="margin-top:6px;color:var(--mut)">'+parts.join(" · ")+(isAdmin()?' · <span class="noprint">clique numa célula para lançar hora extra'+(res.tipo==="ciclo"?' (escolha a pessoa)':'')+'</span>':'')+'</div>';
 }
 function abrirGradeFull(){
@@ -5021,7 +5021,7 @@ function renderStats(){
   document.getElementById("statsummary").innerHTML=
     '<div>Total de serviços no mês: <b>'+totalServ+'</b></div>'+
     '<div>Mais serviço: <b>'+esc(topServ.join(", "))+'</b> ('+_mxS+')</div>'+
-    (topWk.length?'<div>Mais fins de semana: <b>'+esc(topWk.join(", "))+'</b> ('+_mxW+' giros)</div>':'')+
+    (topWk.length?'<div>Mais fins de semana: <b>'+esc(topWk.join(", "))+'</b> ('+_mxW+((res.giroBase||res.tipo==="giro"||res.tipo==="3giros")?' giros':(_mxW===1?' plantão':' plantões'))+')</div>':'')+
     (totalCob>0?'<div>Coberturas de afastamento: <b>'+totalCob+'</b> giro(s)</div>':'')+
     '<div>Carga hor\u00e1ria total no m\u00eas: <b>'+rows.reduce((a,s)=>a+(s.horas||0),0)+'h</b></div>'+
     (function(){var f=rows.filter(s=>s.folgao>0).sort((a,b)=>b.folgao-a.folgao).map(s=>esc(s.ref.nome)+' ('+s.folgao+')');return f.length?'<div>Folg\u00e3o / folga estendida (entrou no s\u00e1bado): <b>'+f.join(", ")+'</b></div>':'';})();
@@ -5745,6 +5745,7 @@ async function ativarPush(){
   }catch(e){say("Erro: "+(e.message||e),"#b91c1c");}
 }
 var NOVIDADES=[
+{ver:"13.201",titulo:"📅 Grade mensal com F de folga",itens:["Na grade mensal, a folga aparece como F (azul), ao lado do S de serviço","No horário livre, o regime (ex.: 12×36) aparece no horário da escala, no mapa do dia e nos relatórios, como nos outros ciclos","Estatística: \"Mais fins de semana\" conta plantões (e não giros) nas escalas de plantão"]},
 {ver:"13.200",titulo:"🍳 Ciclo por times com horário livre (ex.: 12×36 só de dia)",itens:["Novo regime no Ciclo por times: Horário livre, com a entrada e a saída que você define","A cada dia um time trabalha e o outro folga; com 2 times e 07h às 19h fica 12×36 (ex.: 4 cozinheiras, 2 por dia)","Fora do horário o setor fica sem escala; o regime (12×36, 10×38…) é calculado sozinho","Horas, conformidade, mapa do dia, ponto e impressão seguem o horário escolhido; o Gê também configura"]},
   {ver:"13.199",titulo:"🖋️ Configuração das assinaturas mais clara",itens:["Assinaturas em dois cartões lado a lado (1ª à esquerda, 2ª à direita), cada um com nome, cargo e papel na escala","Prévia ao vivo de como cada assinatura sai na impressão"]},
   {ver:"13.198",titulo:"🖋️ Segunda assinatura livre",itens:["Em Configurações → Assinaturas, “Quem assina a escala” tem a opção ✍ Outra pessoa: digite nome e cargo de alguém de fora da equipe do setor (ex.: o Diretor Executivo que aprova a escala das Cuidadoras)","Sugestões de rótulo: Elaborado por (RH / DP), Conferido por, Aprovado por, Visto da Direção","Siglas como RH, DP e UTI ficam em maiúsculas no carimbo"]},
@@ -6759,7 +6760,7 @@ function _fixoAvisoHTML(res){try{var sc=state.schedule;if(!res||!sc)return "";va
   return '<div style="margin-top:5px">'+out.join(' · ')+'.'+(_passa?(_ac?' Permitido pelo <b>acordo coletivo de compensação</b> (até 6 dias seguidos, folga no 7º e média de 2 folgas por semana no mês).':' <b style="color:#b91c1c">Sem acordo coletivo o limite é 5 dias seguidos:</b> este ciclo só é válido com acordo ou convenção coletiva de compensação. Se a empresa tiver, marque essa opção na configuração; se não, ajuste a folga fixa do time.'):'')+'</div>';}catch(e){return "";}}
 </script>
 <script>
-/* ===== Relatório de conformidade por pessoa (v13.200) ===== */
+/* ===== Relatório de conformidade por pessoa (v13.201) ===== */
 function _confLinhas(grupoNome){
   var res=state.schedule.result,y=state.schedule.year,mo=state.schedule.month,N=res.N;
   var cfg=res.cfg||{};var acordo=_acordoOn(res);var trab=+(cfg.trab||5);
@@ -6966,7 +6967,7 @@ function setAvisoAuto(on){state.config.avisoAuto=!!on;saveConfig();try{log("Avis
 </script>
 
 <script>
-/* Horários de cada tipo de escala dentro de "Editar regras" (v13.200) */
+/* Horários de cada tipo de escala dentro de "Editar regras" (v13.201) */
 function _horDados(){var H=state.config.hor||{};return {g2:H.giro2||[["07:00","19:00"],["19:00","07:00"]],g3:H.giro3||[["07:00","15:00"],["15:00","23:00"],["23:00","07:00"]],h24:(H.h24||[["08:00","08:00"]])[0],tn:H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"]}};}
 function _hti(id,v){return '<input type="time" id="'+id+'" value="'+esc(v||"")+'" onchange="_horTipoSalvar()" style="font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px">';}
 function _horTipoRender(){var box=document.getElementById("horTipoBox");if(!box)return;var t=(document.getElementById("tipo")||{}).value||state.config.tipo||"giro";var D=_horDados();var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center';var lb='font-weight:700;color:var(--mut)';var h="";
@@ -6995,7 +6996,7 @@ function _horTipoSalvar(){if(!isAdmin())return;var t=(document.getElementById("t
   try{_horTipoRender();}catch(e){}})();
 </script>
 <script>
-/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.200) */
+/* Atribuir pessoas aos times — quadro por time, busca, seleção em lote e arrastar (v13.201) */
 var _tAs={sel:{},q:""};
 function _tAsNome(m){return (m.posto?m.posto+" ":"")+m.nome;}
 function _tAssignHTML(ts){var mils=state.militares||[];var ids={};ts.forEach(function(t){ids[t.id]=1;});
@@ -7023,7 +7024,7 @@ function _tAsMover(){var lista=Object.keys(_tAs.sel).filter(function(k){return _
 function _tAsDrop(ev,col){ev.preventDefault();col.style.background="";var id=ev.dataTransfer.getData("text/plain");if(!id)return;var tid=col.getAttribute("data-tid")||"";var lista=_tAs.sel[id]?Object.keys(_tAs.sel).filter(function(k){return _tAs.sel[k];}):[id];_tAs.sel={};_tAsAplicar(lista,tid);}
 </script>
 <script>
-/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.200) ===== */
+/* ===== Ciência da escala — assinatura eletrônica do funcionário (v13.201) ===== */
 var _DSEMA=["dom","seg","ter","qua","qui","sex","sáb"];
 async function _cienciaHash(ym,nome,t){return await _sha256hex(ym+"|"+String(nome||"").trim().toLowerCase()+"|"+t);}
 function _fmtDH(iso){var d=new Date(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" às "+pad(d.getHours())+":"+pad(d.getMinutes());}
@@ -7096,7 +7097,7 @@ function cienciaLembrar(){var l=state._cienPend||[];var n=0;l.forEach(function(n
 </script>
 
 <script>
-/* Período de teste: libera só a escala do mês atual (v13.200) */
+/* Período de teste: libera só a escala do mês atual (v13.201) */
 function _emTeste(){try{return _proAtivo().motivo==="trial";}catch(e){return false;}}
 function _mesSelecionado(){var y=parseInt((document.getElementById("ano")||{}).value,10),m=parseInt((document.getElementById("mes")||{}).value,10);return {y:y,m:m};}
 function _testeMesOk(){if(!_emTeste())return true;var h=new Date(),s=_mesSelecionado();return s.y===h.getFullYear()&&s.m===h.getMonth();}
@@ -7113,7 +7114,7 @@ function _testeNota(){var box=document.getElementById("contBox");if(!box)return;
 </script>
 
 <script>
-/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.200 ===== */
+/* ===== Folga compensatória (Portaria MTE 2.141/2026) — v13.201 ===== */
 function _ehFC(res,d,id){return !!(res&&res.fc&&res.fc[d]&&res.fc[d].some(function(x){return String(x)===String(id);}));}
 function _temFC(){var r=state.schedule&&state.schedule.result;if(!r||!r.fc)return false;return Object.keys(r.fc).some(function(k){return (r.fc[k]||[]).length;});}
 function _fcFolga(res,d,id){return (res.folga[d]||[]).some(function(x){return String(x.id)===String(id);});}
@@ -7164,7 +7165,7 @@ function _cellFC(on){if(!isAdmin())return;var s=state._cellSel;if(!s)return;var 
 </script>
 
 <script>
-/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.200 ===== */
+/* ===== Folga fixa do time por DIAS DA SEMANA (+ último <dia> do mês) — v13.201 ===== */
 var _DSL2=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_DSN2=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _tfAtiva(fx){if(!fx)return false;if(fx.modo==="semana")return !!(((fx.sem||[]).length)||fx.ult);return !!(fx.ref&&fx.dias&&fx.dias.length);}
 function _tfUltimo(y,m,w){var N=new Date(y,m+1,0).getDate();for(var d=N;d>=1;d--){if(new Date(y,m,d).getDay()===w)return d;}return 0;}
@@ -7236,7 +7237,7 @@ body.ge-tour #waFab,body.ge-tour #geFab,body.ge-tour #geDica{display:none!import
 <div id="geSpot"></div>
 <div id="geBubble"><span class="ge-svg"></span><div style="flex:1;min-width:0"><div class="gb-n" id="geNum"></div><div class="gb-t" id="geFalaTour"></div><div class="gb-a"><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" onclick="geSair()">Sair</button><button class="btn ghost" style="padding:5px 11px;font-size:12.5px" id="geVoltar" onclick="gePasso(-1)">◀ Voltar</button><button class="btn primary" style="padding:5px 13px;font-size:12.5px" id="geProx" onclick="gePasso(1)">Próximo ▶</button></div></div></div>
 <script>
-/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.200 ===== */
+/* ===== Gê: ajudante na tela (tour guiado) + IA — v13.201 ===== */
 var GE_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="15" width="46" height="41" rx="11" fill="#4f46e5"/><rect x="9" y="15" width="46" height="13" rx="7" fill="#3730a3"/><rect x="18" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="40" y="9" width="6" height="11" rx="3" fill="#fbbf24"/><rect x="15" y="30" width="34" height="21" rx="7" fill="#fff"/><ellipse class="ge-eye" cx="25.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><ellipse class="ge-eye" cx="38.5" cy="38.5" rx="3" ry="3.4" fill="#1e1b4b"/><path d="M27 44.5q5 4.2 10 0" stroke="#1e1b4b" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="20" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><circle cx="44" cy="44" r="2.2" fill="#fda4af" opacity=".8"/><path d="M55 33q6-2 6-9" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="61" cy="23" r="3" fill="#fbbf24"/></svg>';
 var _geEditor=function(){var p=document.getElementById("cfgEditor");if(p&&(p.style.display==="none"||!p.style.display))toggleCfgEditor();};
 var _geCfgOn=function(){var c=document.getElementById("configcard");if(c&&c.style.display==="none")openConfig();};
@@ -7385,7 +7386,7 @@ document.addEventListener("keydown",function(e){if(document.getElementById("geBu
 </script>
 
 <script>
-/* ===== Avisos de domingo sempre conferidos com a escala que está na tela — v13.200 ===== */
+/* ===== Avisos de domingo sempre conferidos com a escala que está na tela — v13.201 ===== */
 function _domRecalc(res,y,mo){if(!res||res.tipo!=="folga"||!res.folga)return;var N=res.N||new Date(y,mo+1,0).getDate();var su=[];for(var d=1;d<=N;d++){if(new Date(y,mo,d).getDay()===0)su.push(d);}
   var cfg=res.cfg||state.config.folgaCfg||{};var alvo=Math.max(1,parseInt(cfg.domFolgas||1,10));var alvoF=Math.max(alvo,Math.ceil(su.length/2));var mul=(cfg.mulherDom!==false);
   var info={};(res.stats||[]).forEach(function(s){var m=s.ref;if(!m)return;var disp=su.filter(function(d){return !isUnavailable(m,new Date(y,mo,d));});
@@ -7397,7 +7398,7 @@ function _domRecalc(res,y,mo){if(!res||res.tipo!=="folga"||!res.folga)return;var
 </script>
 
 <script>
-/* ===== Gê configura a escala para o cliente (etapa 1) — v13.200 ===== */
+/* ===== Gê configura a escala para o cliente (etapa 1) — v13.201 ===== */
 var _GE_DN=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],_GE_DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _geHora(v){return (typeof v==="string"&&/^([01]?\d|2[0-3]):[0-5]\d$/.test(v.trim()))?v.trim().padStart(5,"0"):null;}
 function _geDiasArr(a){if(!Array.isArray(a))return null;var o=[];a.forEach(function(x){x=parseInt(x,10);if(x>=0&&x<=6&&o.indexOf(x)<0)o.push(x);});return o;}
@@ -7473,7 +7474,7 @@ function geDesfazerCfg(){if(!isAdmin()||!window._geUndo)return;try{var u=JSON.pa
 </script>
 
 <script>
-/* ===== Gê — etapas 2 e 3: avisos com conserto, primeiros passos e recados — v13.200 ===== */
+/* ===== Gê — etapas 2 e 3: avisos com conserto, primeiros passos e recados — v13.201 ===== */
 var _geRec=[];          // recados ativos (prioridade, mais alto primeiro)
 function _geVistos(){try{return JSON.parse(localStorage.getItem("ge_vistos")||"{}");}catch(e){return {};}}
 function _geVisto(id){var v=_geVistos();v[id]=Date.now();try{var ks=Object.keys(v);if(ks.length>300){ks.sort(function(a,b){return v[a]-v[b];}).slice(0,100).forEach(function(k){delete v[k];});}localStorage.setItem("ge_vistos",JSON.stringify(v));}catch(e){}}
@@ -7594,7 +7595,7 @@ function geEmpSalvar(){if(!isOwner())return;var e=state.config.empresa||{};var t
 </script>
 
 <script>
-/* ===== Folga compensatória: o cliente escolhe os dias preferidos — v13.200 ===== */
+/* ===== Folga compensatória: o cliente escolhe os dias preferidos — v13.201 ===== */
 var _FC_DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 function _fcPrefParse(t){var o={sem:[],datas:[]};t=" "+(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")+" ";
   [["domingo",0],["segunda",1],["terca",2],["quarta",3],["quinta",4],["sexta",5],["sabado",6]].forEach(function(x){if(new RegExp("\\b"+x[0]+"s?\\b").test(t))o.sem.push(x[1]);});
@@ -7641,7 +7642,7 @@ function _fcPrefAplicar(auto){var S=window._fcSel;var pref=auto?{pf:true}:{sem:S
   </div>
 </div>
 <script>
-/* ===== Fase 1 — Fechamento para a folha: apuração, De-Para de rubricas, exportação e trava da competência — v13.200 ===== */
+/* ===== Fase 1 — Fechamento para a folha: apuração, De-Para de rubricas, exportação e trava da competência — v13.201 ===== */
 var FOLHA_ITENS=[
  {k:"dias",d:"Dias trabalhados",u:"dias"},{k:"hnorm",d:"Horas trabalhadas",u:"horas"},{k:"hnot",d:"Horas noturnas (reduzidas)",u:"horas"},
  {k:"he50",d:"Hora extra 50%",u:"horas"},{k:"he100",d:"Hora extra 100%",u:"horas"},{k:"fertrab",d:"Feriados trabalhados",u:"dias"},
@@ -7715,7 +7716,7 @@ function folhaReabrir(){if(!isAdmin())return;var sc=state.schedule;var k=sc.year
 </style>
 <div id="contArea"></div>
 <script>
-/* ===== Perfil Contador + Enviar ao contador — v13.200 ===== */
+/* ===== Perfil Contador + Enviar ao contador — v13.201 ===== */
 function isContador(){return !!(state.user&&state.user.role==="contador");}
 var _MESES_F=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function _compTxt(c){var p=String(c||"").split("-");return (_MESES_F[(+p[1]||1)-1]||"")+"/"+p[0];}
@@ -7779,7 +7780,7 @@ async function contBaixar(i,tipo){var x=_contEnvios[i];if(!x)return;var P=(x.dad
   var _lo=window.logout;window.logout=async function(){var a=document.getElementById("contArea");if(a){a.style.display="none";a.innerHTML="";}document.body.style.overflow="";window._contFeito=null;window._holBarFeito=null;var hb=document.getElementById("holBar");if(hb)hb.remove();window._saindo=true;try{return await _lo.apply(this,arguments);}finally{window._saindo=false;}};})();
 </script>
 <script>
-/* ===== Holerites: contador devolve, funcionário assina — v13.200 ===== */
+/* ===== Holerites: contador devolve, funcionário assina — v13.201 ===== */
 var HOL_PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 var HOL_PDFJS_W="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 var HOL_PDFLIB="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js";
@@ -7978,7 +7979,7 @@ async function holAssinar(){var m=document.getElementById("hol_msg");function sa
 </script>
 
 <script>
-/* ===== Fechamento: apuração pelo ponto facial (faltas, atrasos, horas reais) — v13.200 ===== */
+/* ===== Fechamento: apuração pelo ponto facial (faltas, atrasos, horas reais) — v13.201 ===== */
 FOLHA_ITENS.splice(FOLHA_ITENS.findIndex(function(it){return it.k==="faltas";})+1,0,{k:"atr",d:"Atrasos e saídas antecipadas",u:"horas"});
 (function(){var _ap=window._folhaApurar;window._folhaApurar=function(){var rows=_ap.apply(this,arguments);var k=_folhaKey();var A=(state.config.folhaAtrasos||{})[k]||{};rows.forEach(function(r){r.atr=(+A[r.m.id]||0)/60;});return rows;};})();
 var _PTOL=5,_PTOLDIA=10;
@@ -8048,7 +8049,7 @@ function pontoAplicar(){if(!isAdmin()||!_pontoAp)return;var k=_folhaKey();var F=
 </script>
 
 <script>
-/* ===== Banco de horas — v13.200 ===== */
+/* ===== Banco de horas — v13.201 ===== */
 FOLHA_ITENS.push({k:"bhpag",d:"Banco de horas vencido (pagar como HE 50%)",u:"horas"},{k:"bhdesc",d:"Banco de horas negativo (descontar)",u:"horas"});
 var BH_MOD={mensal:{n:1,t:"Mensal (compensa no mesmo mês)",lei:"CLT art. 59 §6: acordo individual, inclusive tácito; a compensação tem que acontecer no mesmo mês."},
   semestral:{n:6,t:"Semestral (até 6 meses)",lei:"CLT art. 59 §5: exige acordo individual ESCRITO com cada funcionário."},
@@ -8142,7 +8143,7 @@ function _bhRender(){var box=document.getElementById("bhBox");if(!box)return;var
 #folhaBody.folha-ro [onclick*="folhaFecharComp"],#folhaBody.folha-ro [onclick*="folhaReabrir"],#folhaBody.folha-ro [onclick*="folhaEnviarContador"],#folhaBody.folha-ro [onclick*="pontoAplicar"],#folhaBody.folha-ro [onclick*="bhLancarPonto"],#folhaBody.folha-ro [onclick*="bhAjuste"],#folhaBody.folha-ro [onclick*="bhCfg"],#folhaBody.folha-ro [onclick*="bhSelTodos"],#folhaBody.folha-ro [onclick*="holRHSubir"],#folhaBody.folha-ro [onclick*="bhCfgBox"]{display:none!important}
 </style>
 <script>
-/* ===== Fechamento: gerente só confere — v13.200 ===== */
+/* ===== Fechamento: gerente só confere — v13.201 ===== */
 function _folhaSoConfere(){return isGerente();}
 (function(){var _rd=window._folhaRender;window._folhaRender=function(){_rd.apply(this,arguments);var b=document.getElementById("folhaBody");if(!b)return;
   if(_folhaSoConfere()){b.classList.add("folha-ro");if(!document.getElementById("folhaRoAviso")){var a=document.createElement("div");a.id="folhaRoAviso";a.style.cssText="margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:13px";a.innerHTML="👀 <b>Modo conferência (gerente).</b> Você vê tudo da sua filial e pode baixar os relatórios. Lançar faltas, abonar, mexer no banco de horas, fechar a competência e enviar ao contador ficam com o <b>dono</b> ou o <b>administrador</b>.";b.insertBefore(a,b.firstChild);}}
@@ -8154,7 +8155,7 @@ function _folhaSoConfere(){return isGerente();}
 #folhaBody.folha-ro [onclick*="pontoAjustar"]{display:none!important}
 </style>
 <script>
-/* ===== Ajuste de ponto pelo RH, saldo do banco para o funcionário, pedido de fechamento pelo contador — v13.200 ===== */
+/* ===== Ajuste de ponto pelo RH, saldo do banco para o funcionário, pedido de fechamento pelo contador — v13.201 ===== */
 function _sqlFalta(e){return /ponto_ajustes|bh_saldos|folha_pedidos|relation|does not exist|schema cache/i.test((e&&e.message)||"");}
 /* ---------- 1) Ajuste de ponto ---------- */
 var _pontoRaw=null;
@@ -8268,7 +8269,7 @@ async function _pedRH(){var b=document.getElementById("folhaBody");if(!b||!db||!
 </script>
 
 <script>
-/* ===== Afiliados v2: painel de comissões, exportação, pagamento em lote e regras — v13.200 ===== */
+/* ===== Afiliados v2: painel de comissões, exportação, pagamento em lote e regras — v13.201 ===== */
 var _afTab="lista",_afD=null,_afF={af:"",sit:"",mes:""};
 (function(){var _oa=window.openAfiliados;window.openAfiliados=function(){var r=_oa.apply(this,arguments);_afTabs();return r;};})();
 function _afTabs(){var body=document.getElementById("afilbody");if(!body)return;var bar=document.getElementById("afilTabs");
@@ -8372,7 +8373,7 @@ async function afCfgSalvar(){var v=function(id){return document.getElementById(i
 </script>
 
 <script>
-/* ===== Período de teste: ponto e fechamento da folha ficam para assinantes — v13.200 ===== */
+/* ===== Período de teste: ponto e fechamento da folha ficam para assinantes — v13.201 ===== */
 function _recursoAssinante(nome,icone,itens){var owner=isOwner();
   try{log("Teste: recurso de assinante",nome);}catch(e){}
   confirmModal({icon:icone,title:nome+": disponível ao assinar",html:'<p style="margin:2px 0 8px;font-size:14px;color:#334155;line-height:1.55">No período de teste você usa à vontade a <b>montagem das escalas</b>. O <b>'+nome+'</b> é liberado assim que a empresa assina.</p><ul style="margin:0 0 6px 18px;font-size:13.5px;color:#334155;line-height:1.55">'+itens.map(function(i){return '<li>'+i+'</li>';}).join("")+'</ul><p style="margin:6px 0 0;font-size:12.5px;color:#64748b">Quer ver funcionando antes? Fale com a gente pelo botão de suporte: mostramos numa chamada rápida.</p>',
@@ -8387,7 +8388,7 @@ function _recursoAssinante(nome,icone,itens){var owner=isOwner();
 </script>
 
 <script>
-/* ===== Admissão digital + Dossiê do funcionário — v13.200 ===== */
+/* ===== Admissão digital + Dossiê do funcionário — v13.201 ===== */
 var DOS_DOCS=[{k:"rg_cpf",t:"RG e CPF (ou CNH)"},{k:"ctps",t:"Carteira de Trabalho Digital (print ou PDF)"},{k:"endereco",t:"Comprovante de endereço"},{k:"titulo",t:"Título de eleitor"},{k:"reservista",t:"Certificado de reservista (homens)"},{k:"escolaridade",t:"Comprovante de escolaridade"},{k:"certidao",t:"Certidão de nascimento ou casamento"},{k:"dependentes",t:"Certidão e CPF dos filhos/dependentes"},{k:"vacina",t:"Cartão de vacina dos filhos até 7 anos"},{k:"banco",t:"Comprovante da conta bancária"},{k:"foto",t:"Foto 3x4 (selfie de frente, fundo claro)"},{k:"aso",t:"ASO admissional (exame médico)"}];
 var DOS_PADRAO=["rg_cpf","ctps","endereco","titulo","escolaridade","banco","foto"];
 var DOS_TIPOS=[{k:"contrato",t:"Contrato de trabalho"},{k:"aso",t:"ASO (exame ocupacional)"},{k:"atestado",t:"Atestado médico"},{k:"treinamento",t:"Certificado de treinamento / NR"},{k:"epi",t:"Ficha de EPI"},{k:"advertencia",t:"Advertência / suspensão"},{k:"ferias",t:"Aviso / recibo de férias"},{k:"termo",t:"Termo / declaração"},{k:"outro",t:"Outro documento"}];
@@ -8790,7 +8791,7 @@ async function candEnviar(){clearTimeout(_candT);var msg=document.getElementById
 
 </script>
 <script>
-/* ===== Nova grade de planos: o RH de quem trabalha em escala — v13.200 ===== */
+/* ===== Nova grade de planos: o RH de quem trabalha em escala — v13.201 ===== */
 var GE_PLANOS={
  essencial:{nome:"Essencial",m:99,a:990,rh:false,multiSetor:false,filiais:1,func:0,desc:"Montagem e giro das escalas · <b>1 setor</b>",itens:["Escalas automáticas (5x2, 6x1, 12x36, plantão)","Férias, atestados e feriados","Funcionário vê a escala e pede permuta"]},
  equipe:{nome:"Equipe",m:199,a:1990,rh:false,multiSetor:true,filiais:1,func:0,desc:"Escalas com <b>vários setores</b> · 1 filial",itens:["Tudo do Essencial","Vários setores","Suporte prioritário"]},
@@ -8872,7 +8873,7 @@ window.renderAssinatura=function(){var box=document.getElementById("assin_box");
 
 </script>
 <script>
-/* ===== Estatística por pessoa e conformidade nas escalas de plantão, giros e times — v13.200 ===== */
+/* ===== Estatística por pessoa e conformidade nas escalas de plantão, giros e times — v13.201 ===== */
 function _plMin(t){var q=String(t||"0:0").split(":");return (+q[0])*60+(+(q[1]||0));}
 function _plInicios(res){var H=(state.config&&state.config.hor)||{},t=res.tipo,durs=res.durs||[];var tn=H.turno||{dia:["07:00","19:00"],noite:["19:00","07:00"],sel:"dia"};var h24=((H.h24||[["08:00","08:00"]])[0]||["08:00"])[0];
   if(t==="ciclo"||t==="cicloind")return durs.length===2?[_plMin(tn.dia[0]),_plMin(tn.noite[0])]:[_plMin(h24)];
@@ -8963,7 +8964,7 @@ function _relConformPlantaoHTML(){var sc=state.schedule,res=sc.result,y=sc.year,
 
 </script>
 <script>
-/* ===== Gê configura qualquer tipo de escala e orienta o cadastro da equipe antes — v13.200 ===== */
+/* ===== Gê configura qualquer tipo de escala e orienta o cadastro da equipe antes — v13.201 ===== */
 var GE_TIPOS=[
  {k:"folga",t:"★ Folga rotativa (5x2, 6x1)",d:"Expediente diário e folgas na semana. Comércio, indústria, escritório, restaurante."},
  {k:"ciclo",t:"Ciclo por times (24×48, 24×72, 12×36)",d:"Times que se revezam: um time de plantão por dia ou dia/noite."},
@@ -9065,7 +9066,7 @@ function _gwMontar(){var t=_gw.tipo,v=function(id){var e=document.getElementById
 (function(){var _r=window._gwRender,_m=window._gwMontar;var rol=function(){try{var o=document.getElementById("geOut");if(o)o.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}};window._gwRender=function(){var x=_r.apply(this,arguments);rol();return x;};window._gwMontar=function(){var x=_m.apply(this,arguments);rol();return x;};})();
 </script>
 <script>
-/* ===== Janelas de impressão/relatório com botão para fechar e voltar ao app — v13.200 ===== */
+/* ===== Janelas de impressão/relatório com botão para fechar e voltar ao app — v13.201 ===== */
 function _geBarraVoltar(w){try{var d=w.document;if(!d||!d.body||d.getElementById("geVoltar"))return;
   var st=d.createElement("style");st.textContent="@media print{#geVoltar{display:none!important}}#geVoltar button{font:600 14px -apple-system,Arial,sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer}";(d.head||d.body).appendChild(st);
   var b=d.createElement("div");b.id="geVoltar";b.style.cssText="position:sticky;top:0;z-index:2147483647;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:8px 0 10px;background:#fff;border-bottom:1px solid #e2e8f0;margin-bottom:10px";
@@ -9075,7 +9076,7 @@ function _geBarraVoltar(w){try{var d=w.document;if(!d||!d.body||d.getElementById
 
 </script>
 <script>
-/* ===== Cortesia com escolha do plano — v13.200 ===== */
+/* ===== Cortesia com escolha do plano — v13.201 ===== */
 window.liberarAcesso=async function(orgId,nome){if(!db)return;
   var ops=[["corporativo","RH Corporativo (completo: várias filiais, até 500 pessoas)"],["rh_pro","RH Profissional (completo, até 25 pessoas)"],["rh_start","RH Start (completo, até 10 pessoas)"],["equipe","Equipe (só escalas, vários setores)"],["essencial","Essencial (só escalas, 1 setor)"]];
   var html='<p style="margin:0 0 10px;font-size:14px">Para <b>'+esc(nome)+'</b>.</p><label style="display:block;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:4px">Plano liberado</label><select id="cort_tier" onchange="window._cortT=this.value" style="width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px">'+ops.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+'</select><label style="display:block;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:4px">Por quantos meses?</label><input id="cort_meses" oninput="window._cortM=this.value" onchange="window._cortM=this.value" type="number" inputmode="numeric" min="0" max="120" value="12" style="width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid #cbd5e1;border-radius:8px"><div style="font-size:12px;color:#64748b;margin-top:6px">Use <b>0</b> para só trocar o plano de quem já tem acesso, sem mudar a validade.</div>';
@@ -9090,7 +9091,7 @@ window.liberarAcesso=async function(orgId,nome){if(!db)return;
 
 </script>
 <script>
-/* ===== Horários no ciclo por times, ciclo individual e plantão médico · horário na legenda e nos times — v13.200 ===== */
+/* ===== Horários no ciclo por times, ciclo individual e plantão médico · horário na legenda e nos times — v13.201 ===== */
 function _horRegDe(t){var c=state.config||{};if(t==="ciclo")return c.cicloRegime||"24h";if(t==="cicloind")return c.ciTurno||"24h";if(t==="medico")return c.medTurno||"12h";return null;}
 (function(){var _r=window._horTipoRender;if(typeof _r!=="function")return;window._horTipoRender=function(){var r=_r.apply(this,arguments);try{var box=document.getElementById("horTipoBox");var t=(document.getElementById("tipo")||{}).value||state.config.tipo;var reg=_horRegDe(t);if(!box||!reg)return r;var D=_horDados();
     var row='display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center',lb='font-weight:700;color:var(--mut)';
@@ -9124,7 +9125,7 @@ function _horRegDe(t){var c=state.config||{};if(t==="ciclo")return c.cicloRegime
 
 </script>
 <script>
-/* ===== Intervalos para refeição nos plantões · horas trabalhadas, média semanal e relatórios completos — v13.200 ===== */
+/* ===== Intervalos para refeição nos plantões · horas trabalhadas, média semanal e relatórios completos — v13.201 ===== */
 function _ivAplica(t){return !!t&&t!=="folga"&&t!=="medico";}
 function _ivKey(t){t=t||state.config.tipo||"giro";var r=(typeof _horRegDe==="function"&&_horRegDe(t))||"";return t+(r?"|"+r:"");}
 function _ivSchema(t){try{var s=schemaFor(t);return {cols:s.cols||[],durs:s.durs||[]};}catch(e){return {cols:[],durs:[]};}}
@@ -9237,9 +9238,9 @@ function _ivEhPlantao(){var sc=state.schedule;return !!(sc&&sc.result&&!sc.multi
 
 </script>
 <script>
-/* ===== Ciclo por times 12h com turnos girando · folgas por semana e no mês na estatística — v13.200 ===== */
+/* ===== Ciclo por times 12h com turnos girando · folgas por semana e no mês na estatística — v13.201 ===== */
 var _CG_OPC=[["fixo","Fixos (cada time sempre no mesmo turno)"],["alterna","Giram: um plantão de dia, o seguinte de noite"],["seguidos","Dia e noite seguidos (12×24×12×48)"]];
-function _cgModo(){return "fixo";} /* v13.200: só turnos fixos */
+function _cgModo(){return "fixo";} /* v13.201: só turnos fixos */
 function _cgNome(v){v=v||_cgModo();return v==="alterna"?"turnos girando (dia, depois noite)":(v==="seguidos"?"dia e noite seguidos (12×24×12×48)":"turnos fixos");}
 (function(){var box=document.getElementById("cicloBox");if(!box||document.getElementById("cicloGiraBox"))return;var sp=document.createElement("span");sp.id="cicloGiraBox";sp.style.cssText="display:none;align-items:center;gap:6px;margin-left:6px";
   sp.innerHTML='<span class="tiny lbl-nowrap" style="font-weight:600">Turnos:</span><select id="ciclogira" onchange="setCicloGira()" style="font:inherit;padding:3px 6px;border:1px solid var(--line2);border-radius:6px">'+_CG_OPC.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+'</select>';box.appendChild(sp);})();
@@ -9275,7 +9276,7 @@ function _cgFolgasHTML(res,y,mo){var ms=_plPessoas(res);if(!ms.length)return "";
 
 </script>
 <script>
-/* ===== Composição dos times organizada (função em destaque, um nome por linha) · folgas por semana em dias inteiros — v13.200 ===== */
+/* ===== Composição dos times organizada (função em destaque, um nome por linha) · folgas por semana em dias inteiros — v13.201 ===== */
 var _LT_FUNC=["auxiliar de serviços gerais","auxiliar de servicos gerais","técnica de enfermagem","tecnica de enfermagem","técnico de enfermagem","tecnico de enfermagem","auxiliar de enfermagem","assistente social","assitente social","assistente administrativo","assistente administrativa","auxiliar administrativo","auxiliar administrativa","diretor executivo","diretora executiva","agente de portaria","auxiliar de cozinha","serviços gerais","servicos gerais","cuidadora","cuidador","cuiddora","cuidadoura","motorista","vigilante","vigia","enfermeira","enfermeiro","cozinheira","cozinheiro","pedagoga","pedagogo","psicóloga","psicologa","psicólogo","psicologo","nutricionista","fisioterapeuta","médica","medica","médico","medico","porteiro","porteira","recepcionista","copeira","copeiro","lavadeira","zeladora","zelador","educadora","educador","monitora","monitor","coordenadora","coordenador","diretora","diretor","gerente","supervisora","supervisor","técnica","técnico","auxiliar","atendente","operador","operadora","bombeiro civil","brigadista","socorrista"];
 function _ltSem(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
 function _ltSeparar(txt){var s=String(txt||"").trim();var m=(state.militares||[]).find(function(x){return ((x.posto?x.posto+" ":"")+x.nome)===s||x.nome===s;});
@@ -9306,7 +9307,7 @@ window._cgFolgasHTML=function(res,y,mo){var ms=_plPessoas(res);if(!ms.length)ret
 
 </script>
 <script>
-/* ===== Folga = descanso de 24h seguidas ou mais entre plantões — v13.200 ===== */
+/* ===== Folga = descanso de 24h seguidas ou mais entre plantões — v13.201 ===== */
 window._cgFolgas=function(res,m,y,mo){var N=res.N,wk=_ivSemanas(y,mo,N),P=_plPessoa(res,m,y,mo),o={sem:{},mes:0,horas:0,maior:0};var fimMes=N*1440;
   var oc=P.bl.map(function(b){return {ini:b.ini,fim:b.fim};});
   for(var d=1;d<=N;d++){if(isUnavailable(m,new Date(y,mo,d)))oc.push({ini:(d-1)*1440,fim:d*1440});}
@@ -9323,7 +9324,7 @@ window._cgFolgasHTML=function(res,y,mo){var ms=_plPessoas(res);if(!ms.length)ret
 
 </script>
 <script>
-/* ===== Horários dos plantões e intervalos organizados (cabeçalho e composição dos times) — v13.200 ===== */
+/* ===== Horários dos plantões e intervalos organizados (cabeçalho e composição dos times) — v13.201 ===== */
 function _hdTurnos(res){var cols=_colsOf(res),durs=res.durs||[];return cols.map(function(c,ci){var lab=String(c.lab||"").replace(/\s*\(turma\)/i,"");var ic=/noite/i.test(lab)?"🌙":(/dia/i.test(lab)?"☀️":"🕒");var iv=_ivLista(res.tipo,ci);var d=durs[ci]||12;var liq=d-_ivMinCol(res,ci)/60;
   return {ic:ic,lab:lab,hhmm:c.hhmm||"",iv:iv.map(function(x){return {n:x.n||"Intervalo",h:_ivHH(x.i)+" às "+_ivHH(x.f)};}),dur:d,liq:liq};});}
 function _hdChipsHTML(res){var T=_hdTurnos(res);return '<div class="hd-turnos" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px">'+T.map(function(t){
@@ -9342,7 +9343,7 @@ function _hdTabelaHTML(res){var T=_hdTurnos(res);var c='style="padding:5px 10px;
 
 </script>
 <script>
-/* ===== Gê: intervalos para refeição na configuração, novos alvos (intervalos, estatística, cargo) — v13.200 ===== */
+/* ===== Gê: intervalos para refeição na configuração, novos alvos (intervalos, estatística, cargo) — v13.201 ===== */
 (function(){if(typeof GE_ALVOS!=="object")return;
   GE_ALVOS.intervalos={d:"quadro Intervalos para refeição (Editar regras → Horário)",el:function(){var b=document.querySelector("#horTipoBox .hr-iv");return b||document.getElementById("horTipoBox");},prep:function(){_geCfgOff();try{_geEditor();}catch(e){}try{_horTipoRender();}catch(e){}}};
   GE_ALVOS.estatistica={d:"aba 📊 Estatística",el:function(){return document.getElementById("tab-stat");},prep:_geCfgOff};
@@ -9360,7 +9361,7 @@ function _grNorm(L){if(!Array.isArray(L))return null;var out=L.slice(0,3).map(fu
 </script>
 <style>@media print{.lt-bloco{padding:6px 8px!important}.lt-bloco li{padding:1px 0!important}.lt-bloco li span{font-size:11px!important}.hd-tab td,.hd-tab th{padding:3px 8px!important;font-size:11px!important}#turmasLegend .card{padding:8px!important}.ord-sig{margin-top:8px!important}.ord-sig .assin{margin-top:18px!important}}</style>
 <script>
-/* ===== Ciclo por times: horários acima da escala, composição abaixo, assinaturas no fim — v13.200 ===== */
+/* ===== Ciclo por times: horários acima da escala, composição abaixo, assinaturas no fim — v13.201 ===== */
 function _ordEscala(){try{var res=state.schedule&&state.schedule.result;var tl=document.getElementById("turmasLegend"),esc_=document.getElementById("escala");if(!res||res.tipo!=="ciclo"||!tl||!esc_||tl.style.display==="none")return;var card=tl.querySelector(".card");if(!card)return;
   [].slice.call(card.querySelectorAll(".hd-tab")).forEach(function(x){x.remove();});if(!esc_.querySelector(".hd-tab")&&esc_.querySelector("table")){esc_.insertAdjacentHTML("afterbegin",_hdTabelaHTML(res));var nt=esc_.querySelector(".hd-tab");if(nt)nt.style.margin="0 0 10px";}
   var as=esc_.querySelector(".assin"),cf=esc_.querySelector(".confec");if(as||cf){[].slice.call(tl.querySelectorAll(".assin,.confec")).forEach(function(x){x.remove();});var w=document.createElement("div");w.className="ord-sig";w.style.cssText="margin-top:14px;break-inside:avoid;page-break-inside:avoid";if(as)w.appendChild(as);if(cf)w.appendChild(cf);var old=tl.querySelector(".ord-sig");if(old)old.remove();tl.appendChild(w);}
@@ -9369,7 +9370,7 @@ function _ordEscala(){try{var res=state.schedule&&state.schedule.result;var tl=d
 
 </script>
 <script>
-/* ===== Fim do teste grátis: conta nova assina um plano ou fala com a equipe — v13.200 ===== */
+/* ===== Fim do teste grátis: conta nova assina um plano ou fala com a equipe — v13.201 ===== */
 var GE_WA_PROPOSTA="https://wa.me/5598970171130?text="+encodeURIComponent("Olá! Criei minha conta no Gera Escalas e quero conhecer os planos ou receber uma proposta.");
 /* conta que nunca teve teste nem assinatura */
 function _geContaNova(){try{var u=state.user;if(!u||!u.orgId)return false;if(typeof isPlatformAdmin==="function"&&isPlatformAdmin())return false;if(_proAtivo().ativo)return false;return !u.trialEnds&&!u.assinaturaExpira;}catch(e){return false;}}
@@ -9394,7 +9395,7 @@ setInterval(function(){try{if(_geContaNova())_geSTabrir();else _geSTfechar();}ca
 
 </script>
 <script>
-/* ===== 2 giros e 3 giros por times: o time inteiro gira junto — v13.200 ===== */
+/* ===== 2 giros e 3 giros por times: o time inteiro gira junto — v13.201 ===== */
 function _gtAtivo(){var t=state.config&&state.config.tipo;return (t==="giro"||t==="3giros")&&!!state.config.giroPorTime;}
 function _gtBase(res){return (res&&res.giroBase)||((_gtAtivo()&&state.config.tipo)||null);}
 (function(){var _s=window.schemaFor;if(typeof _s!=="function")return;window.schemaFor=function(tipo){if(tipo==="ciclo"){var sc=state.schedule&&state.schedule.result;var b=(sc&&sc.giroBase&&!_gtAtivo()&&state.config.tipo!=="ciclo")?sc.giroBase:(_gtAtivo()?state.config.tipo:null);if(b)return _s.call(this,b);}return _s.apply(this,arguments);};})();
@@ -9420,7 +9421,7 @@ try{_gtVis();}catch(e){}
 
 </script>
 <script>
-/* ===== Regime da equipe (CLT, militar, servidor estatutário) · repouso de 24h e 35h com hora extra (Súmula 110) — v13.200 ===== */
+/* ===== Regime da equipe (CLT, militar, servidor estatutário) · repouso de 24h e 35h com hora extra (Súmula 110) — v13.201 ===== */
 function _rjRegime(){var r=state.config&&state.config.regimeJur;return (r==="militar"||r==="estatutario")?r:"clt";}
 function _rjCarga(){var c=parseFloat(state.config&&state.config.cargaRef);return (isFinite(c)&&c>=10&&c<=84)?c:40;}
 function _rjNome(r){r=r||_rjRegime();return r==="militar"?"Militar":(r==="estatutario"?"Servidor público (estatutário)":"CLT");}
@@ -9494,7 +9495,7 @@ try{_rjVis();}catch(e){}
 
 </script>
 <script>
-/* ===== Mapa do dia com um nome por linha e a função em destaque · tirar do time por função · Gê não distribui quem já tem escala — v13.200 ===== */
+/* ===== Mapa do dia com um nome por linha e a função em destaque · tirar do time por função · Gê não distribui quem já tem escala — v13.201 ===== */
 function _mcMem(mem){if(!mem||!mem.length)return "";return '<span class="mc-mem">'+mem.map(function(s){var x=(typeof _ltSeparar==="function")?_ltSeparar(s):{f:"",n:s};var nome=(typeof _ltCap==="function")?_ltCap(x.n):x.n;return '<span class="mc-p">'+(x.f?'<span class="mc-fn">'+esc(x.f)+'</span>':'')+'<span class="mc-nm">'+esc(nome)+'</span></span>';}).join("")+'</span>';}
 (function(){var st=document.createElement("style");st.textContent='#mapa_body .mc-line{flex-wrap:wrap}#mapa_body .mc-val{text-align:left;flex:1 1 100%}#mapa_body .mc-mem{display:block;margin-top:4px}#mapa_body .mc-p{display:flex;gap:6px;align-items:baseline;padding:2px 0;border-top:1px dotted var(--line);font-size:12px;color:#0f172a;font-weight:500}#mapa_body .mc-p:first-child{border-top:0}#mapa_body .mc-fn{flex:0 0 auto;min-width:74px;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--cbm,#4f46e5)}.mc-p2{display:block}.mc-p2 .mc-fn{font-size:10px;font-weight:800;text-transform:uppercase;color:#4f46e5;margin-right:6px}';document.head.appendChild(st);})();
 /* tirar do time todas as pessoas de uma função */
@@ -9508,7 +9509,7 @@ function tirarTimePorFuncao(){if(!isAdmin())return;var k=(document.getElementByI
 
 </script>
 <script>
-/* ===== Giro por times: quadro com o passo a passo para montar os times — v13.200 ===== */
+/* ===== Giro por times: quadro com o passo a passo para montar os times — v13.201 ===== */
 function _gtRec(){var t=state.config.tipo;if(t==="ciclo")return (state.config.cicloRegime||"24h")==="12h"?4:3;return t==="3giros"?5:4;}
 function _gtFuncs(){var c={};(state.militares||[]).forEach(function(m){if(m.folguista)return;var f=(((typeof _ltSeparar==="function")?_ltSeparar((m.posto?m.posto+" ":"")+m.nome).f:m.posto)||"(sem função)").toUpperCase();c[f]=(c[f]||0)+1;});return c;}
 function _gtPanelHTML(){var ts=state.config.turmas||[],ms=(state.militares||[]).filter(function(m){return !m.folguista;});var rec=_gtRec(),g3=state.config.tipo==="3giros";
@@ -9539,7 +9540,7 @@ try{_gtPanelRender();}catch(e){}
 
 </script>
 <script>
-/* ===== Ciclo e giro por times: ações direto na grade (hora extra, troca de pessoa, permuta, troca de time) + times do ciclo — v13.200 ===== */
+/* ===== Ciclo e giro por times: ações direto na grade (hora extra, troca de pessoa, permuta, troca de time) + times do ciclo — v13.201 ===== */
 /* trocas de pessoa: res.pTrocas = [{d,ci,sai,entra,grupo}] */
 function _ptHit(res,d,ci,id){var L=res&&res.pTrocas;if(!L||!L.length)return null;id=String(id);var r=null;for(var i=0;i<L.length;i++){var t=L[i];if(t.d!==d||t.ci!==ci)continue;if(String(t.sai)===id)r=false;if(String(t.entra)===id)r=true;}return r;}
 function _ptDoDia(res,d,ci){return ((res&&res.pTrocas)||[]).filter(function(t){return t.d===d&&t.ci===ci;});}
@@ -9601,7 +9602,7 @@ window._gtRec=function(){var t=state.config.tipo;var y=parseInt(val("ano"),10),m
 
 </script>
 <script>
-/* ===== Regime da equipe em destaque (ícones) · função em destaque nos quadros dos times — v13.200 ===== */
+/* ===== Regime da equipe em destaque (ícones) · função em destaque nos quadros dos times — v13.201 ===== */
 var _RJ_OPC=[["clt","🏢","CLT","empresa privada"],["militar","🎖️","Militar","bombeiros e policiais militares"],["estatutario","🏛️","Servidor público","estatutário (órgão público)"]];
 function _rjDefinido(){var r=state.config&&state.config.regimeJur;return r==="clt"||r==="militar"||r==="estatutario";}
 function _rjUIRender(){var box=document.getElementById("rjBox");if(!box)return;try{var ref=document.getElementById("cfg_resumo");var host=ref?(ref.closest("div[style*='border']")||ref.parentElement):null;if(host&&host.parentNode&&box.nextElementSibling!==host&&!host.contains(box))host.parentNode.insertBefore(box,host);}catch(e){}var r=_rjRegime(),def=_rjDefinido(),adm=isAdmin();
@@ -9622,7 +9623,7 @@ function _tAsChipTxt(m,on){var nome=_tAsNome(m);var x=(typeof _ltSeparar==="func
 
 </script>
 <script>
-/* ===== Times: orientação para criar e arrastar as pessoas — v13.200 ===== */
+/* ===== Times: orientação para criar e arrastar as pessoas — v13.201 ===== */
 (function(){var st=document.createElement("style");st.textContent='#turma_assign .tas-chip{cursor:grab;position:relative;padding-left:20px!important}#turma_assign .tas-chip::before{content:"⠿";position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:13px;color:#94a3b8;line-height:1}#turma_assign .tas-chip:active{cursor:grabbing}#turma_assign .tas-chip:hover{border-color:#818cf8!important;box-shadow:0 2px 6px rgba(79,70,229,.15)}#turma_assign .tas-col{transition:background .15s,box-shadow .15s}';document.head.appendChild(st);})();
 (function(){var _rt=window.renderTurmas;if(typeof _rt!=="function")return;window.renderTurmas=function(){var r=_rt.apply(this,arguments);try{
   var ts=state.config.turmas||[],asg=document.getElementById("turma_assign"),lst=document.getElementById("turmas_list");if(!asg||!lst||!isAdmin())return r;
@@ -9636,7 +9637,7 @@ function _tAsChipTxt(m,on){var nome=_tAsNome(m);var x=(typeof _ltSeparar==="func
 
 </script>
 <script>
-/* ===== Assinatura: planos guardados num botão — v13.200 ===== */
+/* ===== Assinatura: planos guardados num botão — v13.201 ===== */
 function _apToggle(){state._planosAbertos=!_apAberto();try{renderAssinatura();}catch(e){}if(state._planosAbertos){var b=document.getElementById("assin_planos");if(b&&b.scrollIntoView)setTimeout(function(){b.scrollIntoView({behavior:"smooth",block:"start"});},60);}}
 function _apAberto(){if(typeof state._planosAbertos==="boolean")return state._planosAbertos;try{var t=_geTier();return t==="inativo"||t==="trial";}catch(e){return false;}}
 (function(){var _ra=window.renderAssinatura;if(typeof _ra!=="function")return;window.renderAssinatura=function(){var r=_ra.apply(this,arguments);try{var box=document.getElementById("assin_box");if(!box)return r;var kids=[].slice.call(box.children);if(kids.length<3)return r;
@@ -9653,7 +9654,7 @@ function _apAberto(){if(typeof state._planosAbertos==="boolean")return state._pl
 
 </script>
 <script>
-/* ===== Configurações organizadas: grupos, seções que abrem e fecham, setores e filiais em cartões, auditoria recolhida — v13.200 ===== */
+/* ===== Configurações organizadas: grupos, seções que abrem e fecham, setores e filiais em cartões, auditoria recolhida — v13.201 ===== */
 var _CFG_META={"Administração (dono)":["🛡️","Ferramentas do dono da plataforma","top"],"Assinatura":["💳","Plano, cobrança por Pix e CNPJ","emp"],"Filiais":["🏢","Unidades da empresa (lojas, bases, unidades)","emp"],"Setores":["🗂️","Equipes e escalas de cada filial","emp"],"Times":["👥","Times dos ciclos, dos giros e do rodízio de folgas","emp"],
  "Férias (padrão)":["🏖️","Dias de cada período de férias","esc"],"Assinaturas da escala":["✍️","Nomes e cargos que assinam a escala","esc"],"Referência do mês anterior (continuidade)":["⏮️","Base para continuar a escala do mês anterior","esc"],"Cabeçalho e logo (para PDF/impressão)":["🖼️","Título, logo e cabeçalho da impressão","esc"],
  "Operadores (acesso ao aplicativo)":["🔑","Quem entra no aplicativo e o que pode fazer","ace"],"Trocar minha senha":["🔒","Sua senha de acesso","ace"],"Compartilhar o aplicativo":["🔗","Link para a equipe entrar e ver a escala","ace"],
@@ -9730,7 +9731,7 @@ window.renderSetoresList=function(){var box=document.getElementById("setores_lis
 (function(){if(typeof GE_ALVOS!=="object")return;Object.keys(GE_ALVOS).forEach(function(k){var a=GE_ALVOS[k];if(!a||typeof a.el!=="function")return;var f=a.el;a.el=function(){var e=f.apply(this,arguments);try{if(e&&e.closest){_cfgOrganizar();var s=e.closest("#configcard .cfg-sec");if(s&&!s.classList.contains("open"))_cfgAbrir(s,true);}}catch(x){}return e;};});})();
 </script>
 <script>
-/* ===== Ícone de cada setor, pelo nome (com opção de trocar) — v13.200 ===== */
+/* ===== Ícone de cada setor, pelo nome (com opção de trocar) — v13.201 ===== */
 var _SX_REGRAS=[[/\bti\b|tecnolog|informatic|sistemas|suporte tecnico|\bdados\b/,"💻"],[/\buti\b|\bcti\b|hospital|pronto.?socorro|emergenc|internac/,"🏥"],[/enferm|saude|clinic|medic|ambulat|posto de saude|plantao medico|odonto/,"🩺"],[/farmac|drogar/,"💊"],[/laborat|analises/,"🧪"],
  [/cuidador|cuidado|idoso|abrigo|lar\b|acolhim|creche|berc/,"🤲"],[/cozinh|refeit|nutri|copa\b|lanchon|padar|confeit/,"🍳"],[/restaurant|garcom|salao|\bbar\b|buffet/,"🍽️"],[/motorist|transport|frota|garag|logistica de transporte|entreg/,"🚐"],
  [/bombeir|brigad|incendio|resgate|salvament/,"🚒"],[/ciops|central|despacho|monitoram|cftv|videomonit|operac/,"📡"],[/policia|militar|guarda municipal|batalh|quartel|tropa/,"🚔"],[/seguranc|vigilan|vigia|portaria|porteir|ronda|patrimonial/,"🛡️"],
@@ -9751,7 +9752,7 @@ try{renderSetorSel();}catch(e){}
 
 </script>
 <script>
-/* ===== Datas especiais automáticas: a fundação vem sozinha pelo CNPJ (surpresa no aniversário) — v13.200 ===== */
+/* ===== Datas especiais automáticas: a fundação vem sozinha pelo CNPJ (surpresa no aniversário) — v13.201 ===== */
 window._geEmpBox=function(){var b=document.getElementById("geEmpBox");if(b)b.remove();};
 async function _geEmpAuto(cnpj,forcar){try{var c=String(cnpj||"").replace(/\D/g,"");if(c.length!==14)return;var e=state.config.empresa||{};if(!forcar&&e.fundacao&&e.cnpj===c)return;
   var k="ge:empauto:"+((state.user&&state.user.orgId)||"local")+":"+c;if(!forcar){try{if(localStorage.getItem(k))return;}catch(x){}}
@@ -9768,7 +9769,7 @@ function _geEmpCnpjAtual(){var e=state.config.empresa||{};return (state.user&&st
 
 </script>
 <script>
-/* ===== Celular: campos de data não vazam dos formulários (admissão, dossiê, cadastro) — v13.200 ===== */
+/* ===== Celular: campos de data não vazam dos formulários (admissão, dossiê, cadastro) — v13.201 ===== */
 (function(){var st=document.createElement("style");st.textContent=
  '.dosgrid input,.dosgrid select,.dosgrid textarea,label.fld input,label.fld select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}'+
  '.dosgrid label,.dosgrid>div{min-width:0}'+
@@ -9779,7 +9780,7 @@ function _geEmpCnpjAtual(){var e=state.config.empresa||{};return (state.user&&st
 
 </script>
 <script>
-/* ===== Mapa do dia: situação agora (em serviço / fora do horário), tipo e horários, folga rotativa por função · grade por times só com a equipe da escala · regime fora da CLT na folga rotativa — v13.200 ===== */
+/* ===== Mapa do dia: situação agora (em serviço / fora do horário), tipo e horários, folga rotativa por função · grade por times só com a equipe da escala · regime fora da CLT na folga rotativa — v13.201 ===== */
 (function(){var st=document.createElement("style");st.textContent='.mc-now{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}.mc-now.on{background:#dcfce7;color:#166534}.mc-now.off{background:#f1f5f9;color:#64748b}.mc-now.prox{background:#fef3c7;color:#92400e}.mc-now.ref{background:#ffedd5;color:#9a3412}'+
  '#mapa_body .mc-sec{margin-top:8px}#mapa_body .mc-sec>.mc-st{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#475569;margin-bottom:2px}'+
  '#mapa_body .mc-es{display:block;font-size:11px;font-weight:500;color:#475569;text-transform:none;letter-spacing:0;margin-top:2px}#mapa_body .mc-es b{color:#0f172a}#mapa_body .mc-line:has(.mc-lab-on) .mc-val,#mapa_body .mc-line:has(.mc-lab-on) .mc-nm,#mapa_body .mc-sec-on .mc-nm{color:#15803d!important;font-weight:700}#mapa_body .mc-line:has(.mc-lab-on){background:#f0fdf4;border-radius:8px}'+'#mapa_body .mc-meta2{display:block;font-size:11.5px;color:#4338ca;font-weight:600;margin-top:3px}#mapa_body .mc-meta2 b{color:#1e1b4b}';document.head.appendChild(st);})();
@@ -9828,13 +9829,13 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 
 </script>
 <script>
-/* ===== Avisos da escala: não carregar aviso de outro setor (ex.: giros vagos aparecendo na folga rotativa) — v13.200 ===== */
+/* ===== Avisos da escala: não carregar aviso de outro setor (ex.: giros vagos aparecendo na folga rotativa) — v13.201 ===== */
 (function(){var _rs=window.renderSchedule;if(typeof _rs!=="function")return;window.renderSchedule=function(){try{var sc=state.schedule;var a=document.getElementById("avisos");if(a&&(!sc||!sc.result||(sc.multiTurno&&sc.turnos)||sc.result.tipo==="folga"))a.innerHTML="";}catch(e){}return _rs.apply(this,arguments);};})();
 (function(){var _sw=window.switchSetor;if(typeof _sw!=="function")return;window.switchSetor=async function(){try{var a=document.getElementById("avisos");if(a)a.innerHTML="";}catch(e){}return await _sw.apply(this,arguments);};})();
 
 </script>
 <script>
-/* ===== Proteção entre abas: uma aba em outro setor não grava por cima dos dados do setor errado — v13.200 ===== */
+/* ===== Proteção entre abas: uma aba em outro setor não grava por cima dos dados do setor errado — v13.201 ===== */
 (function(){
   var KS={"ciops:militares":1,"ciops:config":1,"ciops:carry":1,"ciops:schedule":1,"ciops:relhist":1};
   state._abaAlheia=false;
@@ -9860,7 +9861,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Modo TV do mapa do dia: tela cheia, letras grandes, atualiza sozinho — v13.200 ===== */
+/* ===== Modo TV do mapa do dia: tela cheia, letras grandes, atualiza sozinho — v13.201 ===== */
 (function(){
   var TV={on:false,tick:null,data:null,rot:null,lock:null,mouse:null};
   function pad2(n){return (n<10?"0":"")+n;}
@@ -9919,7 +9920,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Equipe do setor: visual em cartões, busca, filtro por função e férias/atestado recolhidos — v13.200 ===== */
+/* ===== Equipe do setor: visual em cartões, busca, filtro por função e férias/atestado recolhidos — v13.201 ===== */
 (function(){
   state._eqOpen=state._eqOpen||{};state._eqQ=state._eqQ||"";state._eqF=state._eqF||"";
   var CORES=["#4f46e5","#0891b2","#059669","#d97706","#db2777","#7c3aed","#2563eb","#dc2626","#0d9488","#65a30d"];
@@ -9995,7 +9996,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== RH: data de admissão, treinamentos com validade e Painel RH (indicadores e alertas) — v13.200 ===== */
+/* ===== RH: data de admissão, treinamentos com validade e Painel RH (indicadores e alertas) — v13.201 ===== */
 (function(){
   var TREINOS=["NR-10 (eletricidade)","NR-35 (trabalho em altura)","NR-33 (espaço confinado)","NR-32 (saúde)","NR-06 (EPI)","NR-12 (máquinas)","NR-11 (empilhadeira)","NR-20 (inflamáveis)","Brigada de incêndio (NBR 14276)","Primeiros socorros","Direção defensiva","MOPP","Manipulação de alimentos","Cuidador de idosos","Integração / segurança do trabalho"];
   var VAL={"NR-10 (eletricidade)":24,"NR-35 (trabalho em altura)":24,"NR-33 (espaço confinado)":12,"Brigada de incêndio (NBR 14276)":12,"NR-11 (empilhadeira)":12,"NR-20 (inflamáveis)":12,"Primeiros socorros":24,"MOPP":60,"Direção defensiva":36,"NR-12 (máquinas)":24};
@@ -10135,7 +10136,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Rotatividade correta: exclusão pergunta o motivo; implantação não conta — v13.200 ===== */
+/* ===== Rotatividade correta: exclusão pergunta o motivo; implantação não conta — v13.201 ===== */
 (function(){
   window.removeMilitar=function(id){var m=byMil(id);if(!m)return;var nome=(m.posto?m.posto+" ":"")+m.nome;var sel={mot:"corr",tp:"Pedido de demissão"};
     var html='<p style="margin:2px 0 10px;font-size:13.5px;color:#334155">Excluir <b>'+esc(nome)+'</b> da equipe deste setor. Qual o motivo?</p>'+
@@ -10150,7 +10151,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Cadastro: vínculo (já trabalha × nova contratação) e data de admissão — v13.200 ===== */
+/* ===== Cadastro: vínculo (já trabalha × nova contratação) e data de admissão — v13.201 ===== */
 (function(){
   function hojeYmd(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
   function campo(){var po=document.getElementById("posto");if(!po||document.getElementById("add_vinc"))return;var two=po.closest(".two")||po.parentNode;var w=document.createElement("div");w.id="add_vinc";w.style.cssText="margin:8px 0 4px;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:8px 10px";
@@ -10171,7 +10172,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Desempenho: ocorrências e feedbacks + avaliação de desempenho (no dossiê, com acesso controlado) — v13.200 ===== */
+/* ===== Desempenho: ocorrências e feedbacks + avaliação de desempenho (no dossiê, com acesso controlado) — v13.201 ===== */
 (function(){
   try{Object.assign(DOS_HIST,{feedback:["💬","Feedback"],conversa:["🗣️","Conversa / orientação"],avaliacao:["📊","Avaliação de desempenho"]});}catch(e){}
   var OC=[{k:"elogio",i:"👏",t:"Elogio",vis:true},{k:"feedback",i:"💬",t:"Feedback",vis:true},{k:"conversa",i:"🗣️",t:"Conversa / orientação",vis:true},{k:"advertencia",i:"⚠️",t:"Advertência",vis:true},{k:"suspensao",i:"⛔",t:"Suspensão",vis:true},{k:"observacao",i:"📝",t:"Observação interna",vis:false}];
@@ -10271,7 +10272,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== RH: Mural de avisos, Pesquisa de clima (anônima) e Vagas/candidatos — v13.200 ===== */
+/* ===== RH: Mural de avisos, Pesquisa de clima (anônima) e Vagas/candidatos — v13.201 ===== */
 (function(){
   var SQLF="geraescalas_rh_mural_clima_vagas.sql";
   function nuvem(){return !!(typeof cloudReady==="function"&&cloudReady()&&db&&state.user&&state.user.orgId);}
@@ -10433,7 +10434,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== ASO (exames ocupacionais, NR-7) e o Gê avisando os alertas de RH — v13.200 ===== */
+/* ===== ASO (exames ocupacionais, NR-7) e o Gê avisando os alertas de RH — v13.201 ===== */
 (function(){
   var TIPOS=[["admissional","Admissional"],["periodico","Periódico"],["retorno","Retorno ao trabalho"],["mudanca","Mudança de risco"],["demissional","Demissional"]];
   var RES=[["apto","Apto"],["restricao","Apto com restrição"],["inapto","Inapto"]];
@@ -10494,7 +10495,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Assinaturas em formato de carimbo: NOME / Função / papel — v13.200 ===== */
+/* ===== Assinaturas em formato de carimbo: NOME / Função / papel — v13.201 ===== */
 (function(){
   var EXTRA=["diretor executivo","diretora executiva","diretor geral","diretora geral","diretor","diretora","coordenador","coordenadora","gerente","supervisor","supervisora","chefe","responsável técnico","responsável técnica","enfermeiro chefe","enfermeira chefe","enfermeiro","enfermeira","técnico em enfermagem","técnica em enfermagem","assistente social","psicólogo","psicóloga","nutricionista","administrador","administradora","presidente","secretário","secretária","comandante","subcomandante","tenente","capitão","major","sargento","cabo","soldado"];
   function sem(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
@@ -10527,7 +10528,7 @@ function _mhLista(nomes){return (typeof _mcMem==="function")?_mcMem(nomes):esc(n
 })();
 </script>
 <script>
-/* ===== Ciclo por times com horário livre (1 time por dia, entrada e saída definidas) — v13.200 ===== */
+/* ===== Ciclo por times com horário livre (1 time por dia, entrada e saída definidas) — v13.201 ===== */
 function _ciSo(){var r=(state.config&&state.config.cicloRegime)||"24h";return (r==="hf"||r==="12d"||r==="12n")?"hf":null;}
 function _ciFx(){var H=(state.config&&state.config.hor)||{};if(Array.isArray(H.ciFixo)&&H.ciFixo[0]&&H.ciFixo[1])return H.ciFixo.slice();var r=state.config&&state.config.cicloRegime,t=H.turno||{};if(r==="12n")return (t.noite||["19:00","07:00"]).slice();return ["07:00","19:00"];}
 function _ciLab(ini){var h=parseInt(String(ini||"07").split(":")[0],10);return (h>=5&&h<17)?"Dia":"Noite";}
@@ -10535,7 +10536,7 @@ function _ciRegNome(r){r=r||(state.config&&state.config.cicloRegime)||"24h";if(r
 function _ciCiclo(n){var x=_ciFx(),d=durH(x[0],x[1]);n=n||((state.config.turmas||[]).length)||2;var f=function(v){return String(Math.round(v*10)/10).replace(".",",");};return f(d)+"×"+f(n*24-d);}
 /* colunas e horas da escala */
 (function(){var _s=window.schemaFor;if(typeof _s!=="function")return;window.schemaFor=function(tipo){
-  if(tipo==="ciclo"&&_ciSo()&&state.config.tipo==="ciclo"&&!(typeof _gtAtivo==="function"&&_gtAtivo())){var x=_ciFx();return {cols:[{lab:_ciLab(x[0]),hhmm:horLabel(x[0],x[1]),fx:1}],durs:[durH(x[0],x[1])]};}
+  if(tipo==="ciclo"&&_ciSo()&&state.config.tipo==="ciclo"&&!(typeof _gtAtivo==="function"&&_gtAtivo())){var x=_ciFx();return {cols:[{lab:_ciLab(x[0]),hhmm:horLabel(x[0],x[1])+" \u00b7 "+_ciCiclo(),fx:1}],durs:[durH(x[0],x[1])]};}
   return _s.apply(this,arguments);};})();
 /* início do plantão (ponto, mapa do dia, avisos) */
 (function(){var _p=window._plInicios;if(typeof _p!=="function")return;window._plInicios=function(res){try{if(res&&res.tipo==="ciclo"&&!res.giroBase&&res.cols&&res.cols.length===1&&res.cols[0].fx){return [_plMin(_ciFx()[0])];}}catch(e){}return _p.apply(this,arguments);};})();
